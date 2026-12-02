@@ -1,5 +1,35 @@
 {
   "course": "d7b5e88f68e5c8023daceda4601c37080d7c9f3287deead9c4003cf580a7d3c0",
-  "delta": {},
-  "depth": 0
+  "delta": {
+    "6.3": {
+      "deps": [
+        "6.1",
+        "2.3",
+        "5.2",
+        "A.8"
+      ],
+      "proof": [
+        "Uniqueness follows because distinct points of t+Λ differ by a nonzero integral-lattice vector of norm at least one. Set q=⌈48m^(3/2)⌉. Babai nearest-plane rounding in the scaled χ basis gives t′ in its span over (1/q)ℤ with ∥t−t′∥≤√m·12m/(2q)≤1/8, since each Gram–Schmidt length is at most 12m. The kernel Λ′ of y↦b(y,t′) mod ℤ has cyclic quotient of order dividing q, since qt′∈Λ♯. Choose a representative v of a generator and enumerate x_j=t′−jv for 0≤j<q, so the x_j+Λ′ cover t′+Λ. Each x_j, and each χ_i, belongs to Λ′♯.",
+        "For each j apply 6.1 to Λ′, x_j and the unique ϑ_j in [1/2,3/2) with b(x_j,x_j)+ϑ_j integral. Its dual advice is full rank and has squared norms at most 144m²+1/2≤145m². Run 5.2 on each resulting J_j independently ⌈log₂(1/ε)/2⌉ times. From each returned rank-one summand test a generator of the form x+e_0 with x in x_j+Λ′, choosing its sign accordingly. Return x+t−t′ only if its norm is strictly below 1/2, and return ‘none’ if no test succeeds. This ensures the required output type.",
+        "If z in t+Λ has norm less than 1/2, then z⁺=z+t′−t lies in some x_j+Λ′ with norm less than 5/8. Thus 1−b(z⁺,z⁺) is in [1/2,3/2) and is congruent to ϑ_j mod ℤ by integrality on Λ′ and x_j∈Λ′♯. They are equal. By 6.1(b), z⁺+e_0 has norm one in J_j and generates an indecomposable unimodular summand by 2.3(d). Missing it in every repetition for that j has probability at most (1/4)^⌈log₂(1/ε)/2⌉≤ε.",
+        "Rounding, forming the kernel and generator by integer linear algebra, constructing 6.1 inputs and verifying the output are polynomial bit operations. There are q=poly(m) trials of the outer loop, with polynomial bit lengths bounded by a fixed polynomial in β and with O(β) repetitions. Using this common bit bound, rank m+1 and R=145m² in the uniform circuits of 5.2 gives the stated size, with parameters depending only on m, β and ε."
+      ],
+      "statement": "Proposition 6.3 (Decoder). Let β ≥m ≥1 be integers, and 0 < ε ≤(1/2) a rational number\nof at most β bits. There is a uniform circuit with parameters m, β and ε (Definition A.8)\nand the following properties. Its input, of at most β bits, consists of the Gram matrix of an\nintegral form b on a lattice Λ of rank m, a full-rank set (χ_{i}) in Λ^{♯}of norm at most 12 m,\nand a target t ∈Λ_{Q}.\n(a) Its size is at most N(m + 1, 145m^{2}) poly(β).\n(b) Every output is an element z ∈t + Λ with ∥z∥< (1/2), or ‘none’. There is at most one\nsuch z; if there is one, it is returned with probability at least 1 −ε.",
+      "title": "Proposition 6.3 (Decoder)"
+    },
+    "7.5": {
+      "deps": [
+        "7.4",
+        "3.1",
+        "3.4"
+      ],
+      "proof": [
+        "Start with the dual basis, of maximum norm ℓ_0 with log₂ ℓ_0 bounded above by poly(β). Whenever the current full-rank set X has maximum norm ℓ>12m, set a=⌈ℓ²/(12m)²⌉. In the integral form ab, the dual is (1/a)Λ♯ and the norms of vectors of X/a are divided by √a, so they meet the 12m input bound of 7.4. Run that proposition and return ‘failure’ if it does. Otherwise multiply its output by a to return to Λ♯: the new bound is 6m√a≤ℓ/√2, since a≤2ℓ²/(12m)². Stop at the first set of norm at most 12m.",
+        "If the initial set does not already qualify, use a polynomial upper bound k≥⌈2 log₂ ℓ_0⌉ on the number of iterations and error ε/k per call. Conditioned on any preceding successful history the advice is valid, so summing the conditional failure bounds gives error at most ε. Throughout, dual coordinates b(y,e_i) are integers bounded by ℓ_0∥e_i∥, giving polynomial bit lengths, as do the scaled Gram matrices and advice. The polynomially many calls to 7.4 have the stated resource bounds, including the cost of exact arithmetic."
+      ],
+      "statement": "Proposition 7.5 (Short dual vectors). There is a quantum algorithm that, given the Gram\nmatrix of an integral form b on Λ and 0 < ε ≤(1/2), of at most β bits in total, returns, in at\nmost N(m + 1, 145m^{2}) poly(β) steps and with at most N(m + 1, 145m^{2}) poly(β) qubits, a\nfull-rank set in Λ^{♯}of norm at most 12 m, of poly(β) bits, or, with probability at most ε,\n‘failure’.",
+      "title": "Proposition 7.5 (Short dual vectors)"
+    }
+  },
+  "depth": 1
 }
