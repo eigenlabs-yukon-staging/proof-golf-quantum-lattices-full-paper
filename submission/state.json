@@ -1,5 +1,52 @@
 {
   "course": "d7b5e88f68e5c8023daceda4601c37080d7c9f3287deead9c4003cf580a7d3c0",
-  "delta": {},
-  "depth": 0
+  "delta": {
+    "D.4": {
+      "deps": [
+        "15.9",
+        "16.4",
+        "16.9",
+        "17.12",
+        "17.14",
+        "17.15",
+        "17.16",
+        "17.2",
+        "17.4",
+        "17.6",
+        "19.2",
+        "22.10",
+        "22.11",
+        "22.12",
+        "22.18",
+        "22.19",
+        "22.4",
+        "24.1",
+        "9.5",
+        "C.6",
+        "C.8",
+        "9.7",
+        "17.7",
+        "17.9",
+        "17.13",
+        "19.3",
+        "19.5",
+        "19.6",
+        "19.7",
+        "21.14",
+        "22.16",
+        "22.6",
+        "D.2",
+        "D.3"
+      ],
+      "proof": [
+        "Proof. All inequalities used below hold in every execution: they are tested, or follow from tested inequalities. Step 1 (numerical parameters). Each computed numerical parameter is a power of two x ≃ B (Convention 17.6), or the value of an arithmetic expression (sums, products, quotients) in which such numbers and rationals of at most X^C bits occur at most X^C times in total. As x ≃ B has at most |log B|+4 bits, it suffices that |ln B| ≤ X^C. • δ, N, ln(1/η) ≤ β and D ≤ X; hence c_Q, ln Θ, ϑ_0, z(l), c(l), |ln ε_α| ≤ X^C. Also ∆ = 2δ²N log D ≤ X², so Θ ≤ X^C, and so is the number n_s ≃ Θ^{1/4} of functionals of Lemma 22.18. • The numbers A of Construction 17.15 satisfy A ≤ A_0 ≤ β^C (proof of Theorem 17.16), and A is A* or the integer A_0 times a power of 1−4τ with exponent at most the number of outer iterations; so A has at most X^C bits. • The logarithm of the bound of a majorized form on L_ν is at least 2µ(L_ν) − ln rk L_ν (Lemmas 17.2(a), 15.9(a)), with |deg L_ν| ≤ X^C (Lemmas C.8(a), C.6(b)); upper bounds are given in Propositions 17.9, 17.14, Lemma 16.9, Theorem 17.16 and the proof of Proposition 19.7 (where |p_W| ≤ β^C), and an improvement step decreases the bound. The same holds for the numbers Ω_sum of Construction 17.12. • The lattices L(i) in the proof of Proposition 19.7, for L = (∧^δ U)⊗k with k ≤ D, are lattices L_{l,δ} with l ≤ DN columns. As N ≤ M ≤ D (Lemma 16.4(a)), (1+l)δ² ≤ (2D+1)²δ², so Lemmas C.8(a), C.6(b) bound their encodings and |deg L(i)| by X^C.",
+        "Step 2 (objects passed between iterations). Outside rank-two oracle calls, the nesting depth of calls among Approx and the algorithms it runs (Constructions 17.12, 17.13, 22.10, 22.16, Proposition 19.3, Lemma 19.5, Corollary 19.6, Propositions 19.7, 21.14, 22.6, Lemma 22.18, Proposition 22.19) is bounded by an absolute constant, and each consists of boundedly many parts: elementary computations (Definition D.2), rank-two oracle calls, executions of another of these algorithms, or loops. In every loop, if the objects given at its start (X in unary included) have at most b bits, those passed from one iteration to the next have at most b^C bits; every bound below is of this form. • Calls and random sign choices repeated until a test passes (Proposition 19.3, Lemma 22.18): nothing is passed on, and a randomized rounding uses the same sampling instance for all its calls. • Randomized roundings along a filtration: the bit lengths of the χ_α are bounded in Lemma D.3, independently of the majorized forms, which occur only in sampling instances. • The loop in the proof of Proposition 22.19: the functionals of Lemma 22.18 have bit lengths independent of the approximated form, hence so do the A_i, and the W_i by (22.4), which expresses W_i through K_1 and the A_i′. • Trials (Construction 22.10): q+χ² and the sampling metric are the same for all trials, so ξ has bounded bit length, as does an answer of a correct rank-two oracle, which determines z_ℓ when it is a saturated rank-one submodule ℓ (Lemma C.6(c), (d)). Only Σ∩J is passed on; J is the intersection of the kernels of fewer than rk Σ functionals ξ − z_ℓχ, so Lemma C.6(e) bounds Σ∩J. • The loops of Constructions 17.12, 17.13, 17.15, 22.16 and of the proof of Proposition 19.7: the forms passed on are majorized forms computed by Lemma 17.4 and bounded there, or integral forms ϕ ≤ s′T with s′T and s′, bounded by Lemma C.6(d), or products of two of these (Construction 17.12); each bound depends only on the lattice and on numbers as in Step 1. A list has at most (1+D)δ ≤ X forms. Elements of W are terms of the canonical filtration, of at most β^C bits (Proposition 24.1(b)).",
+        "Step 3 ((a) and (b)). By induction on the nesting depth of calls and loops, innermost first, an execution of one of these algorithms, or of a loop, on an input of b ≥ X bits computes only objects of at most b^C bits: for an algorithm since it has boundedly many parts, for a loop by Step 2 and the claim for one iteration. As there are boundedly many algorithms, (a) follows. The sampling oracle is called only in randomized roundings and trials; by Lemma 19.2, the proof of Proposition 19.3 and Lemma 22.12(b), each call is on a sampling instance of rank N rk Σ, where Σ has rank one, or is L_{m,g} with m ≤ D, or L_ν(α) or L_λ(α) with at most 2D columns. With (Dimension) this proves (b).",
+        "Step 4 ((c)). In every execution, at most X^C occur of each of: the outer iterations and first-stage executions (Theorem 17.16); the executions of the improvement procedure, products and square-root steps in an outer iteration, indexed by shapes; the executions of the algorithm of Proposition 19.7 in part 1 of Construction 17.15, one per k ≤ D; the improvement steps in one improvement procedure, by Theorem 22.4 since Ω_in − Ω_sum ≤ X^C (Proposition 17.14); and the iterations of a randomized rounding along a filtration and of the loops in the proofs of Propositions 19.7 and 22.19. For a Gaussian sampling oracle, the expected numbers of calls in a randomized rounding, of iterations in Lemma 22.18 and of trials, conditionally on the history of the loop, are at most 2, 2 and 16 rk Σ (Proposition 19.3, Lemma 22.18, Proposition 22.11). By (a), an elementary computation takes at most X^C steps. Inequality (Wald) (Section 9.3) holds with the same proof for the iterations of a loop, with expectations conditional on the loop's history. Applying it to the loops, innermost first, proves (c): inductively, an iteration's expected number of steps given its history is at most X^C, and this history determines whether the iteration occurs."
+      ],
+      "statement": "Proposition D.4 (Bit lengths and numbers of steps; ranks of the sampling instances) . There is a constant C , which depends on c s only, with the following properties. Let Approx (Construction 17.15 ) be executed on an input ( U, η ) of at most β bits, with a correct rank-two oracle (Definition 17.7 ) ; let δ be the rank of U , and X = N (2 D + 1) δ 2 β . (a) In every execution, for every sampling oracle, every object that is computed outside the calls to the rank-two oracle has at most X C bits. 263 (b) In every execution, for every sampling oracle, the calls to the sampling oracle outside the calls to the rank-two oracle are made on sampling instances (Definition 9.5 ) of rank at most N (2 D + 1) δ ( δ − 1) / 2 and of at most X C bits. (c) If the sampling oracle is Gaussian (Definition 9.5 ) , the expected number of steps outside the calls to the rank-two oracle, conditionally on the history of the execution (Definition 9.7 ) , is at most X C .",
+      "title": "Proposition D.4"
+    }
+  },
+  "depth": 1
 }
