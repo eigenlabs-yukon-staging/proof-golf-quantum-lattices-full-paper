@@ -4,15 +4,15 @@
       "check": "lattice_gate",
       "inputs": {
         "entry": [
-          "eNqrVkrNKymqVLKqVkpNySwpVrKKjtVRKsksyUlVslIKKMovSU0uSU1RKE4FEholGakKBaVJOZnFGUBuQVF+fpqmUq2OUkFiEdAYJau80pycWgC4zh0y"
+          "eNptVk1v20YQ/SsDnsSKpiwlKRIDPiQBjBaIGwco0EORGCtyZW1DcpnlUrYUB3CBHuxremmbQwq0DpJbYTSHXv0DmP/AX9I3uxTlADnYElfz8WbmzVu+DGRhzTLYeRnIVNkq2PnxZTBTMksrPiuN1jOcBT8oOyeVSpFRaWQpjLBKFySKlMq5qCQdCSsrKmtLs8Eq3P308+FgPGrP/5iEeJTPBpNPZ6p9+z6JVu3bDyHNtKFVe37+KKJKU3t+OcPf9VXnB6dHYUyPpKXmPU0l2bkkI6s6s6o4orpQliqLjPRTXVkSMysNVfXUGpH0uOoi0TkAOaSRO9rbbf46XDmEp6th8wZQYnpckBQJqisY/crlEnmZKVun0gFFZmld5qlGG9hgpgwSG3mkKs7NwVOZ6BTfj7V5XpUiAWpNK2k0qYoEUkbOs3pRCyNTKrTJSc/cWS5sMuf4urYMYmpEkczRT/z+8PofQkUMd2f9+8pDqr4AxRfanv1W6EK2Z7+TyNDgzhxtE/De3Y7pe3iuEatiIQ3PUC0kxwTez1BOl2TFc8bH+VRRwAfMSOvE0rFad0SbY2E2bXDz4Tx1RQeovr34W/iPMcmFLLxnLkVVc6IX9RT0A1ArVIHnRM+lATezJQkAL+h+fC8OomAP83DjWoA9zZuIeMiZtGt0HrhrgijLbMnn9+PJQIRdecyAU2YA/oaL8JQpNx4swg3zhgt8AGf3Q0/OmL4tXI5SKIA4KUVRgVpuSjDYc0a+/d4FfN+O9qLt0+Y9mObHjxHlla99sbsN0uZMkz6HB24pQ18sDcbt+evm38OHGxA8ylKC5QuZLf0YjczRM9cAF3wuFmjAtNJZjQ3hDAiYa8RDKJC+D8XclkAib1SDfVQFuHvKwzrlacX0jeSTvfbiz22Hj+tgYohMrTAqDfZkokRenh8rhDCW2ovLHr7/aN6ErAiD8dA/wOKGwS13OJr4mnjFt/yKp+C1YAC8Rl0hHGbCjkPvFjI12E+eQAFAJm0VyEN7ujYK5SVazmYqcWeIwQVkYiozHt3SEekrDg9Sl9qwXqAKjAVcGTiVYrKwigFnJ2RLL2TrdmnPjCOjfHuSuWAt4s6CkJnf1FynW/uUaru13p7eLKYHSzrQqqoQCSPLvb5iYblqKnWleOQopOBuoASVezIPlu3ZFTAuh/uoIjxyz8B1zPtD3SOTnMW4M36dQF0fl7JT8Tt0bJR1qw+dIJwrnbrR9jpYcYVPsAEzat65SdfFl+2O2BJIPN3r4gZRUjWb8VKjXxyh/eXX6/+8wmCWAOYI6b7t+sLOL55wQeGOX/kc7WGab9SZm5OmCI1hsXwkGjoHEpYseAVL/wIa9F0HgX1hAbueU2tC3XZpQc/L5h3+MZ0OILQnu/eaK978x7WtcP3RE1xXObaDGcB9jOQh2PABi3K5P5pEfrH3r69Gt5n/k9GnsxB8n5zwArOp2zvo6YN43C2vKJ5vQaqhsCojWWGuTHqWrGnI8I5VipA8PK8NvBro8FTXeGJJ8x3DpubkGXoSrqfNhIh7Wnn9u/kbnCbPBjnkLpUWJ2G/m2sZc924RvTL3qJf5ogLUa6bBorULxvoG5N7YfB6Aw0Z3equSBejS9tcIXH0mZp4PkpjQATMFoZ3N1V5qEP2u80xmo+ju9365fzoxbP5CLAT59Jcofr7qd/IG68tUffO4l4JOtAup5NyjIYGtxB8/HXIvNJTvpL85cKClG7YwxLxrieNH7678ft3AOSPx9uDJOwvV7m589wM4+DpqyhQabATPIgn4J0u8RVgM7gHr55GgVU2kzg7+OK+rQV5fe92ahwgKOrFEgQ7RZ1lr/4HW/jwOQ=="
         ]
       }
     }
   ],
   "claims": [
-    "The supplied manuscript establishes every protected target listed in checkers/targets.json (all 29 of them), with its exact printed statement, under rules.md.\nLATTICE-STATE 87c12849e072201decf4a721833cabd647c6f3fb4084566fd7106041b4271e88 DEPTH 0 LINES 7269"
+    "The supplied manuscript establishes every protected target listed in checkers/targets.json (all 29 of them), with its exact printed statement, under rules.md.\nLATTICE-STATE f196e9a709b8f8ce83dffd6fbc0a74b23a22c853ce222a6741cc3bb9ba536a9d DEPTH 1 LINES 7251"
   ],
   "experiments": [],
-  "title": "Protected seed (the published proof)",
+  "title": "Periodized amplitudes and the decoder overlap",
   "version": 1
 }

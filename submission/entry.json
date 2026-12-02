@@ -1,4 +1,17 @@
 {
-  "edits": [],
-  "title": "Protected seed (the published proof)"
+  "edits": [
+    {
+      "fields": {
+        "proof": [
+          "With ideal preparation and phase gates put f(z)=ρ_(1/√2)(z)e^(2πi⟨c,z⟩) for z∈L, so ∥f∥²=ρ_(1/2)(L). Let Ψ be the resulting unit state just after subtraction and uncomputation, and F=Σ_z f(z)|z+Λ⟩. On each input z the amplitude for resetting both the first register and decoder workspace to zero is a(z), the squared norm of the matching output branches of C° on z+Λ: output z resets the first register, and ‘none’ also resets it at z=0. The decoder inverse gives this squared norm by taking the inner product with the forward decoder state. Thus P(z)≤a(z)≤1 even with measured qubits retained coherently as in A.9.",
+          "For each v∈Λ, completing the square and applying A.2(a) gives Σ_z|f(z)f(z+v)|=ρ_1(v)ρ_(1/2)(L+v/2)≤ρ_1(v)∥f∥². In the pair expansions of ∥F∥² and ∥f∥⟨0,F,0|Ψ⟩, the terms with v=0 sum to ∥f∥² and at least (1−δ_C)∥f∥² respectively. The remaining terms have absolute sum at most δ_Λ∥f∥² for either expansion, since |a(z)|≤1. Hence F≠0 and the normalized overlap has real part ≥(1−δ_C−δ_Λ)/√(1+δ_Λ)≥1−δ_C−3δ_Λ/2. The unit-state distance is at most √(2δ_C+3δ_Λ).",
+          "The exact quotient Fourier coefficient at the label of y∈Λ* is proportional to Σ_(z∈L)f(z)e^(−2πi⟨y,z⟩), since on the grid the character equals the mod-M dot-product character. By Poisson summation it is a positive constant times Σ_(y′∈y+MΛ*)g(y′), where g(y′)=ρ_√2(y′−c). Operation 5 writes these periodized amplitudes on Q. If Φ has unperiodized amplitudes g on Λ*, the unnormalized difference has ℓ¹ norm 2δ′ for δ′=Σ_(y∉Q)g(y): each missing amplitude is added to its coset representative. Normalizing costs distance at most 4δ′/∥Φ∥.",
+          "Put x=9β². Outside Q some |⟨y−c,e_i⟩|≥M/2, with M²/4≥(2/π)(1+2x)∥e_i∥² by B.1. The rank-one tail estimate A.2(b) at width √2 and a union bound give δ′≤m e^(−x)ρ_√2(Λ*). Poisson gives ρ_√2(Λ*)≤2^(m/2)det(Λ)(1+δ_Λ) and ∥Φ∥²≥det(Λ)(1−δ_Λ), by its direct Fourier sum. With δ_Λ≤1/3 and det(Λ)≤2^(mβ/2), the normalization error is ≤8m e^(−x)2^(m/2+mβ/4)≤ε/8 since m≤β and ε≥2^(−β). Add the preparation, phase and Fourier errors of B.1 (3ε/16) to obtain the stated distance to Φ/∥Φ∥ with zero workspace. A.10(c) gives the measured bound."
+        ]
+      },
+      "id": "B.2",
+      "op": "replace"
+    }
+  ],
+  "title": "Periodized amplitudes and the decoder overlap"
 }
