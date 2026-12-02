@@ -10,7 +10,7 @@
     }
   ],
   "claims": [
-    "The supplied manuscript establishes both protected targets under rules.md.\nLATTICE-STATE 87c12849e072201decf4a721833cabd647c6f3fb4084566fd7106041b4271e88 DEPTH 0 LINES 7269"
+    "The supplied manuscript establishes every protected target listed in checkers/targets.json (all 29 of them), with its exact printed statement, under rules.md.\nLATTICE-STATE 87c12849e072201decf4a721833cabd647c6f3fb4084566fd7106041b4271e88 DEPTH 0 LINES 7269"
   ],
   "experiments": [],
   "title": "Protected seed (the published proof)",

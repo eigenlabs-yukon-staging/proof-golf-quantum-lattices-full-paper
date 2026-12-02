@@ -200,6 +200,9 @@ def packet_for(course, original, parent, nodes, route, parent_route, base_route,
     if is_seed:
         rows.append("## Exact statements of the immutable targets")
         rows += [f"{t} {original[t]['title']}. {original[t]['statement']}" for t in course["targets"]]
+        fixed_used = sorted({d for t in course["targets"] for d in original[t]["deps"] if course["nodes"].get(d, {}).get("fixed")})
+        rows.append("## Fixed foundations the targets cite directly (protected, free, not under review)")
+        rows += [f"{d} {original[d]['title']}. {original[d]['statement']}" for d in fixed_used]
     else:
         obligations += ["proof-"+oid(i) for i in changed]
         obligations += ["use-"+oid(i) for i in consumers]

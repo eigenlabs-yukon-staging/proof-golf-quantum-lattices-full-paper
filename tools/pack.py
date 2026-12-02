@@ -19,7 +19,7 @@ def compile_files(entry,parent,parent_id):
     if not gate["passed"]:
         raise ValueError("; ".join(gate["errors"]))
     manifest={"version":1,"title":entry["title"],"experiments":[],"checks":[{"check":"lattice_gate","inputs":inputs}],
-              "claims":["The supplied manuscript establishes both protected targets under rules.md.\nLATTICE-STATE {} DEPTH {} LINES {}".format(gate['state_sha256'],gate['depth'],gate['lines'])]}
+              "claims":["The supplied manuscript establishes every protected target listed in checkers/targets.json (all 29 of them), with its exact printed statement, under rules.md.\nLATTICE-STATE {} DEPTH {} LINES {}".format(gate['state_sha256'],gate['depth'],gate['lines'])]}
     if parent is not None:
         if not parent_id:
             raise ValueError("a nonbaseline parent requires its accepted Yukon submission UUID")

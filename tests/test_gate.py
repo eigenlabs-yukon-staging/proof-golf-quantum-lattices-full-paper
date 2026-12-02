@@ -40,6 +40,12 @@ class CourseTests(unittest.TestCase):
         if pdf.is_file():
             self.assertEqual(self.course["source"]["sha256"],hashlib.sha256(pdf.read_bytes()).hexdigest())
 
+    def test_protected_targets_file_matches_course(self):
+        tg=json.loads((ROOT/"checkers/targets.json").read_text())["targets"]
+        self.assertEqual([x["id"] for x in tg],self.course["targets"])
+        for x in tg:
+            self.assertEqual((x["title"],x["statement"]),(self.nodes[x["id"]]["title"],self.nodes[x["id"]]["statement"]))
+
     def test_course_text_is_printable(self):
         for i,n in self.nodes.items():
             gate.check_node(n)
