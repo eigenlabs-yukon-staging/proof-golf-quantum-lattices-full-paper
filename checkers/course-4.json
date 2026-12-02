@@ -1,0 +1,890 @@
+{
+ "nodes": {
+  "36.2": {
+   "title": "Lemma 36.2",
+   "statement": "Lemma 36.2 (Bounds for the parameters) . In the situation of Definition 36.1 the following assertions hold. (a) For every R 2 > 0 with R 1 R 2 ≤ R , the conditions ( Product of norms ) , ( Smoothing ) and ( Samples ) of Theorem 34.3 hold with R M = 2 − κ R 2 . Moreover S ≤S max , 1 (8 rν e − d ) 1 / 2 ≤ If r ≤ β , and R 2 2 ε 1 , 2 d/ 2 ≥ 2 7 S max and R < 2 κ − 1 . 1 and R 2 have at most β bits, the numbers of Definition 36.1 can be computed in poly ( β ) steps, and λ, κ, d, ν ≤ poly( β ) . (b) κ ≤ log R + 7 , and, with an absolute constant C , S ≤ λ C w log R + C Q j<j 0 ( µ j + d ) . j<j 0 ( µ j + d ) · (2 m ) C (c) For every C ′ there is a C such that d ≤ C log 2 (4 m ) and S ≤ w log R Q whenever m ≥ 1 is an integer, r ≤ C ′ m and R ≤ C ′ m 2 ; if moreover D ≥ m/C ′ , then w log R ≤ C D log R .",
+   "proof": [
+    "Proof. We have λ ≥ 2, log R ≤ λ − 2, log r ≤ λ − 2 and j 0 ≤ 2 + 2 log r ≤ 2 λ − 2; hence κ ≤ max(7 , λ + 1) ≤ λ + 5, and ℓ ≤ 3 λ + 2. (a) The conditions of Theorem 34.3 . We have 8 R 1 R M ≤ 2 3 − κ R ≤ 1; this is ( Product of norms ) , and gives R < 2 κ − 1 . By the choice of a 2 , πa 2 ≥ ( π/ ln 2) ln ( 13 r ( r + 2 d ) 1 / 2 ) , where π/ ln 2 > 64 15 ; and e π/ 32 ≤ 2 1 / 7 gives ( Samples ). The numbers S max and ν . As 2 log λ + 5 . 6 ≤ 3 . 8 λ , we have log (24 dr 4 ) ≤ 4 λ + 2 log λ + 5 . 6 ≤ 7 . 8 λ ; and κ +2 λ +20 ≤ 15 . 5 λ . Hence log S max ≤ 121 λ 2 ≤ 1 2 d − 7. Next, log ( r +2 d ) ≤ 2 λ + 10, a 2 ≤ 2 λ + 8 and log ν ≤ 4 λ + 25; hence log (2 13 rν S 2 max ) ≤ 5 λ + 36 + 242 λ 2 ≤ d , and 8 rν e − d ≤ 8 rν 2 − d ≤ 2 − 10 S − 2 max . As 4 a 2 − 1 < 169 r 2 ( r + 2 d ), the number ν is polynomial in r and d . The bound S ≤S max . Put a = 24 dr 4 . As ℓ ≤ d , each of ℓ , 1 + µ Σ ≤ 1 + ℓD , ¯ µ ≤ r 2 + 5 + 2 log a and D + d is at most a ; hence S ≤ a 3+ κ + j 0 ≤S max . (b) As R ≥ 1, κ ≤ max(7 , log R + 4); and ¯ µ ℓ (1 + µ Σ ) ≤ Cλ 3 w 2 . (c) Here λ ≤ C log 2 m and w ≤ (2 m ) C ; use (b) . If D ≥ m/C ′ , then ( w/D ) log R ≤ exp( d log R/D ) ≤ exp ( C log 3 (4 m ) /m ) ≤ C ."
+   ],
+   "deps": [
+    "34.3",
+    "36.1"
+   ]
+  },
+  "36.3": {
+   "title": "Theorem 36.3",
+   "statement": "Theorem 36.3 (Generators of O( L ; q )) . Let r , D , j 0 , ( µ j ) , R 1 , R and S be as in Defini- tion 36.1 , let 0 ≤ D 2 ≤ D be an integer, and β ≥ r an integer such that R 2 1 and R 2 have at most β bits. There is a uniform circuit ( Definition A.8 ) with the parameters r , D , D 2 , j 0 , ( µ j ) , β , R 2 1 , R 2 and the type of the endomorphism structure, of size at most S poly ( β ) and space at most poly( β ) , with the following properties. • Its input, of at most β bits, consists of the Gram matrix of a basis of L and a basis of N , for a pair N ⊆ L of rank r ; an endomorphism structure Ω on L for which r = n Ω has rank D ; bases of the terms of an admissible chain ( q j ) j ≤ j 0 in r with dim F 2 q j / q j +1 ≤ µ j for j < j 0 and [ r : q 0 ] = 2 D 2 ; and full-rank sets ( v i ) in L and ( v ′ i ) in N ♯ , of Gram–Schmidt norms at most R 1 and R/R 1 . • Every output is a list of elements of O( L ; q 0 ) ; with probability at least 3 4 the output generates this group.",
+   "proof": [
+    "Proof. In the notation of Definition 36.1 let M = 2 κ N ; so M ♯ = 2 − κ N ♯ . Let ( e i ) and ( e ′ i ) be the size-reduced bases of L and M ♯ computed from ( v i ) and (2 − κ v ′ i ) as in Theorem 34.3 , 217 and m ij = b ( e i , ˜ e j ) /b ( ˜ e j , ˜ e j ) the Gram–Schmidt coefficients of ( e i ). The circuit has two parts. 1. Compute a basis of r and the series associated with the chain. Execute the circuit of Theorem 32.16 for this series, where U is the representation of Definition 33.5 , and Prep the circuit of Theorem 34.3 with 1 2 ε 1 in place of ε . 2. For each member γ of its output compute vectors y 1 , . . . , y r in turn: y i is the represen- j<i m ij ˜ y j and tative of the class γ ( e i + M ) in c i + F (Definition 34.1 ), where c i = P ˜ y 1 , . . . , ˜ y i − 1 are the Gram–Schmidt vectors of y 1 , . . . , y i − 1 , that is, ˜ y j is the component of y j orthogonal to y 1 , . . . , y j − 1 , which may be zero. Let h be the linear map with he i = y i for all i . Include h in the output if hL = L , h preserves b and respects Ω, and h − 1 ∈ q 0 ; that is, if h ∈ O( L ; q 0 ). Step 1: generators of H . By Proposition 35.3(c) the class state hides the image H of O( L ; q 0 ). By Lemma 36.2(a) , Theorem 34.3 applies, with a bound poly ( β ) for the total bit length of its data in place of β , and Prep maps | 0 ⟩ to within ε 1 of Θ ⊗| 0 ⟩ , where Θ is the class state; hence, by Theorem 32.16 , part 1 of the circuit returns generators of H except with probability at most 2 − 4 + S ε 1 + S 2 (1 − d ) / 2 ≤ 2 − 4 + 2 − 4 + 2 − 6 < 1 4 . Step 2: the isometries. Let γ = ¯ h with h ∈ O( L ; q 0 ). The Gram–Schmidt vectors of ( he i ) are the h ˜ e i , and its Gram–Schmidt coefficients are the m ij . Hence, if y j = he j for j < i , then he i − c i = h ˜ e i , and | b ( he i − c i , ˜ e ′ l ) | ≤∥ ˜ e i ∥∥ ˜ e ′ l ∥≤ 2 − κ R < 1 2 for all l ; therefore y i = he i , by the definition of y i , and part 2 computes h . Step 3: size, space, uniformity. A basis of r is computed by linear algebra over Z , the X j,t by means of Hermite normal forms, and products in ¯ r as products of matrices; U γ maps the encoding of a class to that of its image. Hence the series associated with the chain is computable in time poly ( β ), and the controlled action of U has size poly ( β ); this circuit and Prep have poly ( β ) qubits. The numbers of Definition 36.1 and the length κD − D 2 of the strings that represent the elements of Γ( q 0 ) depend only on the parameters; all other quantities are computed from the input. In part 2 all y i have poly ( β ) bits, for every γ : a vector y with | b ( y, ˜ e ′ l ) | ≤ 1 2 for all (P l has norm at most B 0 = 1 l ∥ ˜ e ′ l ∥ − 2 ) 1 / 2 ; moreover | m ij | ≤ 1 2 2 and ∥ ˜ y j ∥≤∥ y j ∥ ; hence P ∥ y i ∥≤ B 0 + 1 2 j<i ∥ y j ∥ , and ∥ y i ∥≤ B 0 (3 / 2) i − 1 by induction. The bounds follow from Theorems 32.16 and 34.3 ."
+   ],
+   "deps": [
+    "32.16",
+    "33.5",
+    "34.1",
+    "34.3",
+    "35.3",
+    "A.8",
+    "36.1",
+    "36.2"
+   ]
+  },
+  "36.4": {
+   "title": "Construction 36.4",
+   "statement": "Construction 36.4 (Decomposition circuit) . Let all sets Ω i be singletons. Let G be a uniform circuit with the input of Theorem 36.3 for j 0 = 0 such that every output is a list ( h a ) of elements of O( L ; 2 r ), and the output generates this group with probability at least 3 4 . Put q a = 1 2 (1 − h a ). Execute G ; compute from the q a , as in Step 2 of the proof of Theorem 5.2 , a list of pairwise orthogonal projections p ; and return the sorted list of the sublattices pL , each given by its HNF basis. 218",
+   "proof": [
+    "(The source gives the argument in surrounding text.)"
+   ],
+   "deps": [
+    "36.3",
+    "5.2"
+   ],
+   "fixed": true
+  },
+  "36.5": {
+   "title": "Corollary 36.5",
+   "statement": "Corollary 36.5 (Output of the decomposition circuit) . The circuit of Construction 36.4 is a uniform circuit whose size and space are at most poly ( β ) times those of G . Every output consists of the sublattices pL for pairwise orthogonal nonzero p ∈B Ω ( L, N ) ; these are orthogonal summands of L that lie in N . With probability at least 3 4 these p are all the atoms of B Ω ( L, N ) . If Ω= ∅ , then the sublattices pL , where p runs through the atoms, are the indecomposable summands of L that lie in N .",
+   "proof": [
+    "Proof. By Proposition 35.3(e) , as in Step 2 of the proof of Theorem 5.2 , the list consists of nonzero, pairwise orthogonal elements of B Ω ( L, N ) that generate the same Boolean algebra as the q a . If the h a generate O( L ; 2 r ), then the q a generate the Boolean algebra B Ω ( L, N ), because products in O( L ; 2 r ) correspond to symmetric differences; in this case the list consists of the atoms. The assertions on summands follow from Theorem 33.2(d) . Throughout this computation the list has at most r entries, as its entries are nonzero, pairwise orthogonal projections; and as ∥ pe i ∥≤∥ e i ∥ for the given basis ( e i ) of L , the matrices of the p have poly( β ) bits."
+   ],
+   "deps": [
+    "33.2",
+    "35.3",
+    "36.4",
+    "5.2"
+   ]
+  },
+  "37.1": {
+   "title": "Definition 37.1",
+   "statement": "Definition 37.1 (The decomposition r = c ⊕ b ) . Let N ⊆ L be a pair of rank r with an endomorphism structure Ωwhose sets are singletons, let r = n Ω , of rank D , and ˜ c = { X ∈ r : X r + r X ⊆ 2 r } , the preimage of the two-sided annihilator of the ring r / 2 r . Let µ b ≥ 1 be an integer with dim F 2 r / ˜ c ≤ µ b < D , and µ c = D − µ b . Let ( x t ) t ≤ µ c and ( x ′ t ) t ≤ µ b form a basis of r , with x t ∈ ˜ c for all t . Let c and b be the subgroups generated by the x t and by the x ′ t , respectively, and a ( i, j ) = 2 i c + 2 j b for integers i, j ≥ 0. Such a basis can be computed by linear algebra modulo 2 and the Smith normal form.",
+   "proof": [
+    "(The source gives the argument in surrounding text.)"
+   ],
+   "deps": [],
+   "fixed": true
+  },
+  "37.2": {
+   "title": "Lemma 37.2",
+   "statement": "Lemma 37.2 (The index of ˜ c for Ω= ∅ ) . For a pair N ⊆ L of rank r with Ω= ∅ we have dim F 2 r / ˜ c = k 0 (2 r − k 0 ) with k 0 = dim F 2 ( N + 2 L ) / 2 L .",
+   "proof": [
+    "Proof. Let ( l i ) be a basis of L and d 1 | d 2 | · · · | d r positive integers such that the d i l i form a basis of N ; hence d i is odd if and only if i ≤ k 0 . The maps E ij with E ij l j = d i l i and E ij l s = 0 for s ̸ = j form a basis of r = n , with E is E sj = d s E ij and E is E tj = 0 for s ̸ = t . For P P i x is E it and E st X = d t j x tj E sj . Hence X ∈ ˜ c X = P x ij E ij it follows that XE st = d s if and only if x ij is even whenever i ≤ k 0 or j ≤ k 0 . Up to and including Theorem 37.13 , the notation is that of Definition 37.1 , κ ≥ 7 is an integer, Γ = Γ(2 r ), and H is the image of O( L ; 2 r ) in Γ."
+   ],
+   "deps": [
+    "37.1",
+    "37.13"
+   ]
+  },
+  "37.3": {
+   "title": "Lemma 37.3",
+   "statement": "Lemma 37.3 (Normal sections of Γ) . (a) We have H ∩ Γ(4 r ) = 1 , rc + cr ⊆ 2 r , and 2 r a ( i, j ) + a ( i, j ) 2 r ⊆ 2 min( i +2 , j +1) r for i, j ≥ 0 . (b) Let i ≥ 1 . If i < κ and i ≤ j ≤ min ( i +2 , κ ) , then the groups Γ( a ( i +1 , j )) ⊆ Γ( a ( i, j )) t z t ¯ x t form a central elementary abelian normal section of Γ and the map ϕ ( z ) = 1+2 i P with µ c generators. If i ≤ j ≤ min ( i +1 , κ − 1) , then the groups Γ( a ( i, j +1)) ⊆ Γ( a ( i, j )) t z t ¯ x ′ t form a central elementary abelian normal section and the map ϕ ( z ) = 1 + 2 j P of Γ with µ b generators. (c) Let 3 ≤ i ≤ κ − 4 , and put V = Γ( a ( i, i + 2)) ⊇ V 1 = Γ(2 i +2 r ) ⊇ V 2 = Γ( a ( i + 2 , i + 4)) ⊇ V 3 = Γ(2 i +4 r ) . These are normal subgroups of Γ with H ∩ V = 1 ; the group V/V 1 lies in the center of Γ /V 1 , and V 2 /V 3 in that of Γ /V 3 . The map ϕ ( u ′ , u ′′ ) = 1 + 2 i P t u ′ t ¯ x t + 2 i +2 P t u ′′ t ¯ x ′ t , with the entries of u ′ and u ′′ in [0 , 16) and [0 , 4) , respectively, induces an isomorphism of the group S = ( Z / 16) µ c × ( Z / 4) µ b onto V/V 3 , under which 4( Z / 16) µ c × ( Z / 4) µ b corresponds to V 1 /V 3 , and 4( Z / 16) µ c × 0 to V 2 /V 3 .",
+   "proof": [
+    "Proof. (a) If h ∈ O( L ; 2 r ) induces an element of Γ(4 r ), then h − 1 ∈ 4 r +2 κ n ⊆ 4 n , and h = 1 by Theorem 33.2(a) . By the definition of ˜ c , r 2 i c +2 i c r ⊆ 2 i +1 r ; moreover r 2 j b +2 j b r ⊆ 2 j r . (b) Let 2 κ r ⊆ a ′ ⊆ a ⊆ 2 r be subgroups with 2 r a + a 2 r + 2 a ⊆ a ′ . The images of a and a ′ are ideals of 2 ¯ r , and aa ⊆ a ′ . Hence, by Lemma 35.1 , the groups Γ( a ′ ) ⊆ Γ( a ) are normal, and X ↦ 1 + X induces an isomorphism of the F 2 -vector space a / a ′ onto Γ( a ) / Γ( a ′ ), which lies in the center of Γ / Γ( a ′ ). In the two cases 2 a ( i, j ) = a ( i + 1 , j + 1) is contained in the smaller group, a ( i + 1 , j ) or a ( i, j + 1); by (a) it remains to show that this group contains 2 e r for e = min ( i + 2 , j + 1). As j ≥ i , we have e ≥ i + 1; moreover e ≥ j if j ≤ i + 2, and e ≥ j + 1 if j ≤ i + 1. (c) By (a) , 2 r a ( i, i +2)+ a ( i, i +2) 2 r ⊆ 2 i +2 r ⊆ a ( i, i +2), and the same holds with i +2 in place of i ; this gives the assertions on normality, on H ∩ V and on the centers, by Lemma 35.1 220 and (a) , as V ⊆ Γ(4 r ). As a ( i, i + 2) ⊆ 2 i − 1 · 2 r , we have a ( i, i + 2) 2 ⊆ 2 i − 1 2 i +2 r ⊆ 2 i +4 r , Hence, by Lemma 35.1(c) , because i ≥ 3. X ↦ 1 + X induces an isomorphism of a ( i, i + 2) / 2 i +4 r onto V/V 3 ."
+   ],
+   "deps": [
+    "33.2",
+    "35.1"
+   ]
+  },
+  "37.4": {
+   "title": "Definition 37.4",
+   "statement": "Definition 37.4 (Phase estimation for V/V 3 ) . Let 3 ≤ i ≤ κ − 4, and let the groups V, V 1 , V 2 , V 3 , S and the map ϕ be those of Lemma 37.3(c) . For η = ( η ′ , η ′′ ) and u = ( u ′ , u ′′ ) t u ′ t η ′ t η ′′ t u ′′ t / 4 ∈ Q / Z . The characters of V that are trivial on in S put ⟨ η, u ⟩ = P t / 16 + P V 3 are written additively and identified with the η ∈ S , by η ( ϕ ( u )) = exp(2 π i ⟨ η, u ⟩ ). Generalized phase estimation , or briefly phase estimation , on a Γ-register, for consists in applying Hadamard gates to fresh qubits for u ∈ S , then V/V 3 , the operation | u ⟩| Ξ ⟩ ↦ | u ⟩ ∆( ϕ ( u )) | Ξ ⟩ , and then the quantum Fourier transform | u ⟩ ↦| S | − 1 / 2 P η ∈ S exp( − 2 π i ⟨ η, u ⟩ ) | η ⟩ of S . A character η is trivial on V 1 if and only if η ′ ∈ 4( Z / 16) µ c and η ′′ = 0, and its restriction to V 2 is given by η ′ modulo 4. The quantum Fourier transform is a product of a bounded number of gates for each coordinate (Definition A.8 ). As in ( 32.2 ) , phase estimation maps η | η ⟩⊗ P η Ξ, for every vector Ξ that ∆( V 3 ) fixes, where P η is the operator of | 0 ⟩⊗ Ξ to P Lemma 32.5 for M = V and M ′ = V 3 .",
+   "proof": [
+    "(The source gives the argument in surrounding text.)"
+   ],
+   "deps": [
+    "32.5",
+    "37.3",
+    "A.8"
+   ],
+   "fixed": true
+  },
+  "37.5": {
+   "title": "Definition 37.5",
+   "statement": "Definition 37.5 (Selection circuits) . In the situation of Lemma 32.6 , a selection circuit is a unitary circuit S that uses a register for η only as a control and, for every η with Φ η ̸ = 0, maps | η ⟩| 0 ⟩ to ) (X | η ⟩⊗ , o ∈ O a ( o, η ) | o ⟩| 0 ⟩| 0 ⟩ + | Ξ η ⟩| 1 ⟩ for numbers a ( o, η ) as in Lemma 32.6(b) and vectors Ξ η ; the register after that of o consists of ancilla qubits, and the last qubit is the flag qubit . Let A be a unitary circuit that maps η | η ⟩⊗ P η Ξ for every vector Ξ that ∆( M ′ ) fixes; the circuit A − 1 SA applies A , | 0 ⟩⊗ Ξ to P then S , and then the inverse of A . η ∥ Φ η ∥ 2 ( 1 −",
+   "proof": [
+    "(The source gives the argument in surrounding text.)"
+   ],
+   "deps": [
+    "32.6"
+   ],
+   "fixed": true
+  },
+  "37.6": {
+   "title": "Lemma 37.6",
+   "statement": "Lemma 37.6 (Error of A − 1 SA ) . In the situation of Definition 37.5 let φ = P P o a ( o, η ) 2 ) . The circuit A − 1 SA maps | 0 ⟩⊗ Φ to within (2 φ ) 1 / 2 of | 0 ⟩⊗ Υ ⊗| 0 ⟩| 0 ⟩ , where the first factor is the state of the register for η , and Υ is the state of Lemma 32.6 . η | η ⟩⊗ Φ η ; hence the result is | 0 ⟩⊗ Φ a ⊗| 0 ⟩| 0 ⟩ plus a",
+   "proof": [
+    "Proof. The circuit A maps | 0 ⟩⊗ Φ to P vector in which the flag qubit is 1. By Lemma 32.6(b) , its inner product with | 0 ⟩⊗ Υ ⊗| 0 ⟩| 0 ⟩ is at least ∥ Φ a ∥ 2 = 1 − φ . The number φ is the probability that the flag qubit is 1 in the result of the circuit A − 1 SA ."
+   ],
+   "deps": [
+    "32.6",
+    "37.5"
+   ]
+  },
+  "37.7": {
+   "title": "Definition 37.7",
+   "statement": "Definition 37.7 (The groups ∇ ( Z, Z ′ )) . Let Z ′ ⊆ Z be normal subgroups of Γ such that Z/Z ′ lies in the center of Γ /Z ′ , and put ∇ ( Z, Z ′ ) = { ( z 1 , z 2 ) ∈ Z × Z : z 1 z 2 ∈ Z ′ } . The set ∇ ( Z, Z ′ ) is the preimage of the antidiagonal of ( Z/Z ′ ) 2 , that is, of the kernel of the multiplication ( Z/Z ′ ) 2 → Z/Z ′ ; as Γ × Γ acts trivially on ( Z/Z ′ ) 2 by conjugation, ∇ ( Z, Z ′ ) is a normal subgroup of Γ × Γ, of order | Z || Z ′ | . It is generated by Z ′ × Z ′ and the ( z, z − 1 ); hence a pair ( ξ 1 , ξ 2 ) of characters of Z is trivial on it if and only if ξ 1 = ξ 2 and ξ 1 is trivial on Z ′ . By Lemma 32.5(a) , for M = Z × Z and M ′ = Z ′ × Z ′ , the projection Φ ( ξ 1 ,ξ 2 ) of a state Φ that hides ( H × H ) ∇ ( Z, Z ′ ) onto the isotypic component for ( ξ 1 , ξ 2 ) is zero unless ξ 1 = ξ 2 . 221",
+   "proof": [
+    "(The source gives the argument in surrounding text.)"
+   ],
+   "deps": [
+    "32.5"
+   ],
+   "fixed": true
+  },
+  "37.8": {
+   "title": "Lemma 37.8",
+   "statement": "Lemma 37.8 (Restriction to the diagonal) . Let 3 ≤ i ≤ κ − 4 , let V and V 1 be as in Lemma 37.3 (c) , and let Φ hide ( H × H ) ∇ ( V, V 1 ) with respect to a representation ∆ of Γ × Γ . Then Φ hides H Γ( a ( i + 1 , i + 2)) with respect to the representation γ ↦ ∆( γ, γ ) .",
+   "proof": [
+    "Proof. By Lemma 32.4(a) the state Φ hides the group of all γ with ( γ, γ ) ∈ ( H × H ) ∇ ( V, V 1 ). Let ( γ, γ ) = ( hz 1 , h ′ z 2 ) with h, h ′ ∈ H and ( z 1 , z 2 ) ∈∇ ( V, V 1 ). Then h − 1 h ′ = z 1 z − 1 ∈ 2 H ∩ V = 1; hence z 1 = z 2 , and z 2 1 ∈ V 1 . By Lemma 37.3(c) it follows that z 1 ∈ ϕ ( u ′ , u ′′ ) V 3 with u ′ ≡ 0 modulo 2, that is, z 1 ∈ Γ( a ( i + 1 , i + 2)). Conversely, ( z, z ) ∈∇ ( V, V 1 ) for z ∈ Γ( a ( i + 1 , i + 2))."
+   ],
+   "deps": [
+    "32.4",
+    "37.3"
+   ]
+  },
+  "37.9": {
+   "title": "Definition 37.9",
+   "statement": "Definition 37.9 (Systems modulo 2 and 4) . For v ∈ ( Z / 4) n ′′ the vector of least significant bits is ¯ v = v mod 2, and that of most significant bits is the s ∈ F n ′′ 2 with v − 2 s ∈{ 0 , 1 } n ′′ . A system modulo 2 and 4 of type ( n, n ′ , n ′′ ) consists of a matrix L ∈ F n ′ × n , a vector 2 l 0 ∈ F n ′ 2 , and vectors v 1 , . . . , v n and f 0 in ( Z / 4) n ′′ . Its solutions are the y ∈ F n 2 with L y = l 0 t y t v t and y t is regarded as the integer 0 or 1. Let and f ( y ) = 0, where f ( y ) = f 0 + P E = ( ¯ v t ) t ∈ F n ′′ × n ; the system has full rank modulo 2 if the n ′ + n ′′ rows of L and E together 2 are linearly independent.",
+   "proof": [
+    "(The source gives the argument in surrounding text.)"
+   ],
+   "deps": [],
+   "fixed": true
+  },
+  "37.10": {
+   "title": "Lemma 37.10",
+   "statement": "Lemma 37.10 (Solutions of a system modulo 2 and 4) . Let d ≥ 1 and n ≥ n ′ + n ′′ + ( n ′′ + 1)( n ′′ + d ) . There is a unitary circuit of size poly ( n ) that uses a register containing a system modulo 2 and 4 of type ( n, n ′ , n ′′ ) only as a control and maps | 0 ⟩ to X y r ( y ) 1 / 2 | y ⟩| 0 ⟩| 0 ⟩ + | Ξ ⟩| 1 ⟩ , where the last qubit is a flag qubit, Ξ is a vector, and the numbers r ( y ) have the following properties. (a) 0 ≤ r ( y ) ≤ 2 n ′ +2 n ′′ − n for the solutions y , and r ( y ) = 0 for all other y . (b) Let the system be random, and let the n pairs ( l t , v t ) , where l t is the t -th column of L , be independent and uniform in F n ′ 2 × ( Z / 4) n ′′ , and independent of ( l 0 , f 0 ) . Then the expectation of 1 − P y r ( y ) is at most 2 · 2 − d .",
+   "proof": [
+    "Proof. Step 1: translations. Let ⊕ denote the addition in F n 2 . As integers, ( y ⊕ z ) t = y t + z t − t y t z t ¯ v t ∈ F n ′′ 2 , 2 y t z t ; and − 2 v t = 2 ¯ v t in ( Z / 4) n ′′ . Hence, with g ( z ) = P t z t v t and B ( y, z ) = P f ( y ⊕ z ) = f ( y ) + g ( z ) + 2 B ( y, z ) , g ( z ⊕ z ′ ) = g ( z ) + g ( z ′ ) + 2 B ( z, z ′ ) . Let W = { y : L y = l 0 , E y = ¯ f 0 } and D = ker L ∩ ker E . For y ∈ W we have f ( y ) ∈ 2( Z / 4) n ′′ ; on D we have g = 2 γ , for a map γ : D → F n ′′ 2 with γ ( z ⊕ z ′ ) = γ ( z ) + γ ( z ′ ) + B ( z, z ′ ). Step 2: a subspace on which γ is linear. Let the system have full rank modulo 2; then W is an affine space with direction D , and dim D = n − n ′ − n ′′ ≥ ( n ′′ + 1)( n ′′ + d ). Choose u 1 , u 2 , · · · ∈ D in turn. The u ∈ D with B ( u i , u ) = 0 for i ≤ j form a subspace D j of dimension at least dim D − n ′′ j , which contains u 1 , . . . , u j , because B ( z, z ) = E z = 0 on D . Let u j +1 be the first vector of the basis of D j in reduced row echelon form that does not lie in the span of u 1 , . . . , u j ; it exists as long as dim D − n ′′ j > j , hence for j < n ′′ + d . The span U of u 1 , . . . , u n ′′ + d depends only on ( L , E ), and B vanishes on U × U . Hence γ is linear on U , and for y ∈ W the z ∈ U with f ( y ⊕ z ) = 0 are the solutions of the linear system M y z = 1 2 f ( y ), where M y = γ + B ( y, · ) : U → F n ′′ 2 . Their number n ( y ) is 0 or | ker M y | ≥ 2 d , and n ( y ⊕ u ) = n ( y ) for u ∈ U . 222 Step 3: the circuit. If the system does not have full rank modulo 2, the circuit sets the flag qubit to 1 and acts as the identity on the other qubits. Otherwise it prepares the uniform superposition of the y 1 ∈ W and, in a further register, the uniform superposition of the z ∈ U with f ( y 1 ⊕ z ) = 0, or sets the flag qubit to 1 if there is no such z ; it replaces y 1 by y = y 1 ⊕ z ; and it applies to the register of z the inverse of a unitary circuit that prepares the uniform superposition of the elements of U (Lemma 32.2 ). Before the last operation, the component of the state in which the flag qubit is 0 is the sum of the ( | W | n ( y )) − 1 / 2 | y ⟩| z ⟩ over all solutions y and all z ∈ U , as y 1 = y ⊕ z runs through y ⊕ U ⊆ W . The last operation maps it to the sum of the ( | U | / ( | W | n ( y )) ) 1 / 2 | y ⟩| 0 ⟩ over all solutions y . Hence r ( y ) = 2 n ′′ + d / ( | W | n ( y )) ≤ 2 n ′′ / | W | for the solutions y , which proves (a) . y r ( y ) is the proportion of the Step 4: the probability that the flag qubit is 1 . The number P y 1 ∈ W with n ( y 1 ) ̸ = 0, which is at least that of the y 1 for which M y 1 is surjective. In (b) , a given nonzero vector of F n ′ + n ′′ is orthogonal to all n columns of the matrix formed by the 2 rows of L and E with probability 2 − n ; hence the system has full rank modulo 2 except with probability at most 2 n ′ + n ′′ − n ≤ 2 − d . t z t s t , With the vectors s t of most significant bits of the v t we have γ ( z ) = γ 0 ( z ) + P where 2 γ 0 ( z ) is the sum of the vectors z t ¯ v t ∈{ 0 , 1 } n ′′ ⊆ Z n ′′ , modulo 4. Conditionally on L , E , l 0 and f 0 , which determine W , U , γ 0 and B , the s t are independent and uniform; hence, for every y 1 ∈ W , the map M y 1 is uniform among the linear maps U → F n ′′ 2 . Each of the 2 n ′′ − 1 nonzero linear forms on F n ′′ 2 vanishes on the image of M y 1 with probability 2 − n ′′ − d ; hence M y 1 is surjective except with probability at most 2 − d ."
+   ],
+   "deps": [
+    "32.2"
+   ]
+  },
+  "37.11": {
+   "title": "Construction 37.11",
+   "statement": "Construction 37.11 (The circuit W i ) . Let 3 ≤ i ≤ κ − 4, with the notation of Defini- tion 37.4 ; for an integer d ≥ 1 put n 0 = µ c + µ b + ( µ b + 1)( µ b + d ) , w W = 2 n 0 + 4( µ c + d ) = 6 µ c + 2 µ 2 b + (2 d + 4) µ b + 6 d. The registers. The circuit W i acts on w W registers p ∈P , each with a representation ∆ p of Γ × Γ; hence Γ I acts on their tensor product, where I = P × { 0 , 1 } , and ( p, 0) and ( p, 1) index the two factors of Γ × Γ at p . The set P is partitioned into two sets Y and X of n 0 registers each, and four sets A 1 , A 2 , B 1 , B 2 of µ c + d registers each. Let O = F P 2 . For o ∈ O the disjoint subsets A ( o ) and B ( o ) of I are given by Table 37.1 , and ι o : Γ × Γ → Γ I maps ( g, g ′ ) to the family with component g at the elements of A ( o ), g ′ at those of B ( o ), and 1 at the others. The selection circuit. The circuit W i is the circuit A − 1 SA of Definition 37.5 , where S is the following selection circuit, for G 0 = Γ I , M = V I and M ′ = V I 3 in Lemma 32.6 ; the circuit A is phase estimation for V/V 3 on all factors. Here η = ( η c ) c ∈I is a family of characters of V/V 3 , one for each factor. If η ′ ( p, 0) ̸ ≡ η ′ ( p, 1) modulo 4 for some p , the selection circuit sets the flag qubit to 1 and acts as the identity on the other qubits. For the other η , and W ⊆I , c ∈ W η c , and put let η ( W ) = P τ p = η ′ ¯ τ p = τ p mod 2 , δ p = 1 ( η ′ ) , v p = η ′′ ( p, 0) mod 4 , 4 ( p, 1) − η ′ ( p, 0) ( p, 1) − η ′′ ( p, 0) , with τ p , δ p ∈ ( Z / 4) µ c and v p ∈ ( Z / 4) µ b . 223 p in elements of A ( o ) elements of B ( o ) if o p changes from 0 to 1 Y none ( p, o p ) η ′ ( A ) − η ′ ( B ) changes by 4 δ p X ( p, 1 − o p ) ( p, o p ) η ′ ( A ) − η ′ ( B ) changes by 8 δ p none A 1 ( p, 0) if o p = 1 η ′ ( A ) changes by τ p modulo 4 A 2 ( p, 0) and ( p, 1) if o p = 1 none η ′ ( A ) changes by 2 τ p modulo 4 B 1 , B 2 none as A ( o ) on A 1 , A 2 as η ′ ( A ) on A 1 , A 2 , with B in place of A Table 37.1: The sets A ( o ) and B ( o ), and the effect of o p on the sums η ′ ( A ) and η ′ ( B ). The states of the qubits for the restrictions of o to A 1 , A 2 , B 1 , B 2 , Y and X are prepared in this order. On the first four sets the circuit prepares the uniform superpositions of the solutions of linear systems over F 2 , X X X (X X ) mod 2 , 2 Y ∪ X ¯ τ p , Y ∪ X τ p + A 1 o p ¯ τ p = A 2 o p ¯ τ p = 1 A 1 o p τ p (37.1) X X X (X X ) mod 2 . 2 B 1 o p ¯ τ p = X ¯ τ p , B 2 o p ¯ τ p = 1 X τ p + B 1 o p τ p Let A 0 and B 0 be A ( o ) and B ( o ) for the o with these restrictions to the first four sets ) , and o p = 0 for p ∈ Y ∪ X , and let d 0 = 1 ( η ′ ( A 0 ) − η ′ ( B 0 ) f 0 = η ′′ ( A 0 ) + η ′′ ( B 0 ) and 4 ¯ δ p = δ p mod 2. On Y and X the selection circuit applies the circuit of Lemma 37.10 , for the systems of type ( n 0 , µ c , µ b ) X X f 0 + Y o p ¯ δ p = d 0 mod 2 , Y o p v p = 0 ∈ ( Z / 4) µ b , (37.2) ( ) X X X d 0 + mod 2 , η ′′ ( B 0 ) + 2 X o p ¯ δ p = 1 Y o p δ p X o p v p = 0 ∈ ( Z / 4) µ b . The flag qubit is set to 1 if a division by 2 or 4 in these formulas is not defined, a linear system has no solution, or the flag qubit of a circuit of Lemma 37.10 is 1. Informally, the linear systems ( 37.1 ) make the sums of the components η ′ c over A and over B divisible by 4; the two systems ( 37.2 ) modulo 2 and 4, on Y and X , make these two sums equal, and the sums of the components η ′′ c over A and over B zero.",
+   "proof": [
+    "(The source gives the argument in surrounding text.)"
+   ],
+   "deps": [
+    "32.6",
+    "37.10",
+    "37.5"
+   ],
+   "fixed": true
+  },
+  "37.12": {
+   "title": "Proposition 37.12",
+   "statement": "Proposition 37.12 (Conversion by the circuit W i ) . Let the w W registers of the circuit W i p Φ p , where either all Φ p hide ( H × H ) ∇ ( V 2 , V 3 ) ( first case ) , or all Φ p be in the state N hide HV 2 × HV 2 ( second case ) . Then W i maps this state to within 4 · 2 − d/ 2 of a state that o | o ⟩⟨ o | ⊗ ∆ ◦ ι o of Γ × Γ , where hides ( H × H ) ∇ ( V, V 1 ) with respect to the representation P p ∆ p . ∆= N",
+   "proof": [
+    "Proof. Step 1: the hypotheses of Lemma 32.6 . Let the Φ p hide K ′ ; let V ′ = V 3 in the p Φ p , which first case, and V ′ = V 2 in the second. In Lemma 32.6 let G 0 = Γ I , Φ = N hides K 0 = K ′ P , M = V I , M ′ = V I 3 , G = Γ × Γ and E = ∇ ( V, V 1 ). We claim that ι − 1 o ( K 0 ) = K = HV ′ × HV ′ for every o . The two components of ι o ( g, g ′ ) at p are ( g, 1) or (1 , g ) for p ∈ Y , ( g, g ′ ) or ( g ′ , g ) for p ∈ X , and (1 , 1), ( g, 1), ( g, g ), ( g ′ , 1) or ( g ′ , g ′ ) for the other p . In the second case, where K ′ = HV 2 × HV 2 , the claim follows from this list. In the first case let ( g, 1) = ( hz 1 , h ′ z 2 ) with h, h ′ ∈ H and ( z 1 , z 2 ) ∈∇ ( V 2 , V 3 ). Then z 2 ∈ H ∩ V = 1; hence z 1 ∈ V 3 , and g ∈ HV 3 . If g ∈ HV 3 and ( g, g ′ ) = ( hz 1 , h ′ z 2 ), then z 1 ∈ HV 3 ∩ V = V 3 ; hence z 2 ∈ V 3 , and g ′ ∈ HV 3 . Conversely, HV 3 × HV 3 ⊆ K ′ . As H ∩ V = 1, we have K ∩∇ ( V, V 1 ) = V ′ × V ′ and K ∇ ( V, V 1 ) = ( H × H ) ∇ ( V, V 1 ). Hence the state Υ of Lemma 32.6 hides ( H × H ) ∇ ( V, V 1 ), and | V || V 1 | q = that is, q = 2 6 µ c +4 µ b − w W or q = 2 2 µ c +4 µ b − w W (37.3) | V ′ | 2 2 w W , 224 in the first and in the second case, respectively. The group K ′ ∩ ( V × V ) is ∇ ( V 2 , V 3 ) in the first case, and V 2 × V 2 in the second. Hence, by Lemma 32.5(a) , Φ is the sum of the vectors Φ η , of equal norms, over the set E of families η with η ′ ( p, 0) ≡ η ′ ( p, 1) modulo 4 for all p in the first case, and with η ′ c ≡ 0 modulo 4 for all c in the second. Step 2: the selection circuit. The character η ◦ ι o of V × V is ( η ( A ) , η ( B )), for A = A ( o ) and B = B ( o ); it is trivial on ∇ ( V, V 1 ) if and only if η ( A ) = η ( B ) and η ( A ) is trivial on V 1 , that is, if η ′ ( A ) ≡ η ′ ( B ) ≡ 0 (mod 4) , η ′ ( A ) = η ′ ( B ) , η ′′ ( A ) = η ′′ ( B ) = 0 . Let η ∈E . Modulo 4 we have η ′ ( p, 0) ≡ η ′ ( p, 1) ≡ τ p and η ′ ( p, 0) + η ′ ( p, 1) ≡ 2 τ p = 2 ¯ τ p ; hence η ′ ( A ) ≡ P A 2 o p ¯ τ p , which vanishes if and only if the first line of Y ∪ X τ p + P A 1 o p τ p + 2 P ( 37.1 ) holds; likewise for η ′ ( B ) and the second line. If they hold, then d 0 is defined, and by Table 37.1 ( X X ) X η ′ ( A ) − η ′ ( B ) = 4 , d 0 + η ′′ ( A ) + η ′′ ( B ) = f 0 + Y o p δ p + 2 X o p ¯ δ p Y o p v p , X o p v p . as A ∪ B contains ( p, 0) and ( p, 1) for every p ∈ X ; moreover η ′′ ( B ) = η ′′ ( B 0 ) + P Hence Sol( η ) consists of the o that satisfy ( 37.1 ) and ( 37.2 ), and a ( o, η ) 2 is the product of two numbers r ( y ) of Lemma 37.10 and of the reciprocals of the numbers of solutions of the four linear systems. A linear system with µ c equations and µ c + d unknowns has no solution or at least 2 d solutions; in the second case, where all τ p vanish, it has 2 µ c + d solutions. By Lemma 37.10(a) and ( 37.3 ) , a ( o, η ) 2 is at most 2 − 4 d 2 2( µ c +2 µ b − n 0 ) = q in the first case, and at most 2 − 4( µ c + d ) 2 2( µ c +2 µ b − n 0 ) = q in the second. Step 3: the probability that the flag qubit is 1 . The number φ of Lemma 37.6 is the expectation, for η uniform on E , of the probability that the flag qubit of the selection circuit is 1. Write η ′ ( p,j ) = τ p + 4 ϵ ( p,j ) with ϵ ( p,j ) ∈ ( Z / 4) µ c , where τ p is identified with its representative with entries in [0 , 4). The τ p , which are uniform in the first case and zero in the second, the ϵ ( p, 0) , the δ p = ϵ ( p, 1) − ϵ ( p, 0) , the η ′′ ( p, 0) and the v p , over all p , are independent, and the last four are uniform. If the τ p are uniform, each of the four linear systems has a matrix with µ c rows and µ c + d independent uniform columns, which are independent of its right-hand side; hence it has a solution except with probability at most 2 − d . If all τ p vanish, each of the four systems has a solution. Fix the τ p , the solutions ( o p ) of the four linear systems, and p 1 ∈ Y . Then d 0 − ϵ ( p 1 , 0) and f 0 − η ′′ ( p 1 , 0) are functions of the ϵ ( p, 0) , δ p , η ′′ ( p, 0) and v p other than ϵ ( p 1 , 0) and η ′′ ( p 1 , 0) . Hence d 0 , f 0 , the ( δ p , v p ) for all p , and the ϵ ( p, 0) and η ′′ ( p, 0) with p ̸ = p 1 are independent and uniform. The system on Y has the columns ( ¯ δ p , v p ) with p ∈ Y , and its right-hand side is given by d 0 and f 0 . The system on X has the columns ( ¯ δ p , v p ) with p ∈ X ; its right-hand side is a function of d 0 , of the δ p with p ∈ Y , of the o p with p ∈ Y , and of η ′′ ( B 0 ), which involves only the η ′′ ( p, 0) with p / ∈ Y and the v p with p ∈ B 2 . Hence both systems satisfy the hypothesis of Lemma 37.10(b) , and φ ≤ 4 · 2 − d + 2 · 2 − d + 2 · 2 − d . By Lemma 37.6 the distance is at most (2 φ ) 1 / 2 ≤ 4 · 2 − d/ 2 ."
+   ],
+   "deps": [
+    "32.5",
+    "32.6",
+    "37.10",
+    "37.6"
+   ]
+  },
+  "37.13": {
+   "title": "Theorem 37.13",
+   "statement": "Theorem 37.13 (Stabilizers in Γ(2 r )) . Let µ c , µ b and the basis of r be as in Definition 37.1 , let κ ≥ 7 , and let Γ = Γ(2 r ) have the series of Definition 35.4 for j 0 = 0 and this basis, of length ℓ = κ − 1 and with all numbers of generators equal to D . Let T , U , Prep , Ψ and ε 1 225 be as in Theorem 32.16 , for this series and the image H of O( L ; 2 r ) , and let 1 ≤ d ≤ T be an integer. Then the assertions of Theorem 32.16 hold with δ = 4 · 2 − d/ 2 , S = ¯ µ ℓ (1 + ℓD ) h, h = 2 ( D + 1) 8 w ⌊ ( κ − 5) / 2 ⌋ , W where w W = 6 µ c + 2 µ 2 b + (2 d + 4) µ b + 6 d ; the elementary operations of the circuit can be computed, in poly ( T ) steps each, from T , µ c , µ b , κ , d and the given algorithms and circuits.",
+   "proof": [
+    "Proof. By Proposition 32.15 it suffices to construct, for 1 ≤ i ≤ ℓ , a preparation circuit U i for H Γ(2 i +1 r ) that applies Prep at most h times and has an error of at most h ( ε 1 + δ ), size at most h poly( T ) and space at most poly( T ). Step 1: preparation circuits. In this proof a preparation circuit for a subgroup K of Γ or of Γ × Γ is defined as in Definition 32.13 , with K in place of H Γ i and, for a subgroup of Γ × Γ, with Γ × Γ in place of Γ. We define by recursion unitary circuits on fresh qubits: the preparation circuits U ( a ), each of which ends with the embedding into ϱ ⊗ 1 for Γ, and the preparation circuits U 2 ( i ), each of which ends with this embedding for Γ × Γ, whose group register consists of two group registers for Γ. Within each circuit the preparation circuits are applied one after the other. (1) U (2 κ r ) applies Prep and then, to its register, the embedding of U into ϱ ⊗ 1. (2) If Γ( a ) / Γ( a ′ ) is a central elementary abelian normal section with µ generators, then U ( a ) is obtained from U ( a ′ ) by conversion if it consists of µ + 1 applications of U ( a ′ ), of the operations of Proposition 32.9(a) , and of the embedding of the representation controlled by y into ϱ ⊗ 1. (3) For i ∈{ κ − 2 , κ − 3 } , U ( a ( i, i + 2)) is obtained from U (2 κ r ) by successive conversions along the sequence 2 κ r , a ( κ − 1 , κ ), a ( κ − 2 , κ ), a ( κ − 2 , κ − 1), a ( κ − 3 , κ − 1), up to the term a ( i, i + 2), and U 2 ( i ) applies U ( a ( i, i + 2)) twice and then, to the two distinguished group registers, the embedding of the representation of Lemma 32.4(b) into ϱ ⊗ 1. (4) For 3 ≤ i ≤ κ − 4, U 2 ( i ) carries out w W applications of U 2 ( i + 2), then the circuit W i , and then applies, to the distinguished group registers of these applications and the qubits of o , the embedding of the representation of Proposition 37.12 into ϱ ⊗ 1. (5) For these i , U ( a ( i, i + 2)) carries out µ c + 1 applications of U 2 ( i ), then applies to their registers, on each of which γ ∈ Γ acts as ( γ, γ ), the operations of Proposition 32.9(a) for the normal section Γ( a ( i, i + 2)) / Γ( a ( i + 1 , i + 2)), and then applies the embedding into ϱ ⊗ 1 as in (2) . (6) For 3 ≤ j ≤ κ − 4, U (2 j r ) is obtained from U ( a ( j, j + 2)) by successive conversions along the sequence a ( j, j + 2), a ( j, j + 1), 2 j r ; U (4 r ) is obtained from U (8 r ) by conversion; and for j ≥ κ − 3, U (2 j r ) is obtained from U (2 κ r ) by successive conversions along the sequence 2 κ r , 2 κ − 1 r , . . . , 2 j r . All these normal sections are central, by Lemma 37.3(b) and Proposition 35.3(b) . Let U i = U (2 i +1 r ). Step 2: the prepared states. For each of these circuits let h ′ be the number of its applications of Prep , and t ′ that of its applications of the circuits W i . For U (2 κ r ) we have h ′ = 1 and t ′ = 0. We show by induction on the depth of the recursion that t ′ < h ′ ; that U ( a ) maps | 0 ⟩ to within h ′ ε 1 + t ′ δ of a state that hides H Γ( a ); and that U 2 ( i ) maps | 0 ⟩ to within the same distance of a state that hides ( H × H ) ∇ ( Γ( a ( i, i + 2)) , Γ(2 i +2 r ) ) if i ≤ κ − 4, and of a 226 state that hides H Γ( a ( i, i + 2)) × H Γ( a ( i, i + 2)) if i ≥ κ − 3. All operations are unitary; hence the results of the preparation circuits that a circuit applies may be replaced by these states, which changes the result by at most the sum of their distances. For these states the assertions follow from Proposition 32.9(a) , Lemma 32.4(b) , Proposition 37.12 , where V 2 = Γ( a ( i +2 , i +4)) and V 3 = Γ(2 i +4 r ), and Lemma 37.8 , each combined with Lemma 32.11 . If a circuit carries out n ′ ≥ 2 applications of a preparation circuit for which t ′ and h ′ have the values t ′′ and h ′′ , with t ′′ < h ′′ , then t ′ ≤ n ′ t ′′ + 1 ≤ n ′ ( h ′′ − 1) + 1 < n ′ h ′′ = h ′ . Step 3: the number of applications of Prep . Let p ( i ) be the number of applications of Prep in U 2 ( i ). Then p ( i ) ≤ 2 ( D + 1) 4 for i ≥ κ − 3, and p ( i ) = w W p ( i + 2) for i ≤ κ − 4; hence p ( i ) ≤ 2 ( D + 1) 4 w ⌊ ( κ − 2 − i ) / 2 ⌋ . For 3 ≤ j ≤ κ − 4 the number of applications of Prep in W U (2 j r ) is ( µ b + 1) 2 ( µ c + 1) p ( j ) ≤ ( D + 1) 3 p ( j ); for j = 2 there is a further factor D + 1, and for j ≥ κ − 3 the number is at most ( D + 1) 3 . Hence every U i applies Prep at most h times. Step 4: size and space. The size and the space are bounded as in the proof of Theorem 32.16 : all representations except U act on group registers; the strings of Definition 35.4 , for the basis of Definition 37.1 , that represent the values of the maps ϕ of Lemma 37.3 consist of the bits of the argument and of zeros, in positions that depend only on µ c , µ b , κ and the normal section; the selection circuits have size poly ( T ), as w W ≤ poly ( T ); every preparation circuit except U (2 κ r ) applies at least two preparation circuits, so that there are fewer than 2 h ′ applications of preparation circuits in it; and the preparation circuits are nested to a depth of at most 2 ℓ . Outside Prep and the circuit for the controlled action of U , the gate diag (1 , 1 , 1 , e 2 π i / 16 ) of Definition A.8 and its inverse occur only in the quantum Fourier transforms and their inverses in the circuits W i . The circuit of Theorem 37.13 retains the stated properties if each of these gates is replaced by a phase shift as in Fact A.10(b) , with an error so small that each W i changes by at most 2 − d /h . In fact, in the notation of the proof, the error of U i is then at most h ′ ε 1 + t ′ ( δ + 2 − d /h ) ≤ h ( ε 1 + δ ), as t ′ < h ′ ≤ h and 2 − d ≤ δ ; and the size of W i is at most poly( T ), as log h ≤ poly( T )."
+   ],
+   "deps": [
+    "32.11",
+    "32.13",
+    "32.15",
+    "32.16",
+    "32.4",
+    "32.9",
+    "35.3",
+    "35.4",
+    "37.1",
+    "37.12",
+    "37.3",
+    "37.8",
+    "A.10",
+    "A.8"
+   ]
+  },
+  "37.14": {
+   "title": "Theorem 37.14",
+   "statement": "Theorem 37.14 (Generators of O( L ; 2 r )) . There is an absolute constant C 4 with the following property. Let 1 ≤ k ≤ r be integers. Consider inputs as in Theorem 36.3 such that all sets Ω i are singletons, j 0 = 0 , and dim F 2 r / ˜ c ≤ 2 kr (Definition 37.1 ) . For these inputs there is a uniform circuit with the properties stated in Theorem 36.3 , with k as a further parameter, of size at most S k ( r, R ) poly ( β ) and space at most poly ( β ) , where, with the numbers λ and κ of Definition 36.1 , S k ( r, R ) = min ( r 2 + 1 , C 4 ( kr + ( kr ) 1 / 2 λ ) ) κ + C 4 .",
+   "proof": [
+    "Proof. Step 1: the circuits. The circuit of Theorem 36.3 , with D 2 = D , has size at most S poly ( β ), where S ≤ Cλ 3 ( D + 1) κ , D ≤ r 2 and λ ≤ poly ( β ). For all values of the parameters the size is therefore at most ( r 2 + 1) κ + C 4 poly ( β ), and for D ≤ 2 kr and C 4 ≥ 3 it is at most S k ( r, R ) poly ( β ). For D > 2 kr let µ b = 2 kr ; we construct a second circuit, whose size is bounded in terms of the second argument of the minimum; the choice between the two circuits depends only on the parameters. The second circuit differs from that of the proof of Theorem 36.3 only in part 1, in which it computes a basis as in Definition 37.1 , and applies the circuit of Theorem 37.13 in place of that of Theorem 32.16 . As 6 ≤ 2 d + 4 and µ c + µ b = D ≤ r 2 , we have w W ≤ 2 r 4 + (2 d + 4) r 2 + 6 d ≤ 24 dr 4 . Hence, as in the proof of Lemma 36.2(a) , the number S of Theorem 37.13 is at most S max . It follows that part 1 returns 227 generators of H except with probability at most 2 − 4 + S ε 1 + S· 4 · 2 − d/ 2 ≤ 2 − 4 +2 − 4 +2 − 5 < 1 4 , and Steps 2 and 3 of the proof of Theorem 36.3 apply. Step 2: the size of the second circuit. We have w W ≤ 6 D + 2 µ 2 b + 12 dµ b with d = 2 9 λ 2 , and D 1 / 2 ≤ r ; hence w 1 / 2 λ ) ≤ 237 ( kr + ( kr ) 1 / 2 λ ). Moreover W ≤ w = 79 ( D 1 / 2 + µ b + µ 1 / 2 b ( D + 1) 8 ≤ w 16 and ¯ µ ℓ (1 + ℓD ) ≤ Cλ 3 w 4 ; hence S ≤ Cλ 3 w κ +15 , which is at most ( C 4 ( kr + ( kr ) 1 / 2 λ ) ) κ + C 4 poly( β ) for C 4 ≥ 237."
+   ],
+   "deps": [
+    "32.16",
+    "36.3",
+    "37.1",
+    "37.13",
+    "36.1",
+    "36.2"
+   ]
+  },
+  "37.15": {
+   "title": "Lemma 37.15",
+   "statement": "Lemma 37.15 (Bounds for the number of steps) . For every C ′ ≥ 1 there is a C with the following property. Let m , k and β be integers with 1 ≤ k ≤ 2 m , m ≤ β and β ≥ 2 , and let R ∗ ≥ 1 be a real number. Let an algorithm consist of at most β C ′ executions of uniform circuits and their inverses, including executions inside other circuits, and of at most β C ′ further steps for each elementary operation of these circuits. Let the parameters of these circuits satisfy r ≤ C ′ m and R ≤ R ∗ ≤ C ′ m 2 , and let the parameter denoted by β in Theorems 36.3 and 37.14 be at most β C ′ . (a) If these circuits are those of Theorem 37.14 , and the values k ′ of the parameter denoted by k in that theorem are at most C ′ k , then the number of steps of the algorithm is at most ( km ) log R ∗ β C , and at most ( km ) 2 log m β C . (b) If these circuits are those of Theorem 36.3 , all with the same D , j 0 and ( µ j ) , then the number of steps of the algorithm is at most w 2 log m Q j<j 0 ( µ j + d ) · β C , where w and d ≤ C log 2 (4 m ) are the largest values, for these circuits, of the numbers w and d of Definition 36.1 ; if D ≥ m/C ′ , then w may be replaced by D .",
+   "proof": [
+    "Proof. (a) As λ ≤ C log 2 m ≤ C ( km ) 1 / 2 , the second argument of the minimum in S k ′ ( r, R ) is at most C km ; and κ ≤ log R + 7 by Lemma 36.2(b) . As km ≤ 2 m 2 , the factors C κ + C 4 and ( km ) C 4 +7+log C ′ are at most (2 m ) C ≤ β 2 C . (b) Use Lemma 36.2(c) , where w log R ≤ w 2 log m w log C ′ , and likewise for D . The constant C 3 in ( 31.1 ) is chosen as follows. The bounds of Part 5 that contain T k ( m, β ) or T 0 ( m, β ) are proved with ( km ) 2 log m β C or β C in place of these functions; C 3 is the largest of these finitely many constants C ."
+   ],
+   "deps": [
+    "36.1",
+    "36.2",
+    "36.3",
+    "37.14"
+   ]
+  },
+  "38.1": {
+   "title": "Proposition 38.1",
+   "statement": "Proposition 38.1 (List decoding up to distances 1 − τ and 1) . Let β ≥ m ≥ 1 and 1 ≤ k ≤ m + 1 be integers, 0 < ε ≤ 1 2 and 0 < τ ≤ 1 2 rational numbers, and R 1 > 0 a real number with R 2 1 ∈ Q ; let ε , τ and R 2 1 have at most β bits. Let q be the least positive integer with q 2 τ 2 ≥ 4 mR 2 1 , put k ′ = min( k + 1 , m + 1) , R = max( R 2 1 , 1 /τ ) , and let S k ′ ( m + 1 , R ) be as in Theorem 37.14 . The input of the following circuits has at most β bits; it consists of a Gram matrix G of an integral form b on a lattice Λ of rank m , a full-rank set ( χ i ) in Λ ♯ of Gram–Schmidt norm at most R 1 , and a target t ∈ Λ Q , where the rank of G modulo 2 is at most k − 1 . (a) There is a uniform circuit with parameters m , k , β , ε , τ and R 2 1 , of size at most q S k ′ ( m + 1 , R ) poly ( β ) and space at most q poly ( β ) , every output of which is a subset of E τ ( t ) = { z ∈ t + Λ : ∥ z ∥≤ 1 − τ } , represented as a sorted list. With probability at least 1 − ε the output is E τ ( t ) . The set E τ ( t ) has at most ( m + 1) q elements. (b) Let τ = 1 / (10 m ) . There is a uniform circuit with parameters m , k , β , ε and R 2 1 , of size at most (2 m + 1) q S k ′ ( m + 1 , R ) poly ( β ) and space at most q poly ( β ) , every output of which is a subset of E 0 ( t ) = { z ∈ t + Λ : ∥ z ∥≤ 1 } , represented as a sorted list. With probability at least 1 − ε the output is E 0 ( t ) .",
+   "proof": [
+    "Proof. The proofs of (a) and (b) are those of Proposition 27.1 and of Corollary 27.2 , with the following changes; the lattices J j and the vectors t ′ , χ 0 and χ ′ i are those of Step 1 of the proof of Proposition 27.1 . The circuit of Theorem 5.2 for J j is replaced by the decomposition circuit, with G the circuit of Theorem 37.14 for the pair J j ⊆ J ♯ j of rank m + 1, for Ω= ∅ and with k ′ in place of k . By Corollary 36.5 every output consists of pairwise orthogonal unimodular summands of J j , and with probability at least 3 4 it consists of all the indecomposable ones. In Lemma 6.1(c) the vector χ 0 is orthogonal to all χ i , and χ ′ i − χ i is a multiple of χ 0 ; so the Gram–Schmidt vectors of χ 0 , χ ′ 1 , . . . , χ ′ m are χ 0 , ˜ χ 1 , . . . , ˜ χ m , and their squared norms are at most max (1 /τ, R 2 1 ) = R . The full-rank set χ 0 , χ ′ 1 , . . . , χ ′ m in J ♯ j is taken for both ( v i ) and ( v ′ i ) of Theorem 36.3 , and Theorem 37.14 is applied with R 1 / 2 in place of R 1 and with this value of R . A Gram matrix of J j is obtained from T T GT , where G is the given Gram matrix and T an integer matrix, by adjoining one row and one column; this increases the rank modulo 2 by at most two. Hence dim F 2 ( J j + 2 J ♯ j ) / 2 J ♯ j ≤ k ′ , and dim F 2 r / ˜ c ≤ 2 k ′ ( m + 1) by Lemma 37.2 . The estimate ∥ t ′ − t ∥≤ √ m R 1 / (2 q ) requires only that ( χ i ) have Gram–Schmidt norm at most R 1 . The decomposition circuits for the lattices J j are executed one after the other, and between the executions only a list of q poly ( β ) bits is stored; this gives the bound for the space."
+   ],
+   "deps": [
+    "27.2",
+    "36.3",
+    "36.5",
+    "37.14",
+    "37.2",
+    "5.2",
+    "6.1",
+    "27.1"
+   ]
+  },
+  "38.2": {
+   "title": "Proposition 38.2",
+   "statement": "Proposition 38.2 (Gaussian sampling and short dual vectors) . Let b be an integral form on a lattice of rank m , given by a Gram matrix whose rank modulo 2 is at most k − 1 , where 1 ≤ k ≤ m + 1 , and let β ≥ 2 bound the bit length of the input. (a) Proposition 7.3 holds with ( km ) 2 log m poly( β ) in place of N ( m + 1 , 145 m 2 ) poly( β ) . 229 (b) Proposition 7.5 holds with m 2 log m poly ( β ) in place of N ( m + 1 , 145 m 2 ) poly ( β ) , for every integral form b . (c) If k = 1 , then there is a quantum algorithm with the input, the output and the probability of ‘failure’ stated in Proposition 30.1 that runs in at most m 2 log m poly ( β ) steps and in quantum space at most m 2 log m poly( β ) .",
+   "proof": [
+    "Proof. (a) Execute the circuit of Proposition 38.1(a) for τ = 1 2 and R 1 = 12 m , and return the element z of its output with b ( z, z ) < 1 4 if there is one (there is at most one), and ‘none’ otherwise. For inputs in which the rank of the Gram matrix modulo 2 is at most k − 1, this circuit has the properties of the decoder of Proposition 6.3 , except for the bound for the size; it replaces this decoder in the proof of Proposition 7.3 . Its size is at most ⌈ 48 m 3 / 2 ⌉S k ′ ( m + 1 , 144 m 2 ) poly( β ) ≤ ( km ) 2 log m poly( β ), by Lemma 37.15(a) . (b) In Step 1 of the proof of Proposition 7.5 let a be the least integer with 2 a ≥ ℓ 2 / (12 m ) 2 , and replace a by 2 a in the rest of that step. The Gram matrix of 2 ab vanishes modulo 2; hence (a) , with k = 1, applies to the circuits of Proposition 7.3 in the algorithm of Proposition 7.4 , √ √ 2 ; otherwise and ℓ i +1 ≤ 6 m 2 a . If ℓ 2 ≥ 2 (12 m ) 2 , then 2 a ≤ 2 ℓ 2 / (12 m ) 2 and ℓ i +1 ≤ ℓ i / √ 2 m ≤ 12 m . Hence there are at most ⌈ 2 log ℓ 0 ⌉ iterations. a = 1, and ℓ i +1 ≤ 6 (c) This follows from (a) ."
+   ],
+   "deps": [
+    "30.1",
+    "37.15",
+    "38.1",
+    "6.3",
+    "7.3",
+    "7.4",
+    "7.5"
+   ]
+  },
+  "38.3": {
+   "title": "Theorem 38.3",
+   "statement": "Theorem 38.3 (Bounds for integral lattices) . Let b be an integral form on a lattice Λ of rank m ≥ 1 , given by its Gram matrix on a basis of Λ , let k − 1 be the rank of this matrix modulo 2 , and let 0 < ε ≤ 1 2 be a rational number. Let R 1 be a real number with 1 ≤ R 1 ≤ 12 m and R 2 1 ∈ Q , ( χ i ) a full-rank set in Λ ♯ of Gram–Schmidt norm at most R 1 , and 0 ≤ τ ≤ 1 2 a rational number. In each part let β ≥ 2 bound the bit length of the input, and put T k,R = ( km ) log R T 0 ( m, β ) , R = max ( R 2 1 , min(1 /τ, 10 m ) ) , with the convention min(1 /τ, 10 m ) = 10 m for τ = 0 . (a) (Short dual vectors) There is a Las Vegas quantum algorithm that computes from the Gram matrix, in an expected number of at most T 1 ( m, β ) steps and in quantum space at most T 1 ( m, β ) , a full-rank set in Λ ♯ of norm at most 12 m and a basis of Λ ♯ of Gram–Schmidt norm at most 12 m . (b) (List decoding) There is a quantum algorithm that, given the Gram matrix, ( χ i ) , R 2 1 , τ , ε and a target t ∈ Λ Q , returns, in at most T k,R steps and in quantum space at most β C , a set of points of Λ within distance 1 − τ of t . With probability at least 1 − ε it is the set of all these points. (c) (Gaussian sampling) Let Σ be a positive definite operator on Λ R that is symmetric with respect to b and has a rational matrix, let c ∈ Λ Q , and suppose that (Tr Σ − 1 ) 1 / 2 + ( 28 ln(2 /ε ) ∥ Σ − 1 ∥ ) 1 / 2 ≤ (1 − τ ) (8 π ) 1 / 2 . (Width for radius 1 − τ ) There is a quantum algorithm that, given the Gram matrix, ( χ i ) , R 2 1 , τ , ε , Σ and c , returns, in at most T k,R steps and in quantum space at most T k,R , an element of Λ ♯ √ whose distribution is within statistical distance ε of D Λ ♯ , Σ ,c . Moreover, there is a √ y D Λ ♯ , Σ ,c ( y ) 1 / 2 | y ⟩⊗ unitary circuit of size at most T k,R that maps | 0 ⟩ to within ε of P | 0 ⟩ , where y is represented by the integers b ( y, e i ) for the given basis ( e i ) of Λ . 230 (d) (Unimodular summands) There is a quantum algorithm that, given the Gram matrix, ( χ i ) , R 2 1 and ε , returns, in at most ( km ) log R 2 1 T 0 ( m, β ) steps and in quantum space at most β C , pairwise orthogonal unimodular summands of Λ . With probability at least 1 − ε they are all the indecomposable unimodular summands of Λ . For R 1 = 12 m and τ = 0 the bounds in (b) , (c) and (d) hold with T k ( m, β ) in place of T k,R and of ( km ) log R 2 1 T 0 ( m, β ) .",
+   "proof": [
+    "Proof. (a) Execute the algorithm of Proposition 38.2(b) with ε = 1 2 until its output is not ‘failure’, and apply Lemma A.1 ; the expected number of executions is at most two. (b) If τ ≥ 1 / (10 m ), let C 0 be the circuit of Proposition 38.1(a) ; otherwise let C 0 be that of Proposition 38.1(b) , followed by the deletion, from its output, of the elements z with b ( z, z ) > (1 − τ ) 2 . Execute C 0 , and return the points t − z for the z in its output. As R ≤ 144 m 2 and q ≤ Cm 5 / 2 , by Lemma 37.15(a) the size of C 0 is at most ( km ) log R poly ( β ), and its space is at most poly( β ). (c) The proof is that of Theorem 26.1(b) , with ϱ = 1 − τ , with the circuit C 0 of the proof of (b) , constructed for 2 − 8 ε 2 in place of ε , and with ( Width for radius 1 − τ ) in place of ( Width for radius 1 ). The size of the circuit is that of C 0 up to a factor poly( β ). (d) Apply Theorem 31.2(a) to Λ ⊆ Λ ♯ , with ( χ i ) as the full-rank set in L and in N ♯ ; as R 1 ≥ 1, the number denoted by R in that theorem is at most R 2 1 . Here dim F 2 (Λ+2Λ ♯ ) / 2Λ ♯ = k − 1, so that the number denoted by k in that theorem is max (1 , k − 1) ≤ k ; the bound on the number of steps follows from Lemma 37.15(a) . For R 1 = 12 m and τ = 0 we have R = R 2 1 = 144 m 2 , and ( km ) log 144 ≤ poly( β )."
+   ],
+   "deps": [
+    "26.1",
+    "31.2",
+    "37.15",
+    "38.1",
+    "38.2",
+    "A.1"
+   ]
+  },
+  "38.4": {
+   "title": "Corollary 38.4",
+   "statement": "Corollary 38.4 (Bound for the Gaussian sampler) . There are quantum algorithms A 0 and A 1 with the following properties. Let b be an integral form on a lattice Λ of rank m ≥ 1 with basis ( e i ) , let Σ be a positive definite operator on Λ R that is symmetric with respect to b and has a rational matrix, let c ∈ Λ Q , let 0 < ε ≤ 1 2 be a rational number, and suppose that √ (Tr Σ − 1 ) 1 / 2 + ( 28 ln(2 /ε ) ∥ Σ − 1 ∥ ) 1 / 2 ≤ (4 π ) 1 / 2 . (Width for radius 1 / 2) (a) Given the Gram matrix of b , of at most β bits, where β ≥ 2 , the algorithm A 0 computes an advice string χ of poly ( β ) bits. The expected number of steps and the quantum space are at most T 1 ( m, β ) . (b) Given the Gram matrix, Σ , c and ε , of at most β bits in total, and the output χ of A 0 , the algorithm A 1 returns, in at most T 1 ( m, β ) steps and in quantum space at most T 1 ( m, β ) , an element y of Λ ♯ , represented by the integers b ( y, e i ) , which have poly ( β ) bits. Conditionally on χ and on all previous executions of A 1 , the distribution of y is √ within statistical distance ε of D Λ ♯ , Σ ,c . √ 2 ) in place This is Corollary 1.5 with T 1 ( m, β ) in place of T ( m, β ), ( Width for radius 1 / of ( Width ) , and the quantum space in place of the number of qubits. Neither of the two √ conditions implies the other: for Σ = s 2 , condition ( Width for radius 1 / 2 ) is the weaker one for fixed ε and large m , and the stronger one for fixed m and small ε . The algorithm A 1 applies that of Theorem 38.3(c) to the form 2 b , for which k = 1; distance 1 with respect √ to 2 b is distance 1 / 2 with respect to b . Applied to b itself, with R 1 = 12 m and τ = 0, that algorithm requires only ( Width for radius 1 − τ ) , in which (8 π ) 1 / 2 takes the place of (4 π ) 1 / 2 , and takes at most T k ( m, β ) steps, where k − 1 is the rank modulo 2 of the Gram matrix of b . 231",
+   "proof": [
+    "Proof. Let A 0 be the algorithm of Theorem 38.3(a) ; the advice string is the full-rank set ( χ i ) that it returns. With respect to the integral form 2 b , whose Gram matrix vanishes modulo 2, the dual of Λ is 1 2 Λ ♯ , and ( 1 2 χ i ) has norm at most 12 m . Let A 1 execute 1 the algorithm of Theorem 38.3(c) for 2 b , ( 1 2 χ i ), R 1 = 12 m , τ = 0, 2 Σ and 1 2 c , and return y = 2 y ′ for its output y ′ . Condition ( Width for radius 1 − τ ) for 1 2 Σ and τ = 0 √ is ( Width for radius 1 / 2 ) , and 2 b ( y ′ , e i ) = b ( y, e i ). The distribution of y is as required, because 2 b ( y ′ − 1 2 c, 2Σ − 1 ( y ′ − 1 2 c )) = b ( y − c, Σ − 1 ( y − c )); the bound holds conditionally, as in the proof of Corollary 1.5 ."
+   ],
+   "deps": [
+    "1.5",
+    "38.3"
+   ]
+  },
+  "38.5": {
+   "title": "Theorem 38.5",
+   "statement": "Theorem 38.5 (Bounds for ideals) . There are an absolute constant C , quantum algorithms for the problems (a) , (b) and (c) , and quantum algorithms I 0 and I 1 with the properties stated in (d) ; in all four parts K is a number field of degree n that is Galois over a totally real subfield. The algorithms for (a) , (b) and (c) are Las Vegas algorithms; on an input of at most β bits, where β ≥ 2 , each of them runs in an expected number of at most | C | log n T 1 ( n, β ) steps and in quantum space at most T 1 ( n, β ) . (a) (Sums of Hermitian scaled trace forms) Given K and a fractional ideal m of O K , compute elements θ c ∈ K with c ( θ c ) = θ c , for c ∈ C , and a rational number a > 0 such ( θ c x c ( y ) ) is integral on m , and c ∈ C Tr K/ Q that the form b ( x, y ) = P 1 for all x ∈ K , a ≤ CnZ Nm( m ) − 2 /n . 3 a ∥ x ∥ 2 ≤ b ( x, x ) ≤ a ∥ x ∥ 2 (b) (Short vectors) Given K and a fractional ideal I of O K , compute linearly independent y 1 , . . . , y n ∈ I with ∥ y i ∥≤ Cn 3 / 2 Z 1 / 2 rd K Nm( I ) 1 /n ≤ CnZ 1 / 2 rd K λ 1 ( I ) . (c) (Subfields) Given K , a Q -basis of a subfield F of K , of degree n F , and a fractional ideal I of the ring of integers of F , compute linearly independent y 1 , . . . , y n F ∈ I with ∥ y i ∥≤ CnZ 1 / 2 rd F λ 1 ( I ) , where norms, λ 1 and rd F are defined for F as in Definition 26.2 , and Z is defined for K . (d) (Gaussian sampling) Let I be a fractional ideal of O K , and 0 < ε ≤ 1 2 a rational number. Given K , I and ε , of at most β bits in total, the algorithm I 0 computes an advice string of poly ( β ) bits, in an expected number of at most | C | log n T 1 ( n, β ) steps and in quantum space at most T 1 ( n, β ) . Given K , I , ε , a point u ∈ K and a rational number s 2 with s 2 ≥ CnZ ( n + ln(1 /ε ) ) rd 2 K Nm( I ) 2 /n , of at most β bits in total, and the output of I 0 , the algorithm I 1 returns, in at most T 1 ( n, β ) steps and in quantum space at most T 1 ( n, β ) , an element of I whose distribution, conditionally on the output of I 0 and on all previous executions of I 1 , is within statistical distance 2 ε of the discrete Gaussian D I,s,u with respect to the norm ∥·∥ .",
+   "proof": [
+    "Proof. With T ( n, β ) in place of T 1 ( n, β ) and the number of qubits in place of the quantum space, parts (a) and (b) are Theorem 26.3 , part (c) is Proposition 30.5 , and part (d) is 232 Proposition 30.6 . In the proofs of these statements the integral form in every execution of the circuit of Proposition 7.3 and of the algorithm of Proposition 30.1 is 2 b ′ for an integral form b ′ ; so its Gram matrix vanishes modulo 2. By Proposition 38.2 for k = 1, each of these executions, and each execution of the algorithm of Proposition 7.5 , runs in at most n 2 log n poly( β ) steps and in quantum space at most n 2 log n poly( β )."
+   ],
+   "deps": [
+    "26.2",
+    "30.1",
+    "30.5",
+    "38.2",
+    "7.3",
+    "7.5",
+    "26.3",
+    "30.6"
+   ]
+  },
+  "39.1": {
+   "title": "Definition 39.1",
+   "statement": "Definition 39.1 (The lattice J ( L, N )) . Let N ⊆ L be a pair with b ( L, N ) ⊆ Z , and V = L Q . • For X ∈ End V let X (8) act by X on each of the eight components of V 8 = V ⊗ Q 8 ; i ≤ 8 b ( y i , y ′ i ). let E ij be the matrix units of Q 8 × 8 , and b 8 ( y, y ′ ) = P i x i Q ij . • For x ∈ V 4 and Q ∈ Z 4 × 4 let xQ ∈ V 4 have the components P • Let Q ∈ Z 4 × 4 be a matrix with QQ T ≡− 1 modulo the Gram determinant det ( N ) 2 of N . Put J ( L, N ) = N 8 + { ( x, xQ ) : x ∈ ( L ♯ ) 4 ⊆ V 8 . For an integral lattice Λ let Λ ♮ = J (Λ , Λ). For N = L this is an analogue of Zarhin’s trick [ Zar74 ], as described in [ Rob22 , Section 1.4]; see also [ OS12 , Proposition 3.1]. The dependence on Q is suppressed in the notation; such a Q exists by Lagrange’s four-square theorem (see the proof of Proposition 39.3 ). The endomorphisms of V 8 that commute with all 1 ⊗ E ij are the maps X (8) .",
+   "proof": [
+    "(The source gives the argument in surrounding text.)"
+   ],
+   "deps": [
+    "3.1"
+   ],
+   "fixed": true
+  },
+  "39.2": {
+   "title": "Lemma 39.2",
+   "statement": "Lemma 39.2 (Properties of J ( L, N )) . Let J = J ( L, N ) be as in Definition 39.1 . (a) The form b 8 is integral on J , and J ♯ = { ( y, y ′ ) ∈ ( N ♯ ) 4 × ( N ♯ ) 4 : y + y ′ Q T ∈ L 4 . (b) For X ∈ End V we have X (8) J ♯ ⊆ J if and only if XL ⊆ N and X † L ⊆ N . (c) If N = L , then J is unimodular.",
+   "proof": [
+    "Proof. The group N ♯ /N has order det ( N ) 2 ; so det ( N ) 2 N ♯ ⊆ N . Modulo det ( N ) 2 the matrix − Q T is the inverse of Q . Hence x (1 + QQ T ) and x (1 + Q T Q ) lie in N 4 for all x ∈ ( N ♯ ) 4 . (a) We have b ( N, L ♯ ) ⊆ Z ; and for x, x ′ ∈ ( L ♯ ) 4 the number b 8 (( x, xQ ) , ( x ′ , x ′ Q )) = P A vector ( y, y ′ ) has integral i,j (1 + QQ T ) ij b ( x i , x ′ j ) lies in det ( N ) 2 b ( N ♯ , N ♯ ) ⊆ Z . 233 inner products with all vectors of N 8 if and only if its components lie in N ♯ ; and i ≤ 4 b ( ( y + y ′ Q T ) i , x i ) is integral for all x ∈ ( L ♯ ) 4 if and only if b 8 (( y, y ′ ) , ( x, xQ )) = P y + y ′ Q T ∈ L 4 . (b) Let XL ⊆ N and X † L ⊆ N . As b ( XN ♯ , L ) = b ( N ♯ , X † L ) ⊆ Z , we have XN ♯ ⊆ L ♯ . Let ( y, y ′ ) ∈ J ♯ , and a = y + y ′ Q T ∈ L 4 . Then aQ − yQ + y ′ = y ′ (1 + Q T Q ) ∈ N 4 ; so y ′ − yQ ∈ L 4 . With x = ( Xy i ) i ∈ ( L ♯ ) 4 it follows that X (8) ( y, y ′ ) = ( x, xQ ) + (0 , z ), where z = ( X ( y ′ − yQ ) i ) i ∈ N 4 . Conversely let X (8) J ♯ ⊆ J , and l ∈ L . By (a) we have ( l, 0 , . . . , 0) ∈ J ♯ ; so ( Xl, 0 , . . . , 0) = ( n + x, n ′ + xQ ) with n, n ′ ∈ N 4 and x ∈ ( L ♯ ) 4 . Then xQ ∈ N 4 , hence x = x (1 + QQ T ) − ( xQ ) Q T ∈ N 4 , and Xl ∈ N . Finally, X (8) J ♯ ⊆ J is equivalent to b 8 ( X (8) J ♯ , J ♯ ) ⊆ Z , a condition that is symmetric in X and X † . (c) By (b) for X = 1 we have J ♯ ⊆ J ."
+   ],
+   "deps": [
+    "39.1"
+   ]
+  },
+  "39.3": {
+   "title": "Proposition 39.3",
+   "statement": "Proposition 39.3 (Short vectors in the dual of J ( L, N )) . There is a quantum algorithm with the following properties. Its input, of at most β bits in total, where β ≥ 2 , consists of a basis of N and the Gram matrix of a basis of L , for a pair N ⊆ L of rank r with b ( L, N ) ⊆ Z , and of a number 0 < ε ≤ 1 2 . It runs in at most T 1 ( r, β ) steps and in quantum space at most T 1 ( r, β ) . It returns either ‘failure’ , with probability at most ε , or a matrix Q as in Definition 39.1 , a basis of J = J ( L, N ) and a full-rank set in J ♯ of norm at most 96 r .",
+   "proof": [
+    "Proof. Write det ( N ) 2 − 1 = α 2 1 + · · · + α 2 4 with integers α i , and let Q be the matrix of left multiplication by the quaternion α 1 + α 2 i + α 3 j + α 4 k in the basis 1 , i , j , k; then QQ T = ( det ( N ) 2 − 1) · 1. If det ( N ) 2 = 1, let α i = 0 for all i ; otherwise the α i are computed by the unconditional randomized algorithm of [ PT18 , Section 4], a variant of an algorithm of [ RS86 ]. It is executed at most ⌈ log (2 /ε ) ⌉ times, each time for at most 2 t steps, where t ≤ poly ( β ) bounds its expected number of steps; with probability at most ε/ 2 no execution terminates, and then ‘failure’ is returned. Compute a basis of J and its Gram matrix, and execute the algorithm of Proposition 38.2(b) for ( J, b 8 ), of rank 8 r , with ε/ 2."
+   ],
+   "deps": [
+    "38.2",
+    "39.1"
+   ]
+  },
+  "39.4": {
+   "title": "Lemma 39.4",
+   "statement": "Lemma 39.4 (The pair J ⊆ J ♯ ) . In the situation of Lemma 39.2 let e = { X ∈ End V : XL ⊆ N, X † L ⊆ N } , and let the endomorphism structure Ω ♮ on J ♯ consist of the 64 sets { 1 ⊗ E ij } . For the pair J ⊆ J ♯ with Ω ♮ the following holds. (a) The map X ↦ X (8) is an isomorphism of the ring e , of rank r 2 , onto r = Hom ( J ♯ , J ) Ω ♮ . (b) The map p ↦ p (8) is a bijection of B ( L, N ) onto B Ω ♮ ( J ♯ , J ) , under which atoms correspond to atoms. (c) For the group ˜ c of Definition 37.1 and k 0 = dim F 2 ( N + 2 L ) / 2 L we have dim F 2 r / ˜ c ≤ 2 k 0 (2 r − k 0 ) .",
+   "proof": [
+    "Proof. (a) This is Lemma 39.2(b) ; the rank is r 2 , as e = n ∩ n † , where n = Hom ( L, N ) and n † are free abelian subgroups of rank r 2 of End V . (b) The orthogonal projections in r are the p (8) for the orthogonal projections p ∈ e , that is, as p † = p , for the orthogonal projections p with pL ⊆ N ; and the bijection preserves products. (c) Let ˜ c n = { X ∈ n : X n + n X ⊆ 2 n } , of index 2 k 0 (2 r − k 0 ) in n (Lemma 37.2 ). Let X ∈ e with X ∈ ˜ c n and X † ∈ ˜ c n , and let Z ∈ e . Then XZ and ZX , and their adjoints Z † X † and X † Z † , lie in 2 n ; so XZ and ZX lie in 2 e . Hence the kernel of the homomorphism X ↦ ( X, X † ) of e into ( n / ˜ c n ) 2 corresponds to a subgroup of ˜ c , and its index in e is at most 2 2 k 0 (2 r − k 0 ) . 234"
+   ],
+   "deps": [
+    "37.1",
+    "37.2",
+    "39.2"
+   ]
+  },
+  "39.5": {
+   "title": "Proposition 39.5",
+   "statement": "Proposition 39.5 (Reduction to the unimodular lattice Λ ♮ ) . Let b be an integral form on a lattice Λ of rank m , Ω an endomorphism structure on Λ , D the rank of r = ( End Λ) Ω , and ( q j ) j ≤ j 0 an admissible chain in r , for the pair N = L = Λ ; put µ j = dim F 2 q j / q j +1 for j < j 0 . Let the endomorphism structure Ω ♮ on Λ ♮ consist of the sets { ω (8) : ω ∈ Ω i } , of the sets { ( ω † ) (8) } for the operators ω of Ω , and of the 64 sets { 1 ⊗ E ij } ; let q ♮ j = { X (8) : X ∈ q j , X † ∈ q j } . For the pair N = L = Λ ♮ with Ω ♮ , the rank of (End Λ ♮ ) Ω ♮ is at most D , the q ♮ j form an admissible chain with dim F 2 q ♮ j / q ♮ j +1 ≤ min ( D, 2 µ j ) for j < j 0 , and g ↦ g (8) is an isomorphism of O(Λ; q 0 ) onto O(Λ ♮ ; q ♮ 0 ) .",
+   "proof": [
+    "Proof. Let e be the ring of all X ∈ End Λ Q such that X and X † map Λ into itself and commute with all operators ω of Ω, and q + j = { X ∈ q j : X † ∈ q j } ; so q + j ⊆ e ⊆ r , and q + j 0 = 2 e . As X commutes with ω † if and only if X † commutes with ω , Lemma 39.2(b) and (c) show that X ↦ X (8) is an isomorphism of e onto ( End Λ ♮ ) Ω ♮ . As ( XX ′ ) † = X ′† X † , the inclusions that define an admissible chain hold for the q + j . The map X ↦ ( X, X † ) embeds q + j / q + j +1 into ( q j / q j +1 ) 2 ; moreover q + j / q + j +1 is a quotient of q + j / 2 q + j , of dimension at most D . Let g ∈ O(Λ; q 0 ). As O(Λ; q 0 ) is a group, we have ( g − 1) † = g − 1 − 1 ∈ q 0 ; so g − 1 ∈ q + 0 , and g (8) − 1 ∈ q ♮ 0 . The map g (8) is an isometry, it maps Λ ♮ onto itself by Lemma 39.2(b) for g and g − 1 , and it respects Ω ♮ : for the operators ω of Ω, the identity gωg − 1 = ω implies gω † g − 1 = ω † , as g † = g − 1 . Conversely let h ∈ O(Λ ♮ ; q ♮ 0 ). Then h = g (8) with g − 1 ∈ q + 0 , so that g Λ ⊆ Λ; the map g preserves b , as b 8 (( y, 0 , . . . , 0) , ( y ′ , 0 , . . . , 0)) = b ( y, y ′ ); hence det g = ± 1, so that g Λ = Λ. Finally, g respects Ω, as g (8) respects Ω ♮ . 235"
+   ],
+   "deps": [
+    "39.2"
+   ]
+  },
+  "39.6": {
+   "title": "Theorem 39.6",
+   "statement": "Theorem 39.6 (Generators of O(Λ; q 0 )) . There is an absolute constant C with the following property. In the situation of Proposition 39.5 let 2 j 0 ≤ 4 m 2 ; put d m = 0 if j 0 = 0 , and d m = ⌈ C log 2 (4 m ) ⌉ otherwise. There is a quantum algorithm that, given the Gram matrix of b , the matrices of the elements of the sets Ω i , bases of the q j , a matrix Q as in Definition 39.1 , a full-rank set in Λ ♮ of Gram–Schmidt norm at most 96 m , and 0 < ε ≤ 1 2 , of at most β bits in total, where β ≥ 2 , returns, in at most ) · β C ( D + d m ) 2 log m Y ( min( D, 2 µ j ) + d m j<j 0 steps and in quantum space at most β C , elements of O(Λ; q 0 ) , which generate it with probability at least 1 − ε . A matrix Q and a full-rank set of this kind are computed by the algorithm of Proposition 39.3 , applied to N = L = Λ.",
+   "proof": [
+    "Proof. Compute bases of the q ♮ j by linear algebra over Z , and execute, ⌈ 1 2 log (1 /ε ) ⌉ times, the circuit of Theorem 36.3 for L = N = Λ ♮ , with Ω ♮ , the admissible chain ( q ♮ j ) and the given full-rank set in place of both ( v i ) and ( v ′ i ); return the maps g such that g (8) occurs in one of the outputs. By Proposition 39.5 they have the required properties. Here R = 96 2 m 2 , and the circuit is taken with D ′ and µ ′ j in place of D and µ j , where D ′ is the rank of ( End Λ ♮ ) Ω ♮ and µ ′ j = max ( 1 , dim F 2 q ♮ j / q ♮ j +1 ) ; as D ′ ≥ 1 by Proposition 35.3(a) , we have 1 ≤ µ ′ j ≤ D ′ ≤ D and µ ′ j ≤ min ( D, 2 µ j ) + 1. The bound on the number of steps follows from Lemma 37.15(b) : for j 0 > 0 we choose C so that d m ≥ d + 1, with the number d of Definition 36.1 , and for j 0 = 0 we have ( D + 1) 2 log m ≤ D 2 log m m 2 ."
+   ],
+   "deps": [
+    "35.3",
+    "36.1",
+    "36.3",
+    "37.15",
+    "39.1",
+    "39.3",
+    "39.5"
+   ]
+  },
+  "39.7": {
+   "title": "Definition 39.7",
+   "statement": "Definition 39.7 (CM-orders and their lattices) . Following [ LS19 , Definition 1.1 and Section 1], a CM-order of rank n is a reduced commutative unital ring A whose additive group is isomorphic to Z n , with an automorphism x ↦ ¯ x such that ψ ( ¯ x ) = ψ ( x ) for all x ∈ A and all ring homomorphisms ψ : A → C . An A -lattice is an integral lattice Λ, with form b , that is an A -module such that b ( ax, y ) = b ( x, ¯ ay ) for all a ∈ A and x, y ∈ Λ; an isomorphism of two A -lattices is an A -linear isometry of one onto the other; the standard A -lattice is A with the form Tr ( x ¯ y ), where Tr is the trace of A over Z . The ring A is connected if it has exactly two idempotents, 0 and 1.",
+   "proof": [
+    "(The source gives the argument in surrounding text.)"
+   ],
+   "deps": [
+    "1.1"
+   ],
+   "fixed": true
+  },
+  "39.8": {
+   "title": "Corollary 39.8",
+   "statement": "Corollary 39.8 (Isometries onto A u ) . Let A be a connected CM-order of rank n , let u ≥ 1 and m = un , and let Λ be an A -lattice that is isomorphic to the orthogonal sum A u of u copies of the standard A -lattice. Let A be given by the multiplication table of a Z -basis and the matrix of x ↦ ¯ x , as in [ LS19 , Section 1], and Λ by the Gram matrix of a basis and the matrices, in this basis, of multiplication by the elements of the given basis of A ; let 0 < ε ≤ 1 2 . There is a quantum algorithm that, given this input, of at most β bits in total, where β ≥ 2 , runs in at most T u ( m, β ) steps and in quantum space at most T 1 ( m, β ) , and with probability at least 1 − ε returns an A -linear isometry Λ → A u . For u = 1 such an isometry can be computed in classical polynomial time by the algorithm of Lenstra and Silverberg [ LS19 , Theorem 1.5]; our proof reduces the general case to this one. For the relation to the algorithm of Theorem 31.5 in the case A = Z [ ζ ] see Section 31.1 .",
+   "proof": [
+    "Proof. Take the pair N = L = Λ, with the endomorphism structure Ωthat consists of the sets { ω } for the given matrices ω of multiplication. The ring r of A -linear endomorphisms of Λ has rank D = u 2 n = um . As b ( ax, y ) = b ( x, ¯ ay ), the orthogonal complement of a 236 submodule is a submodule; so p ↦ p Λ is a bijection of B Ω (Λ , Λ) onto the set of orthogonal summands of Λ that are submodules; compare [ Eic52 , Satz 3]. An A -linear isometry Λ → A u maps them to those of A u . Among the latter are the u copies of A , which are pairwise orthogonal, with sum A u . None of them is the orthogonal sum of two nonzero submodules: if A = I 1 ⊥ I 2 with ideals I i , and 1 = e 1 + e 2 with e i ∈ I i , then e 1 e 2 ∈ I 1 ∩ I 2 = 0, so that e 2 1 = e 1 ; as A is connected, e 1 ∈{ 0 , 1 } , and I 1 = 0 or I 2 = 0. Hence B Ω (Λ , Λ), whose elements commute with each other and which is closed under products (Theorem 33.2(c) , Proposition 35.3(e) ), has exactly u atoms p i (compare, over maximal orders, [ vGvW25 , Theorem 3.3]), and each p i Λ is isomorphic to the standard A -lattice. Compute elements of O(Λ; 2 r ) by the algorithms of Proposition 39.3 and Theorem 39.6 , each with ε/ 2, and from them a list of projections as in Construction 36.4 ; return the zero map if the first algorithm returns ‘failure’. The list has at most u members, as in the proof of Corollary 5.3 , and with probability at least 1 − ε it consists of the p i . For each member p of the list, p Λ is an A -lattice, and the algorithm of [ LS19 , Theorem 1.5] computes in polynomial time an A -linear isometry φ p of p Λ onto A or decides that there is none; in the second case put φ p = 0. Return the map Λ → A u whose components are the φ p p , followed by zero maps if the list has fewer than u members. The bounds follow from Proposition 39.3 and Theorem 39.6 , where j 0 = 0 and D 2 log m = ( um ) 2 log m ."
+   ],
+   "deps": [
+    "1.5",
+    "3.3",
+    "31.5",
+    "33.2",
+    "35.3",
+    "36.4",
+    "39.3",
+    "39.6",
+    "5.3"
+   ]
+  },
+  "40.1": {
+   "title": "Definition 40.1",
+   "statement": "Definition 40.1 (The endomorphism π ; complete flags) . Let Λ be an integral lattice with an endomorphism π of the group Λ and an integer e ≥ 1 such that 2Λ ⊆ π Λ and π e Λ ⊆ 2Λ; no compatibility of π with the form is required. We put u = dim F 2 Λ /π Λ. We identify a complete flag of the F 2 -vector space Λ /π Λ with the sequence Λ = V 0 ⊃ V 1 ⊃· · · ⊃ V u = π Λ of the preimages of its subspaces in Λ; each V i has index 2 in V i − 1 . For two such lattices (Λ , π ) and (Λ ′ , π ′ ) let Isom π (Λ , Λ ′ ) be the set of isometries φ : Λ → Λ ′ with φπ = π ′ φ . As π is nilpotent on Λ / 2Λ, one may always take e to be at most the rank of Λ. For an integral lattice that is a module over Z [ ζ ], for ζ and e as in Theorem 31.5 , the conditions of Definition 40.1 hold with π = 1 − ζ (see the proof of that theorem); for every integral lattice they hold with π = 2 and e = 1. 237",
+   "proof": [
+    "(The source gives the argument in surrounding text.)"
+   ],
+   "deps": [],
+   "fixed": true
+  },
+  "40.2": {
+   "title": "Lemma 40.2",
+   "statement": "Lemma 40.2 (Isometries interchanging two orthogonal summands) . Let (Λ , π ) and (Λ ′ , π ′ ) be as in Definition 40.1 , with the same e , let Λ = V 0 ⊃ V 1 ⊃· · · ⊃ V s = π Λ , Λ ′ = V ′ 0 ⊃ V ′ 1 ⊃· · · ⊃ V ′ s = π ′ Λ ′ be sequences of subgroups, where s ≥ 1 , and let θ i : V i − 1 /V i → V ′ i − 1 /V ′ i be isomorphisms, for 1 ≤ i ≤ s . Let N = L = Λ ⊥ Λ ′ , π L = π ⊕ π ′ , Ω= ( { π L } , { p, p ′ } ) for the orthogonal Q , and r = (End L ) Ω . Put projections p and p ′ onto Λ Q and Λ ′ (0 ≤ i < s ) , F 2 i = V i ⊕ V ′ i , F 2 i +1 = { ( x, x ′ ) ∈ F 2 i : θ i +1 ( x + V i +1 ) = x ′ + V ′ i +1 } F i +2 s = π L F i for i ≥ 0 , and p a = { X ∈ r : XF i ⊆ F i + a for all i ≥ 0 } for a ≥ 1 . (a) The groups q j = p 2 j + 2 r , for 0 ≤ j ≤ j 0 = ⌈ log (2 se ) ⌉ , form an admissible chain in r with q 0 = p 1 . If all groups V i − 1 /V i have order two, then dim F 2 q j / q j +1 ≤ 2 j +1 s for j < j 0 . (b) The elements of O( L ; p 1 ) that interchange Λ and Λ ′ are the maps ( x, x ′ ) ↦ ( ψx ′ , φx ) with φ ∈ Isom π (Λ , Λ ′ ) and ψ ∈ Isom π (Λ ′ , Λ) such that φV i = V ′ i and ψV ′ i = V i for all . i , and φ induces the θ i and ψ the θ − 1 i (c) The elements of O( L ; p 1 ) that map Λ onto itself are the maps α ⊕ α ′ with α ∈ Isom π (Λ , Λ) and α ′ ∈ Isom π (Λ ′ , Λ ′ ) that map all V i and all V ′ i onto themselves and induce the identity on all V i − 1 /V i and all V ′ i − 1 /V ′ i .",
+   "proof": [
+    "Proof. As 2Λ ⊆ π Λ = V s , the groups V i − 1 /V i have exponent two, and so do the groups V ′ i − 1 /V ′ i . The ring r consists of the X ∈ End L that commute with π L , which is injective, and F 2 s = π L L ; so L = F 0 ⊇ F 1 ⊇· · · , and in the definition of p a it suffices to require XF i ⊆ F i + a for i < 2 s . (a) We have p a +1 ⊆ p a and p a p a ′ ⊆ p a + a ′ . For X ∈ r and i < 2 s we have 2 XF i ⊆ 2 L ⊆ F 2 s ⊆ F i +1 ; so 2 r ⊆ p 1 . Every X ∈ p 2 se maps L into F 2 se = π e L L ⊆ 2 L ; so p 2 se ⊆ r ∩ 2 End L = 2 r . Hence the q j form an admissible chain. If the V i − 1 /V i have order two, then so do the F i /F i +1 . Then every X ∈ p a induces homomorphisms F i /F i +1 → F i + a /F i + a +1 of groups of order two, for i < 2 s ; this defines a homomorphism p a → F 2 s 2 with kernel p a +1 . Hence p 2 j / p 2 j +1 , of which q j / q j +1 is a quotient, has order at most 2 2 s · 2 j . (b) An isometry h of L that respects Ωcommutes with π L , and conjugation by h Q , either h maps Λ and Λ ′ onto permutes p and p ′ . As Λ = L ∩ Λ Q and Λ ′ = L ∩ Λ ′ themselves, or it interchanges them. In the second case we have h ( x, x ′ ) = ( ψx ′ , φx ) with φ ∈ Isom π (Λ , Λ ′ ) and ψ ∈ Isom π (Λ ′ , Λ); so ( h − 1)( x, x ′ ) = ( ψx ′ − x, φx − x ′ ). Let i < s and θ = θ i +1 . If h − 1 ∈ p 1 and x ∈ V i , then ( − x, φx ) ∈ F 2 i +1 ; as V i /V i +1 has exponent two, φx ∈ V ′ i and θ ( x + V i +1 ) = φx + V ′ i +1 . Hence φV i = V ′ i , as [Λ : V i ] = [Λ ′ : V ′ i ], and φ induces θ ; likewise ψV ′ s and ψV ′ s = V s , as i = V i , and ψ induces θ − 1 . Moreover φV s = V ′ φπ = π ′ φ and ψπ ′ = πψ . Conversely, let φ and ψ have these properties, let ( x, x ′ ) ∈ F 2 i , and let ξ ∈ V i /V i +1 and ξ ′ ∈ V ′ i /V ′ i +1 be the classes of x and x ′ . Then ψx ′ − x ∈ V i and φx − x ′ ∈ V ′ i have the classes θ − 1 ξ ′ − ξ and θξ − ξ ′ = θ ( θ − 1 ξ ′ − ξ ), because V ′ i /V ′ i +1 has exponent two; so ( h − 1)( x, x ′ ) ∈ F 2 i +1 , and for ( x, x ′ ) ∈ F 2 i +1 , where ξ ′ = θξ , it lies in F 2 i +2 . (c) If h Λ = Λ, then h Λ ′ = Λ ′ and h = α ⊕ α ′ . If h − 1 ∈ p 1 , i < s and x ∈ V i , then ( αx − x, 0) ∈ F 2 i +1 , so that αx − x ∈ V i +1 ; hence αV i = V i , and α induces the identity on V i /V i +1 ; moreover αV s = V s , as απ = πα ; likewise for α ′ . Conversely, for α and α ′ with these properties we have ( h − 1) F 2 i +1 ⊆ ( h − 1) F 2 i ⊆ F 2 i +2 . 238"
+   ],
+   "deps": [
+    "40.1"
+   ]
+  },
+  "40.3": {
+   "title": "Theorem 40.3",
+   "statement": "Theorem 40.3 (Isometries that commute with π ) . Let (Λ , π ) and (Λ ′ , π ′ ) be as in Defini- tion 40.1 , of rank m , with the same e and the same u , where e ≤ m , given by Gram matrices, the matrices of π and π ′ , and e ; let a complete flag ( V i ) of Λ /π Λ be given, and let D be the rank of the ring of endomorphisms of Λ ⊥ Λ ′ that commute with π ⊕ π ′ . Let 0 < ε ≤ 1 2 , let β ≥ 2 bound the bit length of the input, and put T 1 = T 1 ( m, β ) , T 0 = T 0 ( m, β ) and ( D, 2 j +2 u ) . W = D 2 log m Y 0 ≤ j< ⌈ log(2 ue ) ⌉ min (a) The α ∈ Isom π (Λ , Λ) with αV i = V i for all i form a 2 -group P . There is a quantum algorithm that, given in addition a complete flag ( V ′ i ) of Λ ′ /π ′ Λ ′ , returns, in at most T 1 + W T 0 steps and in quantum space at most T 1 , elements of P and either a φ ∈ Isom π (Λ , Λ ′ ) with φV i = V ′ i for all i or ‘none’ . With probability at least 1 − ε , ‘none’ is returned only if there is no such φ , and the elements that are returned generate P . (b) There is a quantum algorithm that returns, in at most T 1 + 2 u ( u +1) / 2 W T 0 steps and in quantum space at most T 1 , elements φ i of Isom π (Λ , Λ ′ ) that map the given flag to distinct complete flags of Λ ′ /π ′ Λ ′ , and elements of P . With probability at least 1 − ε the latter generate P , and every element of Isom π (Λ , Λ ′ ) is φ i α for exactly one i and one α ∈ P . (c) The α ∈ Isom π (Λ , Λ) that induce the identity on Λ /π Λ form a 2 -group P 1 . There is a quantum algorithm that, given in addition an isomorphism θ : Λ /π Λ → Λ ′ /π ′ Λ ′ , returns, in at most T 1 + D log( m 2 e ) T 0 steps and in quantum space at most T 1 , elements of P 1 and either a φ ∈ Isom π (Λ , Λ ′ ) that induces θ or ‘none’ . With probability at least 1 − ε , ‘none’ is returned only if there is no such φ , and the elements that are returned generate P 1 .",
+   "proof": [
+    "Proof. As m ≥ e ≥ 1, we have π e Λ ⊆ 2Λ ̸ = Λ; so u ≥ 1. Apply Lemma 40.2 : for (a) to the two flags, with s = u and the unique θ i ; for (c) with s = 1, V 1 = π Λ, V ′ 1 = π ′ Λ ′ and θ 1 = θ . Then 2 j 0 < 4 se ≤ 4 m 2 . Step 1: the algorithms of (a) and (c) . Compute bases of the q j by linear algebra over Z . Execute the algorithms of Proposition 39.3 and Theorem 39.6 , each with ε/ 2, for the pair N = L , of rank 2 m , with Ωand ( q j ) as in Lemma 40.2 ; this yields a list of elements of G = O( L ; p 1 ), which is taken to be empty if the first algorithm returns ‘failure’. If no member of the list interchanges Λ and Λ ′ , return ‘none’ and the components α of its members α ⊕ α ′ . Otherwise let g 1 : ( x, x ′ ) ↦ ( ψx ′ , φx ) be a member that interchanges them; for the members g return φ and the components α of the following elements: g and g 1 gg − 1 1 with g Λ = Λ, and gg − 1 and g 1 g for the other members g . 1 Step 2: the output. By Proposition 35.3(c) the group G is a 2-group; let G 0 be the subgroup of the elements g with g Λ = Λ. By Lemma 40.2(b) and (c) , the image of G 0 under α ⊕ α ′ ↦ α is P in part (a) of the theorem and P 1 in part (c) , and every φ that is returned has the required property. With probability at least 1 − ε the list generates G ; then, by Schreier’s lemma for the subgroup G 0 of index at most two, the elements whose components are returned in Step 1 generate G 0 . If there is a φ with the required property, then ( x, x ′ ) ↦ ( φ − 1 x ′ , φx ) lies in G \\ G 0 , and a list that generates G has a member that interchanges Λ and Λ ′ . Step 3: the number of steps. By Lemma 40.2(a) the bound of Theorem 39.6 , for rank 2 m , is at most ( D + d ) 2 log 2 m Q j<j 0 ( W j + d ) · β C with d = d 2 m and 2 ≤ d ≤ C log 2 (4 m ), where W j = min ( D, 2 j +2 u ) in (a) and W j = D in (c) . The centralizer of an endomorphism of a vector space of dimension 2 m has dimension at least 2 m ; so 2 m ≤ D ≤ 4 m 2 , and (1 + d/D ) 2 log 2 m + j 0 ≤ C ; moreover m ≤ β . In (c) , where j 0 < log 4 e , the bound is therefore 239 at most D 2 log 2 m +log 4 e β C = D log( m 2 e ) D 4 β C . In (a) fewer than log d of the numbers 2 j +2 u are less than d , and the sum of the d/ (2 j +2 u ) over the others is at most 2. Hence Q j (1 + d/W j ) ≤ C (2 d ) log d ≤ (2 m ) C , and the bound is at most W β C . Step 4: the algorithm of (b) . For (b) execute once, with ε/ 2, the algorithm of Proposition 39.3 , whose input does not depend on the flag ( V ′ i ), and return empty lists if its output is ‘failure’. Otherwise execute the algorithm of Theorem 39.6 , with ε 2 − u ( u +1) / 2 − 1 in place of ε/ 2, for i ≤ u (2 i − 1) < 2 u ( u +1) / 2 complete flags of Λ ′ /π ′ Λ ′ ; and return the isometries φ each of the Q and the elements of P that are obtained as in Step 1. Every φ ∈ Isom π (Λ , Λ ′ ) maps ( V i ) to one of these flags, and two isometries that map ( V i ) to the same flag differ by an element of P ."
+   ],
+   "deps": [
+    "35.3",
+    "39.3",
+    "39.6",
+    "40.2"
+   ]
+  },
+  "41.1": {
+   "title": "Definition 41.1",
+   "statement": "Definition 41.1 (Absolutely irreducible actions) . A group of linear automorphisms of a finite-dimensional Q -vector space V ̸ = 0 acts absolutely irreducibly if its elements span End V . By Burnside’s theorem on matrix algebras this condition is equivalent to the irreducibility of V ⊗ C as a representation of the group. If it holds, only the scalars commute with all elements of the group.",
+   "proof": [
+    "(The source gives the argument in surrounding text.)"
+   ],
+   "deps": [],
+   "fixed": true
+  },
+  "41.2": {
+   "title": "Proposition 41.2",
+   "statement": "Proposition 41.2 (Properties of P ( L, X )) . Let X ⊆ L be a pair of rank n , let n = Hom( L, X ) , q = { Y ∈ n : Y X ⊆ 2 L } and P = P ( L, X ) . (a) We have 2 n ⊆ q , qq ⊆ q and q 3 ⊆ 2 n , and P = O( L ; q ) for Ω= ∅ . The group P is a 2 -group, and its elements map X onto itself. (b) If n ≥ 2 and P acts absolutely irreducibly on L Q , then it is an extraspecial 2 -group of order 2 n 2 with center {± 1 } , and every z ∈ P with ( z − 1) L ⊆ 2 L and ( z − 1) X ⊆ 2 X is ± 1 . (c) Let P act absolutely irreducibly, let g 1 , . . . , g t and − 1 generate it, let X ′ ⊆ L ′ be a pair, and φ : L → L ′ an isometry with φX = X ′ . Then the h i = φg i φ − 1 lie in P ( L ′ , X ′ ) , and the linear maps T : L Q → L ′ Q with Tg i = h i T for all i are the rational multiples of φ . 240",
+   "proof": [
+    "Proof. (a) For Y ∈ n we have 2 Y X ⊆ 2 X ⊆ 2 L . For Y, Y ′ , Y ′′ ∈ q we have Y Y ′ L ⊆ Y X ⊆ X , Y Y ′ X ⊆ Y (2 L ) ⊆ 2 X ⊆ 2 L and Y Y ′ Y ′′ L ⊆ Y Y ′ X ⊆ 2 X . The last assertions are Proposition 35.3(c) . (b) Step 1: squares and commutators. Let g, h ∈ P . Then ( g − 1)( h − 1) maps L into ( g − 1) X ⊆ 2 L , and X into ( g − 1)(2 L ) ⊆ 2 X . As gh − hg = ( g − 1)( h − 1) − ( h − 1)( g − 1) and g 2 − 1 = ( g − 1) 2 +2( g − 1), the elements z = ghg − 1 h − 1 and z = g 2 satisfy ( z − 1) L ⊆ 2 L and ( z − 1) X ⊆ 2 X . By Theorem 33.2(b) , applied to the pair N = L , every z ∈ P that satisfies these inclusions equals 1 − 2 p for an orthogonal projection p with pL ⊆ L and pX ⊆ X . Step 2: the commutators hzh − 1 z − 1 . For such a z ∈ P and for h ∈ P the map hz − zh = − 2 ( ( h − 1) p − p ( h − 1) ) maps L into 2 X ; so hzh − 1 z − 1 ∈ O( L ; 2 n ). Step 3: the group O( L ; 2 n ) . Let p 0 be the largest element of the Boolean algebra B ( L, X ); so p 0 L is the sum of all orthogonal summands of L that lie in X (Theorem 33.2 ). Every isometry that preserves L and X preserves p 0 L . As P acts irreducibly, p 0 = 0 or p 0 = 1. If p 0 = 1, then L = X , and P = O( L ; 2 n ) is abelian, which is impossible for n ≥ 2. Hence O( L ; 2 n ) = 1. Step 4: the center and the order. By Steps 2 and 3 the elements z ∈ P with ( z − 1) L ⊆ 2 L and ( z − 1) X ⊆ 2 X commute with P ; so they are scalars, that is, ± 1. In particular, by Step 1, all squares and commutators in P are ± 1. As P is not abelian, − 1 is a commutator; and the center of P consists of scalars, so that it is {± 1 } . Hence P is an extraspecial 2-group. If g ∈ P is not ± 1, it is not a scalar, so that hgh − 1 = − g for some h ∈ P ; hence Tr g = 0. Let S ⊆ P be a set of representatives of P / {± 1 } . For g ̸ = g ′ in S we have Tr ( g † g ′ ) = Tr ( g − 1 g ′ ) = 0; so the elements of S are orthogonal with respect to the positive definite form Tr( Y † Y ′ ) on End L Q . As they span this space, | S | = n 2 . (c) As φL = L ′ and φX = X ′ , we have h i ∈ P ( L ′ , X ′ ); and φ − 1 T commutes with the g i , hence with P ."
+   ],
+   "deps": [
+    "33.2",
+    "35.3"
+   ]
+  },
+  "41.3": {
+   "title": "Theorem 41.3",
+   "statement": "Theorem 41.3 (Generators of P ( L, X ); isometries) . Let an integral lattice X of rank n ≥ 2 , a lattice L with X ♯ ⊆ L ⊆ X Q and 0 < ε ≤ 1 2 be given; in each part let β ≥ 2 bound the bit length of the input. (a) There is a quantum algorithm that computes, in at most T n ( n, β ) steps and in quantum space at most T 1 ( n, β ) , elements of P ( L, X ) , which generate it with probability at least 1 − ε . (b) Let P ( L, X ) act absolutely irreducibly. There is a quantum algorithm that, given in addition an integral lattice X ′ of rank n and a lattice L ′ with X ′ ♯ ⊆ L ′ ⊆ X ′ Q , returns, in at most T n ( n, β ) steps and in quantum space at most T 1 ( n, β ) , isometries φ : X → X ′ with φL = L ′ . With probability at least 1 − ε these are all such isometries.",
+   "proof": [
+    "Proof. (a) The algorithm of Proposition 38.2(b) , with ε/ 2, gives a full-rank set in X ♯ of norm at most 12 n ; if its output is ‘failure’, the empty list is returned. For the pair X ⊆ L this set is a full-rank set in L and in X ♯ ; so R ≤ 144 n 2 . Apply Theorem 31.4 , with ε/ 2, to this pair, Ω= ∅ and the ring q of Proposition 41.2 , where D = n 2 and f ≤ 3; the bound on the number of steps follows from Proposition 38.2(b) and Lemma 37.15(b) : in the proof of j<j 0 ( µ j + d ) ≤ β C . Theorem 31.4 we have j 0 ≤ 2 and µ j = D , so that Q (b) Compute elements of P = P ( L, X ) and of P ′ = P ( L ′ , X ′ ) by the algorithm of (a) , each time with ε/ 2, and enumerate the elements of the two groups that they generate, stopping for the second group when more than 2 n 2 elements have been found; return the empty list if the first group, which is contained in the group P of order 2 n 2 (Proposition 41.2(b) ), has fewer than 2 n 2 elements. If the second has more than 2 n 2 elements, there is no isometry φ 241 with φL = L ′ , and the empty list is returned. By Proposition 41.2(b) we have P / {± 1 } ∼ = F t 2 with t = 2 log n ; let the classes of g 1 , . . . , g t ∈ P form a basis of it. For each of the at most (2 n 2 ) t = n 4 log n +2 families ( h i ) i ≤ t in the second group compute the space of linear maps T with Tg i = h i T for all i . Let b and b ′ be the forms of X and X ′ , and fix a vector x ̸ = 0 of X . If the space is spanned by one map T 0 ̸ = 0, then T 0 is injective, as its kernel is invariant under P ; in this case retain the maps ± aT 0 if b ( x, x ) /b ′ ( T 0 x, T 0 x ) = a 2 for a rational number a and these maps are isometries X → X ′ that map L onto L ′ . Return the maps that are retained; by Proposition 41.2(c) , with probability at least 1 − ε they are all such isometries."
+   ],
+   "deps": [
+    "31.4",
+    "37.15",
+    "38.2",
+    "41.2"
+   ]
+  },
+  "41.4": {
+   "title": "Definition 41.4",
+   "statement": "Definition 41.4 (Barnes–Wall lattices) . Let l ≥ 1 and n = 2 l . √ √ • Let R = Z [ ⊆ R n , 2 ], v 1 = ( 2 , 0), v 2 = (1 , 1), M 1 = R v 1 + R v 2 , and let M = M ⊗ l 1 with tensor products over R , be the balanced Barnes–Wall lattice . The Barnes–Wall √ 2 x ∈ M } [ NRS01 , Section 5, lattices of rank n are L l = M ∩ Q n and L ′ l = { x ∈ Q n : Lemma 5.2]. √ • Let ⟨· , ·⟩ be the standard bilinear form on Q ( 2 ) n ; the form on L l and L ′ l is its restriction to Q n , unless stated otherwise. ( 0 1 ( 1 0 ) be two of the Pauli matrices; let E ∼ = 2 1+2 l be the • Let σ x = 1 0 ) and σ z = 0 − 1 + extraspecial 2-group [ NRS01 , Section 2] generated by the 2 l matrices 1 ⊗· · ·⊗ σ ⊗· · ·⊗ 1 with σ ∈{ σ x , σ z } , and J = σ x σ z ⊗ 1 ⊗· · · ⊗ 1, which is a complex structure on R n , as J 2 = − 1.",
+   "proof": [
+    "(The source gives the argument in surrounding text.)"
+   ],
+   "deps": [
+    "5.2"
+   ],
+   "fixed": true
+  },
+  "41.5": {
+   "title": "Lemma 41.5",
+   "statement": "Lemma 41.5 (Properties of Barnes–Wall lattices) . √ 2 L ′ (a) We have M = L l ⊕ l and 2 L ′ l ⊆ L l ⊆ L ′ l , with [ L ′ l : L l ] = 2 n/ 2 . (b) For all e ∈ E we have ( e − 1) L ′ l ⊆ L l and ( e − 1) L l ⊆ 2 L ′ l ; and (1 + J ) L l = 2 L ′ l . (c) The lattice L l is integral with respect to 2 −⌈ l/ 2 ⌉ ⟨· , ·⟩ , and its dual with respect to this form is L ′ l if l is even and L l if l is odd. (d) The group E has order 2 n 2 , and its elements span Q n × n . These properties, and those in Corollary 41.6 , are well known; for the automorphism groups of the Barnes–Wall lattices see [ NRS01 , Section 5] and the references given there.",
+   "proof": [
+    "Proof. (a) For S ⊆{ 1 , . . . , l } let u S ∈ Q n be the tensor product whose i -th factor is (1 , 0) for i ∈ S and (1 , 1) for i / ∈ S . The 2 | S | / 2 u S form an R -basis of M , and R 2 j/ 2 u = √ Z 2 ⌈ j/ 2 ⌉ u ⊕ 2 Z 2 ⌊ j/ 2 ⌋ u for u ∈ Q n and integers j ≥ 0. Hence the 2 ⌈| S | / 2 ⌉ u S form a basis of L l , and the 2 ⌊| S | / 2 ⌋ u S one of L ′ l . √ (b) We have M 1 = { ( a, a ′ ) ∈ R 2 : a ≡ a ′ mod 2 } . For such a vector, ( σ x − 1)( a, a ′ ) = √ √ 2 M for the ( a ′ − a )(1 , − 1) and ( σ z − 1)( a, a ′ ) = (0 , − 2 a ′ ) lie in 2 M 1 . Hence ( e − 1) M ⊆ √ generators e of E , and for all e ∈ E , as ee ′ − 1 = ( e − 1) e ′ +( e ′ − 1). The matrix (1+ σ x σ z ) / 2 √ √ 2 M . As e maps v 1 to v 2 , and v 2 to 2 v 2 − v 1 ; so it maps M 1 onto itself, and (1 + J ) M = √ √ and J are rational and 2 M = 2 L ′ 2 L l , the assertions follow by (a) . √  l ⊕ (c) Let M ∗ = { y ∈ Q ( 2 ) n : ⟨ y, M ⟩⊆ R } , and let L ∗ l and ( L ′ l ) ∗ be the duals in Q n with √ respect to ⟨· , ·⟩ . The Gram matrix of ( v 1 , v 2 ) is 2 times a matrix of determinant 1 over R ; √ so M ∗ 1 = 2 − 1 / 2 M 1 , and M ∗ = 2 − l/ 2 M . On the other hand y 0 + 2 y 1 , with y 0 , y 1 ∈ Q n , lies in M ∗ if and only if y 0 ∈ L ∗ l ∩ ( L ′ l ) ∗ = ( L ′ l ) ∗ and y 1 ∈ L ∗ l ∩ 1 2 ( L ′ l ) ∗ = L ∗ l . Comparing the 242 √ components in 2 Q n gives L ∗ l = 2 − l/ 2 L ′ l for even l , and L ∗ l = 2 − ( l +1) / 2 L l for odd l . Hence the dual 2 ⌈ l/ 2 ⌉ L ∗ l of L l with respect to 2 −⌈ l/ 2 ⌉ ⟨· , ·⟩ is as stated; it contains L l by (a) , so that L l is integral with respect to this form. (d) With the standard basis ( e u ) u ∈ F l x σ c z with 2 of Q n , the elements of E are the ± σ a a, c ∈ F l 2 , where σ a = σ a 1 ⊗· · · ⊗ σ a l for σ ∈{ σ x , σ z } , so that σ a x σ c z e u = ( − 1) c · u e u + a ; the n 2 matrices σ a x σ c z are linearly independent, as their nonzero entries are in different positions for different a , and the matrix ( ( − 1) c · u ) c,u is invertible."
+   ],
+   "deps": []
+  },
+  "41.6": {
+   "title": "Corollary 41.6",
+   "statement": "Corollary 41.6 (The group P ( L ′ l , L l )) . Let l ≥ 2 and X = L l , and let the form on X and on L ′ l , X ) = E , this group acts absolutely irreducibly, and l be 2 −⌈ l/ 2 ⌉ ⟨· , ·⟩ . Then P ( L ′ L ′ l = 1 2 (1+ J ) X ⊇ X ♯ . If l is even, then L ′ l = X ♯ , P ( X ♯ , X ) = E , and X is indecomposable.",
+   "proof": [
+    "Proof. By Lemma 41.5(b) and (d) the group P ( L ′ l , X ) contains E ; so it acts absolutely irreducibly, and by Proposition 41.2(b) its order is 2 n 2 = | E | . The assertions on L ′ l follow from Lemma 41.5(a) , (b) and (c) . Let l be even, and p ∈B ( X, X ). Then pX ♯ ⊆ X ♯ , so that z = 1 − 2 p satisfies ( z − 1) X ♯ ⊆ 2 X ♯ ⊆ X and ( z − 1) X ⊆ 2 X . Hence z ∈ P ( X ♯ , X ), and z = ± 1 by Proposition 41.2(b) ; so p ∈{ 0 , 1 } , and X is indecomposable by Theorem 33.2(d) ."
+   ],
+   "deps": [
+    "33.2",
+    "41.2",
+    "41.5"
+   ]
+  },
+  "42.1": {
+   "title": "Proposition 42.1",
+   "statement": "Proposition 42.1 (The graph of an isometry as an orthogonal summand) . Let G 1 = U T G 2 U with symmetric positive definite matrices G 1 , G 2 ∈ Z m × m and U ∈ GL m ( Z ) , and let c ≥ 3 be an integer. Let M = { ( u, w ) ∈ Z m × Z m : w ≡ Uu mod c } , b ( ( u, w ) , ( u ′ , w ′ ) ) = 1 c ( u T G 1 u ′ + ( c − 1) w T G 2 w ′ ) . Then b is an integral form on M , and M is the orthogonal sum of { ( x, Ux ) : x ∈ Z m } , on which the form is x T G 1 x ′ , and of { ( − ( c − 1) z, Uz ) : z ∈ Z m } , on which it is ( c − 1) z T G 1 z ′ . 243",
+   "proof": [
+    "Proof. Both sets lie in M . For ( u, w ) ∈ M the vectors z = 1 c ( U − 1 w − u ) and x = u + ( c − 1) z are integral, and ( u, w ) = ( x, Ux ) + ( − ( c − 1) z, Uz ). As ( Ux ) T G 2 Uz = x T G 1 z , the two sets are orthogonal, and the form on them is as stated, because ( c − 1) 2 + ( c − 1) = c ( c − 1). Proposition 42.1 may be compared with Kani’s lemma on isogenies [ Rob22 , Lemma 3.6]."
+   ],
+   "deps": []
+  },
+  "42.4": {
+   "title": "Corollary 42.4",
+   "statement": "Corollary 42.4 (Orthogonal decomposition from a basis of small Gram–Schmidt norm) . There are an absolute constant C and a quantum algorithm that, given a symmetric positive definite matrix G ∈ Z m × m and 0 < ε ≤ 1 2 , of at most β bits in total, where β ≥ 2 , computes a matrix U with the properties stated in Theorem 31.1 . It runs in at most ( m 2 +1) log g + C β C steps and in quantum space at most β C , where √ g is the Gram–Schmidt norm of the standard basis of Z m with respect to the inner product x T Gy .",
+   "proof": [
+    "Proof. Apply Theorem 31.2(a) to N = L = ( Z m , G ). As L ⊆ L ♯ , the standard basis is a full-rank set in L and in N ♯ ; so R = g , where g ≥ 1 because det G ≥ 1. The matrix U is constructed as in the proof of Theorem 31.1 ."
+   ],
+   "deps": [
+    "31.1",
+    "31.2"
+   ]
+  },
+  "42.5": {
+   "title": "Definition 42.5",
+   "statement": "Definition 42.5 (Construction A lattices; the gap to the Gaussian heuristic) . • For integers q ≥ 2 and m ≥ 1 a linear code over Z /q of length m is a subgroup C of i x i y i = 0 for all x ∈ C } , and the hull ( Z /q ) m . The dual code is C ⊥ = { y ∈ ( Z /q ) m : P of C is C ∩ C ⊥ ; codes with trivial hull are also called linear complementary dual (LCD) codes. The Construction A lattice of C is the q -ary lattice C + q Z m of all x ∈ Z m whose class modulo q lies in C , with the standard inner product; for a prime q this is [ DG23 , Definition 5]. • For a lattice L let gh ( L ), the Gaussian heuristic , be the radius of a ball of volume det L in L R , and let the primal-dual gap to the Gaussian heuristic [ DvW22 , Section 7.2], or gap , of L be gap( L ) = max ) , ( gh( L ) /λ 1 ( L ) , gh( L ♯ ) /λ 1 ( L ♯ ) where λ 1 is the first minimum, that is, the least norm of a nonzero vector. 244",
+   "proof": [
+    "(The source gives the argument in surrounding text.)"
+   ],
+   "deps": [
+    "A"
+   ],
+   "fixed": true
+  },
+  "42.6": {
+   "title": "Corollary 42.6",
+   "statement": "Corollary 42.6 (Isometries of Construction A lattices of codes with trivial hull) . (a) There are an absolute constant C and a quantum algorithm with the following properties. Let L be a lattice isometric to C + q Z m for an integer q ≥ 2 and a linear code C ⊆ ( Z /q ) m with trivial hull, that is, C ∩ C ⊥ = 0 . Given q , Gram matrices of L and of a lattice L ′ of rank m , and a number 0 < ε ≤ 1 2 , of at most β bits in total, where β ≥ 2 , the algorithm returns, in at most T m ( m, β ) + 2 (log 2 m ) C β C steps and in quantum space at most T 1 ( m, β ) , an isometry L → L ′ or ‘none’ . With probability at least 1 − ε , ‘none’ is returned only if L and L ′ are not isometric. (b) Let m ≥ 2 be even, p ≥ max ( m, 71) a prime, and C uniformly distributed among the subspaces of dimension m/ 2 of F m p . With probability at least 1 − 3 /p − 2 1 − m we have C ∩ C ⊥ = 0 and gap( C + p Z m ) < 4 . For odd primes q the isomorphism problem for the lattices in part (a) is reduced to that for Z m and to graph isomorphism in [ DG23 , Section 5], where lattices as in part (b) serve as a counterexample to [ DvW22 , Conjecture 7.1] (which is revised in [ DG23 , Section 6.1], with the hull-gap in place of the gap); for odd prime powers q , and for free codes if 4 ∤ q , see [ NTM25 , Section 4].",
+   "proof": [
+    "Proof. (a) Step 1: reduction to rotations of Z m (for prime q see [ DG23 , Lemma 9], for all q [ NTM25 , Lemmas 4.3 and 4.7]). Let L 0 = C + q Z m . A vector y lies in L ♯ 0 if and only if qy ∈ Z m and the class of qy lies in C ⊥ ; so qL ♯ 0 = C ⊥ + q Z m , and L 0 ∩ qL ♯ 0 = q Z m . As det ( L 0 ) = q m / | C | and det ( L ♯ 0 ) = 1 / | C ⊥ | have product 1, we have | C | | C ⊥ | = q m ; so ( Z /q ) m = C ⊕ C ⊥ . Let Y = 1 q ( L ∩ qL ♯ ), where L ∩ qL ♯ is the q -hull of L [ DG23 , Definition 12]. It follows that Y is a rotation of Z m with qY ⊆ L ⊆ Y , and that Y/qY is the direct sum of L/qY and qL ♯ /qY , which are orthogonal with respect to the induced form with values in Z /q . Step 2: signed permutations. Compute Y , and an orthonormal basis ( u i ) of Y by the algorithm of Theorem 31.1 , with ε/ 2. Let P ∈ ( Z /q ) m × m be the matrix, in this basis, of the projection of Y/qY onto L/qY along qL ♯ /qY (for codes over a field and permutations see [ BOST19 , Proposition 3 and Theorem 5], for free codes over Z /q and permutations [ NTM25 , Lemma 4.6]); it is symmetric, as the two summands are orthogonal. Compute Y ′ and ( u ′ i ) for L ′ likewise, and return ‘none’ if one of the two bases that the algorithm of Theorem 31.1 returns is not orthonormal, or if L ′ + qL ′ ♯ ̸ = Y ′ ; otherwise Y ′ /qY ′ is the direct sum of L ′ /qY ′ and qL ′ ♯ /qY ′ , as qY ′ = L ′ ∩ qL ′ ♯ , and P ′ is computed in the same way as P . An isometry L → L ′ maps L ♯ onto L ′ ♯ , hence Y onto Y ′ , and the two summands of Y/qY onto those of Y ′ /qY ′ . Hence its matrix S in the orthonormal bases is a signed permutation matrix with SPS T = P ′ . Conversely, every such S maps the image of P onto that of P ′ , and so L onto L ′ . Step 3: reduction to string isomorphism. Let I = { 1 , . . . , m } × {± 1 } , and let c P be the string on I × I , that is, the map I × I → ( Z /q ) ∪{∗} , with c P (( i, a ) , ( j, a ′ )) = aa ′ P ij , except that c P (( i, a ) , ( i, − a )) = ∗ , where ∗ is a symbol that is not in Z /q . For the signed permutation matrix S of the map u i ↦ a i u ′ σ ( i ) , where σ is a permutation of { 1 , . . . , m } and a i ∈{± 1 } , let ˆ S ( i, a ) = ( σ ( i ) , a i a ); the ˆ S are the permutations of I that permute the pairs { ( i, 1) , ( i, − 1) } . As ( SPS T ) σ ( i ) σ ( j ) = a i a j P ij , we have SPS T = P ′ if and only if c P ′ ◦ ( ˆ S × ˆ S ) = c P ; and every permutation ˆ σ of I with c P ′ ◦ ( ˆ σ × ˆ σ ) = c P permutes these pairs, because both strings take the value ∗ exactly at the elements (( i, a ) , ( i, − a )). Hence the isometries L → L ′ correspond to the isomorphisms of the strings c P and c P ′ on I × I under the action of the symmetric group of I . In time at most 2 (log 2 m ) C β C one can find 245 one of them or decide that there is none [ Bab16 , Theorem 1.1.1, Definition 3.1.2], [ HBD17 , Theorem 1.1, proof of Proposition 5.8]. (b) Step 1: the hull (compare [ DG23 , Section 5.1], where the statement that the hull of a random code is trivial with high probability is attributed to Sendrier). A vector x ̸ = 0 i x 2 i = 0 and x ∈ C ⊆ x ⊥ . The equation has at most 2 p m − 1 solutions, in C ∩ C ⊥ satisfies P and the nonzero solutions lie in at most 2 p m − 1 / ( p − 1) one-dimensional subspaces of F m p . For a solution x ̸ = 0 we have x ∈ C with probability ( p m/ 2 − 1) / ( p m − 1); conditionally on this, C / F p x , a uniformly distributed subspace of dimension m/ 2 − 1 of F m p / F p x , lies in the hyperplane x ⊥ / F p x with probability ( p m/ 2 − 1) / ( p m − 1 − 1). The product of these two numbers is less than 1 / ( p m − 1 − 1). Hence C ∩ C ⊥ ̸ = 0 with probability at most 2 p m − 1 / ( ( p − 1)( p m − 1 − 1) ) ≤ 2 p/ ( p − 1) 2 ≤ 3 /p . Step 2: the gap. Let L = C + p Z m , let v m be the volume of the unit ball, and r 0 = gh ( L ) = √ p v − 1 /m m . As v m ≤ (2 π e /m ) m/ 2 and p ≥ 8 π e, we have r 0 ≥ 2 √ m ; as a ball of radius 1 √ m 2 √ pm < 4 p . The unit cubes centered at the points contains a unit cube, we have r 0 ≤ 1 2 x ∈ Z m with ∥ x ∥≤ r 0 / 4 have disjoint interiors and lie in a ball of radius r 0 / 4+ 1 √ m ≤ r 0 / 2; 2 so there are at most v m ( r 0 / 2) m = 2 − m p m/ 2 such x . If such an x is not 0, then x / ∈ p Z m , as ∥ x ∥ < p , and the class of x lies in C with probability ( p m/ 2 − 1) / ( p m − 1) ≤ p − m/ 2 . Hence λ 1 ( L ) > r 0 / 4, except with probability at most 2 − m . The same holds for pL ♯ = C ⊥ + p Z m , as C ⊥ has the same distribution as C ; and scaling does not change gh /λ 1 . 246"
+   ],
+   "deps": [
+    "1.1",
+    "3.1",
+    "31.1",
+    "4.3",
+    "4.6",
+    "A",
+    "4.7"
+   ]
+  },
+  "A.1": {
+   "title": "Lemma A.1",
+   "statement": "Lemma A.1 (Basis from a full-rank set) . There is a polynomial-time algorithm that, given the Gram matrix of a basis of a lattice L and a full-rank set ( v i ) in L , of at most β bits in total, computes a basis ( e i ) of L with ∥ ˜ e i ∥≤∥ ˜ v i ∥ for all i . This basis is size-reduced, and its Gram matrix has poly( β ) bits.",
+   "proof": [
+    "Proof. Using Hermite normal forms, one computes a basis ( e i ) of L such that e 1 , . . . , e i is a basis of L ∩ ( Q v 1 + · · · + Q v i ) for every i . Modulo Q v 1 + · · · + Q v i − 1 the vector v i is a nonzero integral multiple of e i ; so ˜ v i is the same multiple of ˜ e i . One then applies size reduction to this basis, an operation that does not change the ˜ e i ; the Gram matrix of the size-reduced basis has poly ( β ) bits, as ∥ e i ∥ 2 ≤ i max j ∥ v j ∥ 2 and the denominators of its entries divide the common denominator of the given Gram matrix. For lattices that are given by bases the first assertion of Lemma A.1 is [ GPV08 , Lemma 2.1], where it is attributed to Micciancio and Goldwasser."
+   ],
+   "deps": []
+  },
+  "A.2": {
+   "title": "Lemma A.2",
+   "statement": "Lemma A.2 (Poisson summation; tail bound; monotonicity) . Let s > 0 , c ∈ L R , and δ = ρ 1 /s ( L ∗ \\ 0) . (a) We have (Poisson) ρ s ( L + c ) = s m det( L ) − 1 X y ∈ L ∗ ρ 1 /s ( y ) e 2 π i ⟨ y,c ⟩ . Moreover, 1 − δ 1+ δ ρ s ( L ) ≤ ρ s ( L + c ) ≤ ρ s ( L ) , and ρ s ( L ) ≥ s m det( L ) − 1 . (b) Let A ≥ 0 be a nonzero symmetric operator on L R , and let x ≥ 0 . For y ∼D L,s,c , h ρ s ( L ) Pr ⟨ y − c, A ( y − c ) ⟩≥ s 2 ( (Tr A ) 1 / 2 + (2 x ∥ A ∥ ) 1 / 2 ) 2 i ≤ 2 π ρ s ( L − c ) e − x . (c) The function s ↦ ρ s ( L ) is nondecreasing, and s ↦ s − m ρ s ( L ) is nonincreasing.",
+   "proof": [
+    "Proof. (a) The identity is the Poisson summation formula [ Ban93 ], in the form of [ Reg09 , Lemma 2.14 and proof of Claim 3.8]. The sum on the right has the term 1 for y = 0, and the absolute values of the others add up to δ . (b) Let 0 ≤ u < 1 / ∥ A ∥ and T = (1 − uA ) − 1 / 2 ≥ 1. Then ρ s ( z ) exp ( πu ⟨ z, Az ⟩ /s 2 ) = ρ s ( T − 1 z ), and by (Poisson) for the lattice T − 1 L , whose dual is TL ∗ , ρ s ( T − 1 ( L − c )) ≤ ρ s ( T − 1 L ) = s m det T ρ 1 /s ( TL ∗ ) ≤ s m det T ρ 1 /s ( L ∗ ) = det T · ρ s ( L ) . det L det L Therefore the expectation of exp ( πu ⟨ y − c, A ( y − c ) ⟩ /s 2 ) is at most det T · ρ s ( L ) /ρ s ( L − c ). √ Let a = ∥ A ∥ , τ = Tr A and θ = √ τ + 2 xa . As − ln (1 − ν ) ≤ ν/ (1 − ν ) for 0 ≤ ν < 1, P the eigenvalues a i ≤ a of A satisfy ln det T ≤ 1 i ua i / (1 − ua i ) ≤ uτ/ (2(1 − ua )). Hence 2 Markov’s inequality bounds the probability by ρ s ( L ) /ρ s ( L − c ) times the exponential of p uτ/ (2(1 − ua )) − 1 2 x/a/θ we have 1 − ua = √ τ/θ , and the exponent is 2 uθ 2 . For u = 1 2 u ( √ τ θ − θ 2 ) = − x . (c) Each term of ρ s ( L ) is a nondecreasing function of s , and by (Poisson) , s − m ρ s ( L ) is a constant multiple of ρ 1 /s ( L ∗ ). Lemma A.2(b) is the analogue for discrete Gaussians of a well-known tail bound for quadratic forms in independent normal random variables, and its proof uses the method of Banaszczyk [ Ban93 ]; the bounds of [ Ban93 , Lemmas 1.4(i) and 1.5(i)] for ρ a ( L ) /ρ 1 ( L ), a ≥ 1, and for the Gaussian mass outside a ball are stated in [ Reg09 , Lemmas 2.4 and 2.5]."
+   ],
+   "deps": []
+  },
+  "A.4": {
+   "title": "Lemma A.4",
+   "statement": "Lemma A.4 (Moment generating function) . Let L be a Euclidean lattice, s > 0 and c, v ∈ L R . For y ∼D L,s,c we have E exp ⟨ v, y − c ⟩≤ e s 2 ∥ v ∥ 2 / (4 π ) ρ s ( L ) /ρ s ( L − c ) .",
+   "proof": [
+    "Proof. Sum the identity ρ s ( z ) e ⟨ v,z ⟩ = e s 2 ∥ v ∥ 2 / (4 π ) ρ s ( z − s 2 v/ (2 π ) ) over z ∈ L − c , and apply Lemma A.2(a) . Lemma A.4 and its proof are well known; the lemma says that y − c is ln ( ρ s ( L ) /ρ s ( L − c ) ) - subgaussian with parameter s [ MP12 , Section 2.4]. 248 Gaussian masses for a positive definite form Let b be the inner product of a Euclidean lattice Λ, regarded as a form on Λ R ; the norm ∥ z ∥ is taken with respect to b . For a positive definite form S on Λ R let Tr ( S − 1 b ) and ∥ S − 1 b ∥ be the trace and the largest eigenvalue of the Gram matrix of b in an S -orthonormal basis, and for a countable subset Z of Λ R let X ρ S ( Z ) = so that ρ S = ρ 1 /ς for S = ς 2 b. z ∈ Z exp( − πS ( z, z )) ,"
+   ],
+   "deps": [
+    "A.2"
+   ]
+  },
+  "A.5": {
+   "title": "Lemma A.5",
+   "statement": "Lemma A.5 (Gaussian mass outside a ball) . Let Λ be a Euclidean lattice with inner product b , L a Euclidean lattice with L R = Λ R , S a positive definite form on Λ R , and let 0 < λ 0 ≤ λ 1 (Λ) and x ≥ 1 satisfy Tr( S − 1 b ) 1 / 2 + (2 x ∥ S − 1 b ∥ ) 1 / 2 ≤ (2 π ) 1 / 2 λ 0 . Then ρ S (Λ \\ 0) ≤ 2 e − x and ρ 4 S ( { z ∈ L : ∥ z ∥≥ 1 2 λ 0 } ) ≤ e − x ρ 4 S ( L ) .",
+   "proof": [
+    "Proof. In the Euclidean space (Λ R , S ) let A be the operator with b ( z, z ) = S ( z, Az ); its trace and its norm are Tr ( S − 1 b ) and ∥ S − 1 b ∥ . By Lemma A.2(b) for the center 0, a sample z ∼D L,ς in this space has b ( z, z ) ≥ ς 2 λ 2 0 with probability at most e − x , for every L and ς . For ς = 1 2 this is the second assertion. For L = Λ and ς = 1 it yields ρ S (Λ \\ 0) ≤ e − x (1+ ρ S (Λ \\ 0)), as all z ̸ = 0 in Λ have ∥ z ∥≥ λ 0 ; hence ρ S (Λ \\ 0) ≤ e − x / (1 − e − x ) ≤ 2 e − x . For S = ς 2 b the first assertion of Lemma A.5 and its proof are variants of the bound for the smoothing parameter in terms of the first minimum of the dual lattice [ MR07 , Lemma 3.2]. Gaussian mass of the dual lattice and proper subspaces"
+   ],
+   "deps": [
+    "A.2"
+   ]
+  },
+  "A.6": {
+   "title": "Lemma A.6",
+   "statement": "Lemma A.6 (Gaussian mass of the dual lattice; proper subspaces) . Let s > 0 . (a) If L has a basis ( e i ) with ∥ ˜ e i ∥≤ R 1 ≤ s for all i , then ρ 1 /s ( L ∗ ) ≤ (1+2 . 01 e − πs 2 /R 2 1 ) m . (b) D L,s ( L ∩ E ) ≤ 1 2 ρ 2 /s ( L ∗ ) for every proper subspace E of L R . i s i = s m / det ( L ). Write a point of L as",
+   "proof": [
+    "Proof. (a) Let s i = s/ ∥ ˜ e i ∥≥ s/R 1 ≥ 1; so Q P i ( z i + c i ) ˜ e i with z i ∈ Z , where c i depends on z i +1 , . . . , z m only; the value of ρ s at this i ρ s i ( z i + c i ). By (Poisson) for the lattice Z we have ρ s i ( Z + c i ) ≤ s i (1+ ρ 1 /s i ( Z \\ 0)), point is Q and for every real a ≥ 1, as l 2 − 1 ≥ 3( l − 1), X ρ 1 /a ( Z \\ 0) = 2 (A.1) l ≥ 1 e − πa 2 l 2 ≤ 2 e − πa 2 / (1 − e − 3 π ) ≤ 2 . 01 e − πa 2 . Thus summing over z 1 , then over z 2 , and so on, gives ρ s ( L ) ≤ ( 1 + 2 . 01 e − πs 2 /R 2 1 ) m Q i s i ; i s i , by (Poisson) . and ρ s ( L ) = ρ 1 /s ( L ∗ ) Q (b) Compare [ Reg09 , Lemma 3.15]. Let u be a vector of norm one that is orthogonal to E , and let T be the linear map that is the identity on u ⊥ and satisfies Tu = 2 u . Then ∥ Ty ∥ = ∥ y ∥ on E , det T = 2 and ∥ T − 1 z ∥≥∥ z ∥ / 2. By (Poisson) for the lattice TL , whose dual is T − 1 L ∗ , s m s m ρ s ( L ∩ E ) ≤ ρ s ( TL ) = 2 ρ 2 /s ( L ∗ ) ρ s ( L ) . 2 det( L ) ρ 1 /s ( T − 1 L ∗ ) ≤ 2 det( L ) ρ 2 /s ( L ∗ ) ≤ 1 For Lemma A.6(a) compare the bound for the smoothing parameter in [ GPV08 , Lemma 3.1]."
+   ],
+   "deps": []
+  },
+  "A.7": {
+   "title": "Lemma A.7",
+   "statement": "Lemma A.7 (Proper subspaces and the first minimum of the dual lattice) . Let M be a Euclidean lattice of rank r , and ς > 0 a number with (2 π ) 1 / 2 ς λ 1 ( M ∗ ) ≥ √ r + 5 . Then a vector y ∼D M,ς lies in a given proper subspace of M R with probability at most 3 4 . 249",
+   "proof": [
+    "Proof. Let e be a unit vector that is orthogonal to the subspace, and B the operator that multiplies e by 2 − 1 / 2 and fixes the vectors orthogonal to e . As ∥ B − 1 y ∥ 2 = ∥ y ∥ 2 + ⟨ y, e ⟩ 2 , the expectation of exp ( − π ⟨ y, e ⟩ 2 /ς 2 ) is ρ ς ( B − 1 M ) /ρ ς ( M ). The probability that y lies in the subspace is at most this expectation. By (Poisson) , ρ ς ( M ) ≥ ς r / det M and for the form S ′ ( z, z ) = ς 2 ∥ Bz ∥ 2 . ρ ς ( B − 1 M ) = 2 − 1 / 2 ς r (det M ) − 1 ρ S ′ ( M ∗ ) Hence the ratio ρ ς ( B − 1 M ) /ρ ς ( M ) is at most 2 − 1 / 2 ( 1 + ρ S ′ ( M ∗ \\ 0) ) . For the inner product b of M R we have Tr ( S ′− 1 b ) = ( r + 1) /ς 2 and ∥ S ′− 1 b ∥ = 2 /ς 2 , and for x = 4 we have √ r + 1 + (2 x · 2) 1 / 2 ≤ √ r + 5. Hence Lemma A.5 , for M ∗ , S ′ , λ 0 = λ 1 ( M ∗ ) and x = 4, gives ρ S ′ ( M ∗ \\ 0) ≤ 2 e − 4 ; and 2 − 1 / 2 (1 + 2 e − 4 ) ≤ 3 4 . Lemma A.7 is [ Reg09 , Lemma 3.15] with a hypothesis on λ 1 ( M ∗ ) in place of the hypothesis on the smoothing parameter (Definition 11.3 ), and with a different constant; compare Lemma A.6(b) . The lemma of [ Reg09 ] goes back to Micciancio and Regev (conference version of [ MR07 ]; see [ Reg09 , Section 3.3]).",
+    "Proof. In (a) the second assertion follows from the first: compute F ( t ) into a second register, apply the inverse of the circuit that computes t = F − 1 ( F ( t )) from F ( t ), and exchange the contents of the two registers. In (b) the operation is the identity if j = 0, and for j ≥ 1 it is a product of j rotations or phase shifts by fixed angles, each controlled by one bit of k ; each of them has the form UXU − 1 X , where X is a NOT gate that is controlled by this bit and U acts on the target qubit of X . For a rotation, U ∈ SO (2) is the rotation of the qubit by half the angle. For a phase shift by the angle α , U is the operator diag (e i α , 1) on an ancilla qubit in the state | 0 ⟩ ; if the phase shift is applied to the state | 1 ⟩ of a qubit, this qubit is a second control of X . The operator U is approximated within ε/ (2 j ), up to a global phase, by a circuit on one qubit of size poly ( log ( j/ε )), by the Solovay–Kitaev theorem in the form of [ vMW12 , Theorem 4.3], and U − 1 by the inverse circuit; so each of the j factors is approximated within ε/j . In (c) , for unit vectors Φ and Ψ the statistical distance is at most (1 −|⟨ Φ , Ψ ⟩| 2 ) 1 / 2 ≤ (2 − 2 Re ⟨ Φ , Ψ ⟩ ) 1 / 2 = ∥ Φ − Ψ ∥ ."
+   ],
+   "deps": [
+    "A.5",
+    "A.6"
+   ]
+  },
+  "A.8": {
+   "title": "Definition A.8",
+   "statement": "Definition A.8 (Circuits, algorithms, steps) . We fix a finite set of gates with algebraic entries, closed under inverses, that contains the NOT, Hadamard, controlled Hadamard, controlled-NOT and Toffoli gates and the gate diag (1 , 1 , 1 , e 2 π i / 16 ) and is universal in the following sense: for every n ≥ 1 the gates of the set, applied to n qubits, generate a subgroup of the unitary group of ( C 2 ) ⊗ n whose image in the projective unitary group is dense. • A circuit is a finite sequence of gates from this set and of measurements of single qubits in the computational basis; these gates and measurements are its elementary operations . It may have an input register , which contains a bit string and is used only as a control. It may have an output register ; the output of the circuit is then the outcome of a measurement of this register in the computational basis at the end. All qubits outside the input register start in the state | 0 ⟩ , and a measured qubit is afterward used only as a control. The size of a circuit is its number of elementary operations; a circuit without measurements is unitary ; and C ◦ is the unitary circuit obtained from a circuit C by omitting the measurements. • A quantum algorithm is a classical randomized algorithm on a random access machine that may construct circuits, execute them on fresh qubits and use the outcomes. A quantum algorithm is Las Vegas if it terminates with probability one and its output is always correct. The steps of a quantum algorithm are its bit operations, including those for the construction of the circuits, and the elementary operations of these circuits; its number of qubits is the largest number of qubits of these circuits. • Let β be an integer, and let a list of rational numbers of at most β bits each be given; the integer β and these numbers are called parameters . A uniform family of circuits assigns to every choice of the parameters a circuit that reads its input , of at most β bits, from its input register, and whose elementary operations are computed one after the other, in poly ( β ) steps each, by a fixed algorithm that is given the parameters. A uniform circuit with given parameters is the circuit that a uniform family of circuits assigns to these parameters; in a statement on uniform circuits the family does not depend on the values of the parameters. In contrast to a polynomial-time uniform family in the usual sense, which has one circuit for each input length, a uniform family of circuits is indexed by the parameters, and the 250 size of its circuits need not be polynomial in β . Quantum random access to classical or quantum memory is not among the elementary operations. As measured qubits are used only as controls, the outcomes of the measurements of C , together with the output of C , have the same joint distribution as the outcomes of a measurement of the same qubits and of the output register at the end of C ◦ (principle of deferred measurement). The bounds for quantum algorithms also hold, with other absolute constants, if the set of gates is replaced by the set that consists of the NOT, Hadamard, controlled-NOT and Toffoli gates and the gates diag (1 , i) and diag (1 , e 2 π i / 8 ). In fact, the inverses of these six gates and the controlled Hadamard gate are products of a bounded number of them; the proof of Fact A.10 applies to them; and the gate diag (1 , 1 , 1 , e 2 π i / 16 ), which is used only in the quantum Fourier transform of Definition 37.4 , can be replaced by a phase shift (see the paragraph after the proof of Theorem 37.13 ). Conversely, each of the six gates is a product of a bounded number of gates of the set fixed in Definition A.8 , applied to its qubits and one further qubit.",
+   "proof": [
+    "(The source gives the argument in surrounding text.)"
+   ],
+   "deps": [
+    "A.10"
+   ],
+   "fixed": true
+  },
+  "A.9": {
+   "title": "Convention A.9",
+   "statement": "Convention A.9 (Circuits) . • (Independence) Every execution of an algorithm uses fresh random bits and fresh qubits. Hence every bound for the probability of an event in one execution holds conditionally on the results of all preceding computations. To condition on an execution means to condition on its input, its random bits and the outcomes of its measurements. • (Superposition) The sequence of elementary operations of a uniform circuit C does not depend on its input, so that the circuit C ◦ and its inverse can be applied to superpositions of inputs. Accordingly, a list in a uniform circuit has a fixed number of entries of fixed length, some of which may be empty, and case distinctions are carried out by operations that are controlled by the contents of registers. A list is sorted if its entries are in the lexicographic order of the bit strings that represent them. • (Classical computations) Except in Lemma 13.1 , every function of the input or of the outcomes that is used in the description of a circuit is computed by this circuit (Fact A.10(a) ) into qubits used only as controls, and uncomputed afterward. The functions that occur are computed by deterministic algorithms in time polynomial in the bit length of the input: Hermite and Smith normal forms [ Sto00 ] and the other computations with lattices listed in Appendix A.1 , Gram–Schmidt vectors, size reduction, remainders, products and inverses of matrices, echelon forms over F 2 , approximations of exp, of sin, of square roots and of angles, comparisons of rational numbers, tests of integrality, and lexicographic sorting of bit strings. • (Distances) Distances between vectors of a Hilbert space are taken in its norm, and distances between operators in the operator norm on the subspace on which the ancilla qubits are in the state | 0 ⟩ ; distances between distributions are statistical distances. States, and operators that are approximated by circuits, are compared up to a global phase, that is, a scalar of absolute value one; ancilla qubits that begin and end in the state | 0 ⟩ are omitted. • (Registers) Registers for integers have polynomially many qubits, and this number is chosen such that all integers in the supports of the prepared states are represented. z ∈ Z m α z | z ⟩ lies in the Hilbert space with basis ( | z ⟩ ) z ∈ Z m , and the A vector such as P Hilbert space of a register is identified with the subspace spanned by the | z ⟩ that are represented in it. 251 • (Input) A circuit takes objects as input if it depends on them only by reading them from its input register or, as part of a larger circuit, from qubits that the larger circuit has computed.",
+   "proof": [
+    "(The source gives the argument in surrounding text.)"
+   ],
+   "deps": [
+    "A.10"
+   ],
+   "fixed": true
+  },
+  "A.10": {
+   "title": "Fact A.10",
+   "statement": "Fact A.10 (Reversible computation, by the method of [ Ben73 ]; rotations [ vMW12 , Theo- rem 4.3]) . (a) A function F on bit strings of a fixed length that a deterministic algorithm computes in time T , where T is at least this length and the bit length of a description of the algorithm, can be computed by a unitary circuit of size poly ( T ) that maps | t ⟩| 0 ⟩| 0 ⟩ to | t ⟩| F ( t ) ⟩| 0 ⟩ . If F is a bijection and F − 1 can be computed in time T as well, by an algorithm whose description has at most T bits, there is a unitary circuit of size poly ( T ) that maps | t ⟩| 0 ⟩ to | F ( t ) ⟩| 0 ⟩ . These circuits depend only on the algorithms, on the length of the bit string t and on T , and they can be constructed from these data in time poly( T ) . (b) A rotation of a qubit, or a phase shift, by the angle 2 πk/ 2 j , where the integer 0 ≤ k < 2 j is contained in a register, can be carried out within ε by a unitary circuit of size poly ( j, log (1 /ε )) . This circuit can be constructed from j and ⌈ log (1 /ε ) ⌉ in time poly( j, log(1 /ε )) . (c) If two unit vectors are within ε of each other, the outcome distributions of any measurement on them are within statistical distance ε of each other.",
+   "proof": [
+    "(The source gives the argument in surrounding text.)"
+   ],
+   "deps": [],
+   "fixed": true
+  },
+  "A.11": {
+   "title": "Lemma A.11",
+   "statement": "Lemma A.11 (Gaussian states) . Let ( e i ) be a basis of a lattice L of rank m ≥ 1 in a Euclidean space, with rational Gram matrix, and let ˜ e i be its Gram–Schmidt vectors. Let 0 < ε ≤ 1 2 , and let a, s > 0 be numbers with rational squares such that e − πa 2 ≤ 1 / (24 m ) and s ≥ a ∥ ˜ e i ∥ for all i ; let the Gram matrix, a 2 , s 2 and ε have at most β bits in total. Then there is a unitary circuit that takes the Gram matrix and s 2 as input, maps | 0 ⟩ to within 5 m e − πa 2 + ε of X (P ) 1 / 2 | z ⟩⊗| 0 ⟩ , i z i e i z ∈ Z m D L,s and can be constructed from m , β , ε and a 2 in poly( β, a 2 , log(1 /ε )) steps. The circuit is a quantum analogue of Klein’s sampler [ Kle00 , GPV08 ], as in [ Bra18 , Lemma 2.15] and [ LMZ23 , Section 5.2.1]; the state of the register of each coordinate is prepared by the method of [ GR02 ]. See also [ dBF25 , Section 6], where the numbers of 252 gates and of qubits are bounded, and the references given there; for sublattices of Z m of rank m and widths greater than 2 2 m times the m -th successive minimum, a Gaussian state is prepared in [ Reg09 , Lemma 3.12]. i ( z i + c i ) ˜ e i , where c i = c i ( z i +1 , . . . , z m ) is a linear function",
+   "proof": [
+    "Proof. Write e z = P i z i e i = P i ρ s i ( z i + c i ), and a ≥ 1. Since with rational coefficients. Let s i = s/ ∥ ˜ e i ∥≥ a ; so ρ s ( e z ) = Q the numbers s i may be exponentially large in β , we divide them by powers of two. Let k i ≥ 0 be the integer with s ′ i = s i / 2 k i ∈ [ a, 2 a ), which is found by comparing rational numbers and is at most poly ( β ); write z i = 2 k i y i + u i with y i ∈ Z and 0 ≤ u i < 2 k i , and put c ′ i = ( c i + u i ) / 2 k i . Then ρ s i ( z i + c i ) = ρ s ′ i ). i ( y i + c ′ Step 1: the idealized procedure. For i = m, m − 1 , . . . , 1, after the preparation of z i +1 , . . . , z m , the idealized procedure computes c i , prepares the uniform superposition of the u i ∈ [0 , 2 k i ), computes c ′ i , prepares the state ρ s ′ i ) 1 / 2 | y ⟩ , replaces ( u i , y i ) i ( Z + c ′ i ) − 1 / 2 P y ρ s ′ i ( y + c ′ by z i , and uncomputes c ′ z p ( z ) 1 / 2 | z ⟩ with probabilities p ( z ) = i and c i . The result is P 1 / Q ρ s ( e z ) i ( 2 k i ρ s ′ i ) ) . Let θ = 2 . 01 e − πa 2 ; so mθ ≤ i ( Z + c ′ 10 . By (Poisson) for Z , and ( A.1 ) , ρ s ′ i ( Z + c ′ i ) lies between (1 − θ ) s ′ i and (1 + θ ) s ′ i . Put q ( z ) = D L,s ( e z ) and γ = ( (1+ θ ) / (1 − θ ) ) m . The ratios p ( z ) /q ( z ) for two values of z differ by a factor of at most γ ; as P z ( p ( z ) 1 / 2 − q ( z ) 1 / 2 ) 2 = z p ( z ) = P z q ( z ) = 1, it follows that γ − 1 ≤ p ( z ) /q ( z ) ≤ γ . Hence P P ( ( p ( z ) /q ( z )) 1 / 2 − 1 ) 2 is at most ( γ 1 / 2 − 1) 2 , and γ 1 / 2 − 1 ≤ e 1 . 1 mθ − 1 ≤ 2 mθ ≤ z q ( z ) 5 m e − πa 2 . Step 2: truncation. Let η = ε/ (32 m ), and let n 0 ≥ 2 be the least integer with ( n 0 − 2) 2 ≥ 4 a 2 ⌈ log(8 /η 2 ) ⌉ . In the idealized procedure replace the set of all integers y by { y ∈ Z : − n 0 < y + ⌊ c ′ i ⌋≤ n 0 } , which has 2 n 0 elements, and replace the numbers ρ s ′ i ( y + c ′ i ) by rational numbers that agree with them up to a factor in [1 − η, 1 + η ]. By Lemma A.2(b) for Z , the omitted integers have a total probability of at most 1 4 η 2 . Hence the state of the register of each coordinate is prepared within 2 η , for all values of the coordinates prepared before, and the errors add up to at most ε/ 2. Step 3: rotations. A state with given rational squared amplitudes on 2 n 0 basis states is prepared qubit by qubit, by ⌈ log (2 n 0 ) ⌉ rotations [ GR02 ]; their angles are computed from the quotients of partial sums of the squared amplitudes, with the angle 0 if the denominator is 0, and uncomputed. The uniform superposition of the u i is prepared by controlled Hadamard gates, the j -th of which is applied if j ≤ k i . All rotations are carried out by Fact A.10(b) , with a total error of at most ε/ 2, which includes the errors in the angles. All numbers that occur in these computations have poly( β, a 2 , log(1 /ε )) bits."
+   ],
+   "deps": [
+    "A.10",
+    "A.2"
+   ]
+  },
+  "B.1": {
+   "title": "Construction B.1",
+   "statement": "Construction B.1 (Sampling circuit; following [ Reg09 , Lemma 3.14]) . Let ( e i ) be a basis of Λ, c ∈ Λ R and 0 < ε ≤ 1 2 ; let the Gram matrix of ( e i ), the ⟨ c, e i ⟩ and ε be rational, of at 1 most β bits in total. Let M be the least power of two with M 2 ≥ 49 β 2 2 β , and L = M Λ. Let Q be the set of all y ∈ Λ ∗ with ⟨ y − c, e i ⟩∈ ( − M/ 2 , M/ 2] for all i ; it is a complete set of representatives of Λ ∗ /M Λ ∗ . Let C be a circuit whose input register contains a coset of Λ in L , represented by a bit string of length m log M , and possibly further input, and whose output register contains ‘none’ or the coordinates of an element of L . We consider the unitary circuit that consists of the following operations. 1. Prepare, by Lemma A.11 for L , the basis ( e i /M ), the width 1 2 , a 2 = β + 1 and the √ error bound ε/ 2 5 , a state within ε/ 2 4 of ρ 1 / 2 ( L ) − 1 / 2 P z ∈ L ρ 1 / 2 ( z ) | z ⟩ . Then multiply | z ⟩ by exp(2 π i ⟨ c, z ⟩ ), within ε/ 2 4 . 2. Compute the coset z + Λ, that is, the coordinates of Mz modulo M , into a second register. 3. Apply C ◦ to the second register; subtract the content of its output register from the first register if this content is not ‘none’; apply ( C ◦ ) − 1 . 4. Apply the quantum Fourier transform | k ⟩ ↦ M − m/ 2 P j exp ( − 2 π i k · j/M ) | j ⟩ over ( Z /M ) m to the second register, within ε/ 2 4 . 5. Replace | j ⟩ by | y ⟩ , for the y ∈Q with ⟨ y, e i ⟩≡ j i mod M , represented by the integers ⟨ y, e i ⟩ . As m ≤ β and ∥ e i ∥ 2 ≤ 2 β , Lemma A.11 applies in operation 1, with a bound poly ( β ) for the total bit length of the data in place of β , and 5 m e − π ( β +1) ≤ 2 − β / 2 5 ≤ ε/ 2 5 . The phase shifts in operations 1 and 4 are carried out by Fact A.10(b) , after ⟨ c, z ⟩ is computed modulo 1 within ε/ 2 8 . The circuit takes the Gram matrix, the numbers ⟨ c, e i ⟩ and the further input of C as input. It consists of C ◦ , the inverse of C ◦ and, if the output register of C has poly ( β ) qubits, poly ( β ) further elementary operations; if, moreover, C is a uniform circuit with parameter β ′ in place of β and has size at most 2 poly( β ′ ) , the whole circuit can be constructed in poly ( β, β ′ ) steps per elementary operation, the measurements of C included.",
+   "proof": [
+    "(The source gives the argument in surrounding text.)"
+   ],
+   "deps": [
+    "A.10",
+    "A.11"
+   ],
+   "fixed": true
+  },
+  "B.2": {
+   "title": "Proposition B.2",
+   "statement": "Proposition B.2 (Reduction of Gaussian sampling to decoding) . In the situation of Construction B.1 , for z ∈ L let P ( z ) be the probability that the output of C on the coset z + Λ is z , and put X δ C = ( 1 − P ( z ) ) ρ 1 / 2 ( z ) /ρ 1 / 2 ( L ) , δ Λ = ρ 1 (Λ \\ 0) . z ∈ L Suppose that δ Λ ≤ 1 3 and δ C ≤ 1 2 . Then the circuit of Construction B.1 maps | 0 ⟩ to within (2 δ C + 3 δ Λ ) 1 / 2 + 1 y ∈ Λ ∗ D Λ ∗ , 1 ,c ( y ) 1 / 2 | y ⟩⊗| 0 ⟩ . The same number bounds the statistical 2 ε of P distance between D Λ ∗ , 1 ,c and the distribution of the outcome of a measurement of the register of y . The circuit C may contain measurements, and the final state of its ancilla qubits may be arbitrary, because the bound depends only on the numbers P ( z ); compare [ BBBV97 , Section 4] and, for q -ary lattices, [ CH26 , Section 4]. In [ Reg09 , Lemma 3.14] the decoder is an oracle whose answers are always correct, the center is 0, and the decoding radius is less than 1 2 λ 1 (Λ); probabilistic decoders for errors with a discrete Gaussian distribution are treated in [ SSTX09 , Lemma 4.3], and by [ LPR13a , Lemma 4.4] and [ PRSD17 , Lemma 6.7] it suffices that the decoder succeeds with all but negligible probability when the difference between the target and the lattice point has a continuous Gaussian distribution of the width specified there. In Proposition B.2 the bound on δ Λ replaces the hypothesis on λ 1 (Λ). 254 √",
+   "proof": [
+    "Proof. Step 1: the state after operation 3. For z ∈ L put f ( z ) = ρ 1 / 2 ( z ) exp (2 π i ⟨ c, z ⟩ ); so z | f ( z ) | 2 = ρ 1 / 2 ( L ). As the input register and the measured qubits are used only as ∥ f ∥ 2 = P controls, C ◦ | t ⟩| 0 ⟩ = | t ⟩ P o | o ⟩| Ξ t,o ⟩ , where o runs through the contents of the output register, and ∥ Ξ z +Λ ,z ∥ 2 = P ( z ). Let Sub be the subtraction in operation 3, as a unitary operator on the Hilbert space in which the first register has the basis ( | z ⟩ ) z ∈ L ; the first register of the circuit represents the differences z − o for all z in the support of the state prepared in operation 1 and all contents o of the output register other than ‘none’ (Convention A.9 ). The state after operation 3 is within ε/ 2 3 of the unit vector Υ = ∥ f ∥ − 1 X z ∈ L f ( z ) ( C ◦ ) − 1 Sub C ◦ | z ⟩| z + Λ ⟩| 0 ⟩ . o | z − o ⟩| t ⟩| o ⟩| Ξ t,o ⟩ , where z − o For t = z + Λ the operator Sub maps | z ⟩⊗C ◦ | t ⟩| 0 ⟩ to P stands for z if o is ‘none’. The inner product of | 0 ⟩⊗C ◦ | t ⟩| 0 ⟩ with this vector is a number a ( z ) with a ( z ) = P ( z ) for z ̸ = 0, and P (0) ≤ a (0) ≤ 1. Therefore the inner product of | 0 ⟩| t ⟩| 0 ⟩ with the summand corresponding to z in ∥ f ∥ Υ is a ( z ) f ( z ). z ∈ L f ( z ) | z + Λ ⟩ . Then ∥ f ∥⟨| 0 ⟩⊗ F ⊗| 0 ⟩ , Υ ⟩ is the sum of Step 2: the vector F . Let F = P the numbers f ( z + v ) f ( z ) a ( z ) over z ∈ L and v ∈ Λ, and ∥ F ∥ 2 is the sum of the numbers f ( z + v ) f ( z ). The terms with v = 0 add up to at least (1 − δ C ) ∥ f ∥ 2 in the first sum, and to ∥ f ∥ 2 in the second. For v ∈ Λ, the identity ∥ z ∥ 2 + ∥ z + v ∥ 2 = 2 ∥ z + v/ 2 ∥ 2 + 1 2 ∥ v ∥ 2 and (Poisson) give X z ∈ L | f ( z ) f ( z + v ) | = ρ 1 ( v ) ρ 1 / 2 ( L + v/ 2) ≤ ρ 1 ( v ) ∥ f ∥ 2 ; so the absolute values of the other terms add up to at most δ Λ ∥ f ∥ 2 . Hence F ̸ = 0 and ∥ F ∥≤ (1 + δ Λ ) 1 / 2 ∥ f ∥ , and the inner product of | 0 ⟩⊗ ( F/ ∥ F ∥ ) ⊗| 0 ⟩ and Υ has real part at least (1 − δ C − δ Λ ) ∥ f ∥ / ∥ F ∥≥ (1 − δ C − δ Λ )(1 − 1 2 δ Λ ) ≥ 1 − δ C − 3 2 δ Λ . Thus the distance between these unit vectors is at most (2 δ C + 3 δ Λ ) 1 / 2 . i k i e i /M ∈ L Step 3: the Fourier transform. For y ∈ Λ ∗ with ⟨ y, e i ⟩≡ j i modulo M and z = P we have ⟨ y, z ⟩≡ k · j/M modulo 1. Hence the coefficient of | j ⟩ in the transform of For y ∈ Λ ∗ and a coset u of M Λ ∗ in Λ ∗ put F is M − m/ 2 P z ∈ L f ( z ) exp ( − 2 π i ⟨ y, z ⟩ ). g ( y ) = ρ √ y ′ ∈ u g ( y ′ ). By (Poisson) for the lattice L ∗ = M Λ ∗ , the width √  2 ( y − c ) and g u = P 2 and the vector y − c , the coefficient of | j ⟩ is a positive constant times g u for u = y + M Λ ∗ . Step 4: comparison with the Gaussian state. Operation 5 maps the transform of F/ ∥ F ∥ y ∈ Λ ∗ g ( y ) | y ⟩ is to Φ ′ / ∥ Φ ′ ∥ , where Φ ′ = P y ∈Q g y + M Λ ∗ | y ⟩ . The squared norm of Φ = P y D Λ ∗ , 1 ,c ( y ) 1 / 2 | y ⟩ . The absolute values of the coefficients of ρ 1 (Λ ∗ − c ), and Φ / ∥ Φ ∥ = P y / ∈Q g ( y ); hence the distance between Φ ′ / ∥ Φ ′ ∥ and Φ / ∥ Φ ∥ Φ ′ − Φ add up to 2 δ ′ , where δ ′ = P is at most 4 δ ′ / ∥ Φ ∥ . Let x = 9 β 2 . If y / ∈Q , then ⟨ y − c, e i ⟩ 2 ≥ M 2 / 4 ≥ 2 √  π (1 + 2 x ) ∥ e i ∥ 2 for 2 and the operators some i . Therefore Lemma A.2(b) with Remark A.3 , for the width y ↦⟨ y, e i ⟩ e i , gives δ ′ ≤ m e − x ρ √ 2 (Λ ∗ ). By (Poisson) , ρ √ 2 (Λ ∗ ) ≤ 2 m/ 2 det(Λ) (1 + δ Λ ) and ∥ Φ ∥ 2 ≥ det (Λ) (1 − δ Λ ); and det (Λ) ≤ Q i ∥ e i ∥≤ 2 mβ/ 2 . As m ≤ β and ε ≥ 2 − β , it follows that 4 δ ′ / ∥ Φ ∥≤ 8 m e − x 2 m/ 2+ mβ/ 4 ≤ ε/ 2 3 . Step 5: the total distance. The distances add up to ε/ 2 3 +(2 δ C +3 δ Λ ) 1 / 2 + ε/ 2 4 + ε/ 2 3 = (2 δ C + 5 3 δ Λ ) 1 / 2 + 5 16 ε , and 16 ≤ 1 2 . The assertion on the distribution follows from Fact A.10(c) ."
+   ],
+   "deps": [
+    "A.10",
+    "A.2",
+    "B.1",
+    "A.9"
+   ]
+  },
+  "C.1": {
+   "title": "Lemma C.1",
+   "statement": "Lemma C.1 (HNF bases; eigenvalues) . Let X be a Euclidean lattice of rank r that is given by a rational Gram matrix Q of at most β bits. (a) The HNF basis of a sublattice of Z r of rank g and determinant d has entries of absolute value at most g d 2 . (b) The least eigenvalue of Q is at least 2 − poly( β ) . (c) Let W be a primitive sublattice of X with det W ≤ 2 G , where G ≥ 0 . Then the HNF basis of W has poly ( β, G ) bits; given X and this basis, Gram matrices of the lattices W , X/W and X ∗ , and, if X is a module lattice and W a submodule, the matrices of ζ on them, can be computed in polynomial time.",
+   "proof": [
+    "Proof. (a) By the Cauchy–Binet formula every minor of order g of the matrix of a basis is at most d in absolute value. In a pivot column every entry is at most the pivot of the column, and the product of the pivots is a minor ∆ 0 ≥ 1. By Cramer’s rule an entry elsewhere is a linear combination of the g entries of its row in the pivot columns; the coefficients are minors divided by ∆ 0 . (b) The least eigenvalue is at least det Q/ ( Tr Q ) r − 1 , and the positive rational number det Q is at least the inverse of its denominator. (c) By (b) the determinant of W as a sublattice of Z r is at most 2 G +poly( β ) ; so (a) applies. The remaining assertions follow by linear algebra and the computation of Hermite normal forms [ Sto00 , Chapter 6, Proposition 6.3]."
+   ],
+   "deps": [
+    "6.3"
+   ]
+  },
+  "C.2": {
+   "title": "Definition C.2",
+   "statement": "Definition C.2 (Coordinates; encodings; bit length) . The coordinates of x ∈ E R are the j<N x j θ j . In an algorithm all objects are encoded by rational real numbers x j with x = P numbers, in lowest terms, as follows. • An element of E is given by its coordinates, and a fractional ideal a by the least integer d ≥ 1 with d a ⊆O and the HNF basis of d a with respect to the basis ( θ j ) of O . • A lattice of rank r is given by fractional ideals a 1 , . . . , a r , which define the module ) , with entries in E . The family i a i e i ⊆ E r , and by the Gram matrix ( h ( e i , e j ) M = L ( a i , e i ) is a pseudo-basis of M (Section 10.1 ), and the Gram matrix and the ideals form its pseudo-Gram matrix [ MPMPW24 , Definition 3.6]; with the given bases of the a i the pseudo-basis defines a Z -basis of M . 256 • A saturated submodule W is given by a basis of W E . An algorithm or an oracle returns W by its HNF basis with respect to the Z -basis of M ; if W is then given to an algorithm, the basis of W E consists of the vectors of the HNF basis that do not lie in the span over E of the preceding ones. The bit length ⟨ x ⟩≥ 1 of an object x so encoded is the number of binary digits of the numerators and denominators of all the rational numbers involved, at least one for each; it is 1 if there are none. For a vector or a matrix x over E let | x | be the largest absolute value of the images of its entries at the places v ∈ V . By Lemma 15.2(a) the coordinates of x ∈ E R are x j = tr( xθ j ) / tr( θ 2 j ); hence max j | x j | ≤ 2 max v | x v | , max v | x v | ≤ 2 N max j | x j | , | x | ≤ 2 N 2 ⟨ x ⟩ . (C.1) Elements of E act on E = Q N by rational matrices; so arithmetic and linear algebra over E , and the computation of Hermite normal forms, take time polynomial in the bit length of the input. As rational numbers are in lowest terms, and the HNF basis is unique, the following holds. (Canonical encoding) The bit length of a matrix over E , of an ideal, or of the HNF basis of a saturated submodule of a lattice with a given encoding depends only on the matrix, the ideal or the submodule.",
+   "proof": [
+    "(The source gives the argument in surrounding text.)"
+   ],
+   "deps": [
+    "15.2"
+   ],
+   "fixed": true
+  },
+  "C.3": {
+   "title": "Lemma C.3",
+   "statement": "Lemma C.3 (Pseudo-bases of saturated submodules) . Let ( M, h ) be a lattice over O , and W ′ ⊆ W saturated submodules, given by bases of W ′ E and W E , of at most β bits in total. (a) A pseudo-basis of a saturated submodule W ′′ with W = W ′ ⊕ W ′′ can be computed in polynomial time; for W ′ = 0 it is a pseudo-basis of W . With the Gram matrix of the components of its vectors orthogonal to W ′ E it gives the encoding of W/W ′ (Definition C.2 ) . (b) A pseudo-basis can also be computed in polynomial time for a lattice ( M ′ , h ′ ) over O that is given by a Z -basis, its Gram matrix with respect to tr ◦ h ′ and the matrix of j tr h ′ ( θ j x, y ) θ j / tr( θ 2 j ) . multiplication by θ 1 . For such a lattice, h ′ ( x, y ) = P The construction is standard; compare [ Coh00 , Section 1.4].",
+   "proof": [
+    "Proof. (a) Let ( y i ) i ≤ r be a basis of M E , let G i = W ′ E + Ey 1 + · · · + Ey i , and W i = W ∩ G i , with a Z -basis ( w l ) that is obtained by the computation of a Hermite normal form; so W ′ = W 0 ⊆· · · ⊆ W r = W . If W i ̸ = W i − 1 , let π i be the functional on G i = G i − 1 ⊕ Ey i with kernel G i − 1 and π i ( y i ) = 1. The fractional ideal b i = π i ( W i ) is spanned by the π i ( w l ), and b i b − 1 i = O ; hence there are c l ∈ b − 1 i l c l π i ( w l ) = 1, which are computed by with P l c l w l satisfies π i ( f i ) = 1 and b i f i ⊆ W i ; solving a linear system over Z . The vector f i = P so W i = W i − 1 ⊕ b i f i , as x − π i ( x ) f i ∈ W i − 1 for x ∈ W i . Let W ′′ be the sum of the b i f i . Then W = W ′ ⊕ W ′′ , and W ′′ is saturated, as the component in W ′ of an x ∈ W ∩ W ′′ E lies in W ′ E ∩ W ′′ E = 0. (b) The construction uses only Z -bases of the W i and the action of O . For W = M = M ′ , W ′ = 0 and a basis ( y i ) taken from the Z -basis it gives a pseudo-basis of M ′ , as E = Q [ θ 1 ] acts through the given matrix, whose minimal polynomial has degree N . The formula for h ′ holds by Lemma 15.2(a) ."
+   ],
+   "deps": [
+    "15.2",
+    "C.2"
+   ]
+  },
+  "C.4": {
+   "title": "Lemma C.4",
+   "statement": "Lemma C.4 (Definiteness and inequalities between degrees) . Let F and G be symmetric matrices of order r over E . 257 (a) The matrix F is positive definite, or semidefinite, at every place if and only if the rational matrix of the form tr ◦ F on E r = Q rN has the same property. These properties, and whether F ≤ G , can be decided in polynomial time. (b) If F , given by at most β bits, is positive definite at every place, a lower bound τ 0 = 2 − poly( β ) for the eigenvalues of the F v , a power of two, can be computed in polynomial time. (c) The rational numbers exp ( − 2 N deg W ) , for saturated submodules W of a lattice U over O , can be computed in polynomial time. For saturated submodules W and W i , integers a 0 and a i of absolute value at most max { 2 , rk U } 2 , and a real number x that is given by the rational number e 2 x , it can be decided in polynomial time whether i a i deg W i > a 0 x , and the same with ≥ in place of > . deg W > µ ( U ) + x , whether P",
+   "proof": [
+    "Proof. (a) The first assertion holds as tr F ( x, x ) = mean v F v ( x v , x v ) and E r is dense in L v R r ; if tr ◦ F is positive definite, then the kernel of F is zero, so that det F ̸ = 0 and the semidefinite forms F v are definite. A rational symmetric form is positive semidefinite if and only if the Gram matrix of its restriction to a complement of its kernel has positive leading principal minors, and positive definite if and only if, moreover, its kernel is zero. (b) The least eigenvalue λ of the rational matrix of (a) , in the basis ( θ j e a ), is at least 2 − poly( β ) , by Lemma C.1(b) . If x ∈ L w R r is zero at the places w ̸ = v , then 1 1 a,j x 2 a,j ≥ 1 a tr ( x 2 a ) = a x 2 a,v , by Lemma 15.2(a) , where x a,j N F v ( x v , x v ) ≥ λ P 2 λ P 2 N λ P are the coordinates of x a ∈ E R ; so 1 2 λ is a lower bound for the eigenvalues of F v . (Q ) 2 Nm ( det ( h ( f i , f l )) ) . i b i f i (Lemma C.3 ) we have e − 2 N deg W = Nm i b i (c) For W = L After multiplication by − 2 N rk U and by − 2 N , respectively, and exponentiation, the inequalities become inequalities between products of powers of such numbers and of e 2 x , with exponents of absolute value at most N max { 2 , rk U } 2 ."
+   ],
+   "deps": [
+    "15.2",
+    "C.1",
+    "C.3"
+   ]
+  },
+  "C.5": {
+   "title": "Lemma C.5",
+   "statement": "Lemma C.5 (Bit length of elements with bounded image) . Let L : E r → E r ′ be an injective E -linear map and Λ a finitely generated subgroup of E r ; let L and generators of Λ be given by at most β bits. Let c ∈ E r and Y ≥ 1 . Then every x ∈ Λ with | L ( x − c ) | ≤ Y has at most poly( β ) + CrN log( Y + | c | ) bits.",
+   "proof": [
+    "Proof. A left inverse of L can be computed in polynomial time; hence | x | ≤ 2 poly( β ) Y + | c | . Let d ≤ 2 β be the product of the denominators of the generators; the coordinates of the entries of dx are integers, of absolute value at most 2 d | x | by ( C.1 ). i a i e i , be given by at"
+   ],
+   "deps": []
+  },
+  "C.6": {
+   "title": "Lemma C.6",
+   "statement": "Lemma C.6 (Integrality; bit lengths) . Let the lattice ( M, h ) , M = L most β bits. (a) Whether a functional on M E lies in M ∨ , and whether a bilinear form is O -valued, can be decided in polynomial time. The following can be computed in polynomial time: a Z -basis of O ♯ M ; generators of M ∨ and of the groups of O -valued bilinear forms and of O -valued symmetric bilinear forms; and, for y ∈ Hom ( O ♯ M, Z ) , the χ ∈ M ∨ with tr ◦ χ = y . (b) | deg M | ≤ β C , and deg W ≤ β C for all saturated submodules W of M . (c) The HNF basis of a saturated submodule W with deg W ≥− G has at most ( β + G ) C bits, for G ≥ 0 . 258 (d) A vector of M , an O -valued functional, or an O -valued bilinear form on M , of norm at most Y ≥ 1 at every place, has at most ( β + ln Y ) C bits. (e) The HNF basis of M ∩ J , where J is the intersection of the kernels of at most rk M functionals on M E , of at most β ′ bits in total, has at most ( β + β ′ ) C bits.",
+   "proof": [
+    "Proof. (a) A functional χ lies in M ∨ if and only if χ ( e i ) ∈ a − 1 for all i , and a form F is i i O ♯ a i e i . Finally O -valued if and only if F ( e i , e l ) ∈ ( a i a l ) − 1 for all i, l ; moreover O ♯ M = L j y ( θ j x ) θ j / tr( θ 2 j ), by Lemma 15.2(a) . χ ( x ) = P (b) , (c) The number exp ( − 2 N deg M ) can be computed in polynomial time (Lemma C.4(c) ). The Z -basis of M identifies a saturated submodule W of rank g with a subgroup of rank gN of Z l , where l is the rank of M over Z ; hence det ( W ) 2 is at least the gN -th power of the least eigenvalue of the Gram matrix of tr ◦ h . The assertions follow from Lemma C.1 and Lemma 15.5(a) . (d) Let H be the Gram matrix of h . Then | x | 2 ≤ rk M | H − 1 | Y 2 for a vector x , | x | 2 ≤| H | Y 2 for a functional, and | x | ≤| H | Y for a form, so that Lemma C.5 applies, for the groups of (a) , the identity map and c = 0. (e) The group M ∩ J is the kernel of an integer matrix that represents integer multiples of the functionals in the Z -basis of M and the basis ( θ j ). It is saturated; therefore its determinant, with respect to the inner product for which the Z -basis of M is orthonormal, is at most the product of the norms of a maximal linearly independent family of rows, and Lemma C.1(a) applies."
+   ],
+   "deps": [
+    "15.2",
+    "15.5",
+    "C.1",
+    "C.4",
+    "C.5"
+   ]
+  },
+  "C.7": {
+   "title": "Definition C.7",
+   "statement": "Definition C.7 (The encoding of L ν ( U )) . Let a lattice U = L and let ν be a shape (Definition 15.10 ). Let ( y Q ) be the basis of V ν that is dual to the coordinates x Q with Q semistandard (Lemma 20.10(b) ). The encoding of L ν ( U ) consists of the list of semistandard tableaux Q of shape ν , the pseudo-basis ( a σ ( Q ) , y Q ), and the Gram matrix of T in the basis ( y Q ). A vector of L ν ( U ) E is given by its coordinates in the basis ( y Q ), a form or a functional by its matrix in this basis.",
+   "proof": [
+    "(The source gives the argument in surrounding text.)"
+   ],
+   "deps": [
+    "15.10",
+    "20.10"
+   ],
+   "fixed": true
+  },
+  "C.8": {
+   "title": "Lemma C.8",
+   "statement": "Lemma C.8 (Computation of Weyl modules) . There is a deterministic algorithm, inde- pendent of δ , with the following properties for every lattice U over O of rank δ and of at most β bits and every shape ν with l ≥ 1 columns. (a) In time ((1 + l ) δ 2 β ) C the algorithm computes the following: • the encoding of L ν ( U ) ; • lower unitriangular matrices γ k with entries in { 0 , . . . , l } such that the w k = γ k p ν form a basis of V ν ( Q ) , the coordinates of the w k in the basis ( y Q ) , and their Gram matrix with respect to the standard inner product; • for a column-increasing tableau A of shape ν , the functional x ↦ x A on V ν . (b) For ν = m ω g with 0 < g < δ and m ≥ δ 2 this computation takes time (rk( L m,g ) β ) C . 259",
+   "proof": [
+    "Proof. (a) By ( 20.2 ) , the number (1 + l ) δ 2 is an upper bound for 2 δ , for ( dim V ν ) 2 and for the number of lower unitriangular matrices of order δ with entries in { 0 , . . . , l } . The semistandard tableaux are enumerated column by column. Every sequence ( A 1 , . . . , A i ) of subsets of [ δ ] with # A j = c j and A j +1 ≤ A j extends to a semistandard tableau of shape ν by A j = [ c j ] for j > i ; hence for every i there are at most dim V ν such sequences, by (Characters) of Fact 20.8 , each with at most 2 δ possibilities for the next column. The coordinate of γ p ν at a column-increasing tableau A is the product of the minors of γ on the rows A i and the columns [ c i ]; if the entries of γ lie in { 0 , . . . , l } , it is an integer of at most Clδ log (2 δl ) bits. For the lower unitriangular γ of this kind the γ p ν span V ν ( Q ): the values of a functional at the tensors γ p ν are given by a polynomial in the entries of γ , of degree at most l in each; if it vanishes on { 0 , . . . , l } δ ( δ − 1) / 2 , it vanishes at all lower unitriangular γ , and the functional is zero by (Irreducibility) of Fact 20.2 . Let ( w k ) be the lexicographically first basis of V ν ( Q ) that consists of such tensors, for the lexicographic order of the matrices γ ; it is determined by linear algebra from the coordinates in the basis ( y Q ). i ( ∧ c i h )( γe [ c i ] , γ ′ e [ c i ] ) is a product of l determinants of The number T ( γ p ν , γ ′ p ν ) = Q order at most δ , and so is the standard inner product. The inverse of the matrix of the coordinates of the w k in the basis ( y Q ) transforms these Gram matrices into those in this k b k w k . The ideals a σ , σ a ≤ l , are computed by at basis; and x A = P k b k ( w k ) A for x = P most δl multiplications each; the partial products a σ ′ , σ ′ a ≤ σ a , have poly ( δlβ ) bits, by (Canonical encoding) and Lemma C.1(a) : for the integers d a in the encodings of the a a a a a ≤ 2 δlβ (the number a d σ ′ a Nm ( d a a a ) σ ′ and d = Q ≤ 2 δlβ , the ideal d a σ ′ ⊆O has norm Q Nm ( d a a a ) ≤ 2 β is the product of the pivots of the HNF basis in the encoding of a a ), and the least integer d ′ ≥ 1 with d ′ a σ ′ ⊆O divides d , so that Nm( d ′ a σ ′ ) ≤ 2 δlβ . (b) Let t = g ( δ − g ). For a lower unitriangular matrix γ , column operations reduce the block in the first g rows and columns to the identity matrix without changing the exterior a ≤ g<b u ba ϵ ba , with the product of the first g columns; so γ p ν = γ ′ p ν for a matrix γ ′ = 1 + P matrix units ϵ ba . By the argument above, the (1+ m ) t tensors γ ′ p ν with all u ba ∈{ 0 , . . . , m } span V m,g ( Q ), and for these shapes the algorithm uses them in place of those of the proof of (a) . The numbers 2 δ , ( dim V ν ) 2 and (1 + m ) t are bounded by powers of rk L m,g . Indeed, m m a ≤ g<b (1 + b − a ) ≥ (1 + δ − 1 ) t by ( 20.2 ) , and t ≥ δ − 1; as m ≥ δ 2 , we have rk L m,g = Q m m (1 + δ − 1 ) 2 ≥ 1 + m and 1 + δ − 1 ≥ δ + 2. Thus (1 + m ) t ≤ ( rk L m,g ) 2 and 2 δ ≤ ( δ + 2) δ − 1 ≤ rk L m,g ; and m and δ are at most rk L m,g as well."
+   ],
+   "deps": [
+    "20.2",
+    "20.8",
+    "C.1"
+   ]
+  },
+  "D.1": {
+   "title": "Lemma D.1",
+   "statement": "Lemma D.1 (Computation of equivariant maps and projections) . Let U and, in (c) and (d) , the forms and the vector be given by at most β bits in total. There is a deterministic algorithm, the same for all δ , that computes the following in time ((1 + l ) δ 2 β ) C , where l ≥ 1 in all parts. (a) For a shape ν with l ≥ 1 columns: (i) the set A ( ν, ν ) , the shapes λ ( α ) , and the squares of the numbers ε α in the proof of Proposition 21.14 ; (ii) the rational matrices, which depend on δ and ν only, of the maps R α and F ↦ [ F ] α ; (iii) the rational matrices, which depend on δ and ν only, of projections ϖ α of L ν ( Z δ ) ⊗ L ν ( Z δ ) onto its intersections with the spaces X ≤ α of Definition 20.5 ; these projections preserve the weight spaces; (iv) the maps ι α and ϑ α of Lemma 21.9 (a) . (b) For ν = m ω g , 0 < g < δ , l = m : (i) the same as in (a) , for the set A m , the maps R α of Definition 21.1 and the numbers ε α of Definition 21.10 ; (ii) the maps ι α , ϑ α , F ↦ [ F ] α , pr ∗ and, if m = 2 j , ι 0 of Convention 21.12 ; (iii) if m = 2 j , the functional ψ 0 of Section 22.6 . (c) The matrix of the restriction to L µ 1 + ··· + µ r , for shapes µ i whose sum has l columns, of i ∧ c i H the product of forms F i on the L µ i ; and the matrix of the restriction H ν of N to L ν , for a form H on U and a shape ν with l columns, of lengths c i . (d) For l = m : the saturated submodule W , given a nonzero vector of the span over E of the saturated rank-one submodule ( ∧ g W ) ⊗ m of L m,g .",
+   "proof": [
+    "Proof. Let r = (1 + l ) δ 2 ; it bounds 2 δ , δ 2 , ( dim V ν ) 2 , and dim V λ for the shapes λ with at most 2 l columns, by (Dimension) of Fact 20.2 . All matrices have at most r 3 rows and at most r 3 columns. By Lemma C.8(a) a basis of vectors w k = γ k p ν of V ν ( Q ) is computed, with the matrix Y of their coordinates in the basis ( y Q ) of Definition C.7 , and with the Gram matrix of the w k . The coordinates of a flag vector x = γ p ν in this basis, the numbers x Q of Definition 20.9 , are products of minors of γ ; hence the matrix of γ ∈ GL δ ( Q ) on V ν is computed from the vectors γw k = ( γγ k ) p ν . Step 1: the maps R α in (a) . An initial segment ( P 1 , . . . , P i ) of a ν -dominant tableau of shape ν is a ν -dominant tableau of the shape with the column lengths c 1 , . . . , c i , and it can be extended by P i +1 = [ c i +1 ]. Thus there are at most dim V ν such segments of each length (Theorem 20.16(a) ), each with at most 2 δ possibilities for the next set, and the elements of A ( ν, ν ) are enumerated column by column. Let α = P ∈A ( ν, ν ) and λ = λ ( α ). The matrices 1 + ϵ ab , a ̸ = b , generate a Zariski dense subgroup of the special linear group, and scalar matrices act on V ν ⊗ V ν and on V λ by the same scalars. Hence the space M λ of equivariant maps V ν ⊗ V ν → V λ is the space of solutions A of the linear equations Aγ = γA for these matrices γ . In the notation of Definition 20.14 , M ⊏ P is the space of all A ∈M λ with τ A ( b Q ) = 0 for the semistandard tableaux Q ⊒ P of weight λ − ν , and by Lemma 20.15(b) R α is the only A ∈M λ with ⟨ A, M ⊏ P ⟩ = 0 , τ A ( b P ) = 1 , τ A ( b Q ) = 0 for these Q ⊐ P . 261 By Lemma 20.10(a) , b Q − y Q is a linear combination of the y Q ′ with Q ′ ⊐ Q ; so every b Q may be replaced by y Q . As τ A ( x ) is one of the coordinates of A ( p ν ⊗ x ) in the basis ( y Q ) of V λ , and ⟨ A, A ′ ⟩ = Tr ( AA ′∗ ) / dim V λ is determined by the Gram matrices, R α is the solution of a system of linear equations. The maps F ↦ [ F ] α are given by the inverse of the map x ↦ ( R α x ) α , and the ε 2 α by Lemma 20.12(b) and ( 20.2 ). Step 2: the projections. The lattice B Z = L ν ( Z δ ) ⊗ L ν ( Z δ ) is the direct sum of its weight spaces B Z σ , and the y Q ⊗ y Q ′ of weight σ form a basis of B Z σ . By means of Hermite normal forms one computes a Z -basis of B Z σ such that, for every α , some initial segment is a basis of B Z σ ∩ X ≤ α ; let ϖ α be the projection onto the span of this segment along the span of σ and σ a σ B Z the other elements. For B = L ν ( U ) ⊗ L ν ( U ) and U = L a a a e a we have B = L σ a σ ( B Z σ ∩ X ≤ α ); so the ϖ α extend to O -linear projections of B onto the B ≤ α . B ≤ α = L Step 3: part (b) . There are at most (1 + m ) δ 0 ≤ r partitions in A m , where δ 0 = ⌊ δ/ 2 ⌋ (Section 14.1 ). As the shapes ν ( α ) are distinct (Theorem 21.2(a) ), the equivariant maps V m ⊗ V m → V ν ( α ) are the multiples of R α . Let the matrix u (Definition 21.3 ) have entries 1 in the positions ( g + i, g + 1 − i ), i ≤ min { g, δ − g } , and 0 elsewhere. By Lemma 21.4(a) , R α is the only such map A for which the coordinate x Q of x = A ( e m [ g ] ⊗ ξ ( u ) m ), for the tableau Q with e Q = p ν ( α ) , is D α ( u ) = ± 1. The other matrices are computed as in Steps 1 and 2, and the numbers ε α as in Convention 17.6 ; R ′ ∅ is R ∅ with j in place of m , and ψ 0 ( ξ 2 j ) = ( ∧ g h )( ξ, ξ ) j . Step 4: The value of the product at parts (c) and (d) . Let ν = µ 1 + · · · + µ r . i ∧ c i H is ( w k , w k ′ ) is the product of the values of the F i at ( γ k p µ i , γ k ′ p µ i ), and that of N Q i ( ∧ c i H )( γ k e [ c i ] , γ k ′ e [ c i ] ); the matrices in the basis ( y Q ) are obtained from these values by means of the change-of-basis matrix Y − 1 . Let y = z ξ m be the vector in (d) , with z ∈ E and 0 ̸ = ξ ∈∧ g W E . For a set S 0 ξ S and z ξ m with ξ S 0 ̸ = 0, the ratios of the coordinates z ξ m − 1 S 0 S 0 of y at ( S 0 , . . . , S 0 , S ) and ( S 0 , . . . , S 0 ) determine ξ up to a nonzero scalar, and W = U ∩{ x : x ∧ ξ = 0 } . These coordinates are computed by Lemma C.8(a) , and ξ S 0 ̸ = 0 if and only if z ξ m S 0 ̸ = 0."
+   ],
+   "deps": [
+    "17.6",
+    "20.10",
+    "20.12",
+    "20.14",
+    "20.15",
+    "20.16",
+    "20.2",
+    "20.5",
+    "20.9",
+    "21.1",
+    "21.10",
+    "21.12",
+    "21.14",
+    "21.2",
+    "21.3",
+    "21.4",
+    "21.9",
+    "C.7",
+    "C.8"
+   ]
+  },
+  "D.2": {
+   "title": "Definition D.2",
+   "statement": "Definition D.2 (Elementary computations) . The elementary computations are the gen- eration of random bits, the calls to the sampling oracle, each of which counts as one step (Definition 9.7 ) and returns at most b c s bits for a sampling instance of at most b bits, and the executions of finitely many polynomial-time algorithms: • arithmetic and linear algebra over E , the computation of Hermite normal forms, and the LLL algorithm; • the tests and computations of Appendix C ; • the tests and computations of Convention 17.6 and Lemmas 17.4 , 22.1 and D.1 , and of one iteration in Lemma 22.18 . The input of each consists of the number X in unary and of a bounded number of lists of encodings; the executions of one such algorithm on all elements of a list, or on all factors of a product of majorized forms, count as one elementary computation. Two of these algorithms use approximations of real numbers. • In Convention 17.6 a rational number ˜ B ∈ [ B, 2 B ] is obtained from an approximation of ln B with an error of at most 1 4 . For each of the formulas that occur, this approximation is computed from approximations of logarithms, in time polynomial in X and the bit 262 length of the parameters; then ˜ B is computed in time polynomial in these numbers and | ln B | . • In an iteration in Lemma 22.18 it suffices to approximate the coordinates of the families 2 ℓ ( ˆ f i,v ( e a )) v in the basis ( θ j ) with errors of at most 1 j<N | θ j,v | ≤ 2 N 2 , because P (Lemma 15.2(a) ). These approximations are computed from approximations of the numbers θ j,v and h 1 / 2 l,v , in time polynomial in n s and the bit length of the input of the iteration. Here | ln B | ≤ X C and n s ≤ X C , by Step 1 of the proof of Proposition D.4 , in which elementary computations are not used. Thus an elementary computation on an input of at most b bits, where b ≥ X , takes at most b C steps and returns at most b C bits. In a randomized rounding along a filtration (Lemma 19.5 ) the functionals χ α are computed successively, and the center for χ α depends on all preceding ones. A polynomial bound for the bit length of each χ α in terms of the bit lengths of the preceding ones yields only a bound whose exponent grows exponentially with # B . Therefore Lemma C.5 is applied to the family ( χ α ).",
+   "proof": [
+    "(The source gives the argument in surrounding text.)"
+   ],
+   "deps": [
+    "15.2",
+    "17.4",
+    "17.6",
+    "19.5",
+    "22.18",
+    "9.7",
+    "C.5",
+    "22.1",
+    "D.1"
+   ],
+   "fixed": true
+  },
+  "D.3": {
+   "title": "Lemma D.3",
+   "statement": "Lemma D.3 (Bit lengths in a randomized rounding along a filtration) . In the situation of Lemma 19.5 let x be the total bit length of F ∗ , of the Gram matrix of T and, for all α ∈B , of the matrices of the maps F ↦ [ F ] α , ι α and ϑ α , of the lattice Σ α and of ϱ α . In every execution the χ α that have passed the test in the proof of Proposition 19.3 , the centers 1 2 c α and the partial sums of the sums that define F and F e in the proof of Lemma 19.5 have at most x C bits in total.",
+   "proof": [
+    "Proof. For a bilinear form F on Σ E let ˆ F be the symmetric form on Σ E ⊕ Σ E of the proof of Lemma 19.5 . Let α ′ and α ′′ run through the α ∈B for which χ α has been computed, let L be the linear map ( \\ ) ( u α ′ ) α ′ ↦ ι α ′′ ( y α ′′ ) y α ′′ = [ P α ′ ϑ α ′ ( u α ′ )] α ′′ , α ′′ , α ′ ϑ α ′ ( χ α ′ ). By condition (ii) of on the families of functionals u α ′ on Σ α ′ ,E , and F ′ = P Definition 19.4 the component of ϑ α ′ ( u ) at α ′ is 2 u , and its components at the α < α ′ are zero. This has two consequences. First, L is block triangular with respect to the order of B , with the injective maps u ↦ 2 \\ ι α ′ ( u ) on its diagonal; so it is injective. Secondly, 2 χ α ′′ − c α ′′ = [ F ′ − F ∗ ] α ′′ , as in the proof of Lemma 19.5 ; so the components of L ( ( χ α ′ ) ) are \\ \\ ι α ′′ ([ F ∗ ] α ′′ ) + B α ′′ , B α ′′ = ι α ′′ (2 χ α ′′ − c α ′′ ) , | B α ′′ | ≤ 2 ϱ α ′′ | T | , where the inequality follows from the test ± B α ′′ ≤ 2 ϱ α ′′ ( T ⊕ T ). Hence Lemma C.5 , for α ′ Σ ∨ α ′ , c = 0 and a number Y with log Y ≤ x C , bounds the bit lengths of L , the group L the χ α ′ . The other objects arise from these and the given ones by a bounded number of elementary computations."
+   ],
+   "deps": [
+    "19.3",
+    "19.4",
+    "19.5",
+    "C.5"
+   ]
+  },
+  "D.4": {
+   "title": "Proposition D.4",
+   "statement": "Proposition D.4 (Bit lengths and numbers of steps; ranks of the sampling instances) . There is a constant C , which depends on c s only, with the following properties. Let Approx (Construction 17.15 ) be executed on an input ( U, η ) of at most β bits, with a correct rank-two oracle (Definition 17.7 ) ; let δ be the rank of U , and X = N (2 D + 1) δ 2 β . (a) In every execution, for every sampling oracle, every object that is computed outside the calls to the rank-two oracle has at most X C bits. 263 (b) In every execution, for every sampling oracle, the calls to the sampling oracle outside the calls to the rank-two oracle are made on sampling instances (Definition 9.5 ) of rank at most N (2 D + 1) δ ( δ − 1) / 2 and of at most X C bits. (c) If the sampling oracle is Gaussian (Definition 9.5 ) , the expected number of steps outside the calls to the rank-two oracle, conditionally on the history of the execution (Definition 9.7 ) , is at most X C .",
+   "proof": [
+    "Proof. The inequalities used below hold in every execution, as they are tested or follow from tested inequalities. Step 1: the numerical parameters. Every numerical parameter that is computed is a power of two x ≃ B (Convention 17.6 ), or is the value of an arithmetic expression, formed by additions, multiplications and divisions, in which such numbers and rational numbers of at most X C bits occur at most X C times in total. A number x ≃ B has at most | log B | + 4 bits; hence it suffices that | ln B | ≤ X C , which holds for the following reasons. • The numbers δ , N , ln (1 /η ) are at most β , and D ≤ X . Hence c Q , ln Θ, ϑ 0 , z ( l ), c ( l ) and | ln ε α | are at most X C . Moreover ∆= 2 δ 2 N log D ≤ X 2 ; so Θ ≤ X C , and the number n s ≃ Θ 1 / 4 of functionals in Lemma 22.18 is at most X C . • The numbers A of Construction 17.15 satisfy A ≤ A 0 ≤ β C (proof of Theorem 17.16 ). 1 Moreover A is A ∗ or the product of the integer A 0 and a power of 1 − 4 τ , whose exponent is at most the number of outer iterations; so A has at most X C bits. • The logarithm of the bound of a majorized form on L ν is at least 2 µ ( L ν ) − ln rk L ν , by Lemma 17.2(a) and Lemma 15.9(a) , where | deg L ν | ≤ X C (Lemma C.8(a) , Lemma C.6(b) ); upper bounds are given in Propositions 17.9 and 17.14 , Lemma 16.9 , and Theorem 17.16 , and in the proof of Proposition 19.7 , where | p W | ≤ β C ; and an improvement step decreases the bound. Bounds of the same form hold for the numbers Ω sum of Construction 17.12 . • The lattices L ( i ) in the proof of Proposition 19.7 , for L = ( ∧ δ U ) ⊗ k with k ≤ D , are lattices L l,δ with l ≤ DN columns. As N ≤ M ≤ D (Lemma 16.4(a) ), we have (1 + l ) δ 2 ≤ (2 D + 1) 2 δ 2 ; hence Lemma C.8(a) and Lemma C.6(b) yield the bound X C for the bit lengths of their encodings and for the numbers | deg L ( i ) | as well. Step 2: objects passed between iterations. Outside the calls to the rank-two oracle, the depth of nesting of the calls among Approx and the algorithms that it executes (Constructions 17.12 , 17.13 , 22.10 and 22.16 , Proposition 19.3 , Lemma 19.5 , Corollary 19.6 , Propositions 19.7 , 21.14 and 22.6 , Lemma 22.18 , Proposition 22.19 ) is bounded by an absolute constant, and each of these algorithms consists of a bounded number of parts; a part is an elementary computation (Definition D.2 ), a call to the rank-two oracle, an execution of another of these algorithms, or a loop. We show that, in every loop, the objects that are passed from one iteration to the next have at most b C bits in total, if the objects that are given at the beginning of the loop, X in unary included, have at most b bits in total; all bounds for bit lengths in the following list are of this form. • Calls, and random choices of signs, that are repeated until a test is passed (Propo- sition 19.3 and Lemma 22.18 ). No object is passed to the next iteration, and the sampling instance of a randomized rounding is the same for all its calls. • Randomized roundings along a filtration. The bit lengths of the χ α are bounded in Lemma D.3 ; the bound does not depend on the majorized forms, which occur only in the sampling instances. 264 • The loop in the proof of Proposition 22.19 . The bit lengths of the functionals of Lemma 22.18 are bounded independently of the form that is approximated. Hence the bit lengths of the forms A i are bounded, and so are those of the W i , by ( 22.4 ) , which expresses W i in terms of K 1 and the A i ′ . • Trials (Construction 22.10 ). The form q + χ 2 and the metric of the sampling instance are the same for all trials; so the bit length of ξ is bounded, and so is that of an answer of a correct rank-two oracle, which determines z ℓ if it is a saturated rank-one submodule ℓ (Lemma C.6(c) , (d) ). Only Σ ∩ J is passed to the next trial. The space J is the intersection of the kernels of fewer than rk Σ of the functionals ξ − z ℓ χ ; hence the bit length of Σ ∩ J is bounded by Lemma C.6(e) . • The loops of Constructions 17.12 , 17.13 , 17.15 and 22.16 and of the proof of Proposi- tion 19.7 . The forms that are passed to the next iteration are majorized forms that Lemma 17.4 computes, whose bit lengths are bounded in this lemma, or integral forms ϕ ≤ s ′ T together with s ′ T and s ′ , whose bit lengths are bounded in Lemma C.6(d) , or products of two of these (Construction 17.12 ); in each case the bound depends on the lattice and on numbers as in Step 1 only. There are at most (1 + D ) δ ≤ X forms in a list. The elements of W are terms of the canonical filtration, of at most β C bits (Proposition 24.1(b) ). Step 3: parts (a) and (b) . By induction on the depth of nesting of the calls and the loops, beginning with the innermost ones, an execution of one of these algorithms, or of a loop, on an input of at most b bits, where b ≥ X , computes only objects of at most b C bits. Indeed, for an algorithm this holds because the number of its parts is bounded, and for a loop by Step 2 and by the assertion for a single iteration. As the number of these algorithms is an absolute constant, (a) follows. The sampling oracle is called in randomized roundings and in trials only. By Lemma 19.2 , the proof of Proposition 19.3 and Lemma 22.12(b) every call is made on a sampling instance of rank N rk Σ, where Σ has rank one, or is a lattice L m,g , m ≤ D , or a lattice L ν ( α ) or L λ ( α ) , with at most 2 D columns. With (Dimension) this proves (b) . Step 4: part (c) . In every execution the numbers of the following iterations and executions are at most X C : the outer iterations and the executions of the first stage (Theorem 17.16 ); the executions of the improvement procedure, the products and the square-root steps in an outer iteration, which are indexed by shapes; the executions of the algorithm of Proposition 19.7 in part 1 of Construction 17.15 , one for every k with 1 ≤ k ≤ D ; the improvement steps in an execution of the improvement procedure, by Theorem 22.4 and as Ω in − Ω sum ≤ X C (Proposition 17.14 ); and the iterations in an execution of a randomized rounding along a filtration, or of one of the loops in the proofs of Propositions 19.7 and 22.19 . The expected numbers of the calls in a randomized rounding, of the iterations in Lemma 22.18 and of the trials, conditionally on the history of the loop, are at most 2, 2 and 16 rk Σ, respectively (Proposition 19.3 , Lemma 22.18 , Proposition 22.11 ); here the sampling oracle is assumed to be Gaussian. By (a) an elementary computation takes at most X C steps. The inequality (Wald) (Section 9.3 ) holds, with the same proof, for the iterations of a loop in place of the calls of an execution, with all expectations taken conditionally on the history of the loop. In this form, applied to the loops, beginning with the innermost ones, it proves (c) : by induction the expected number of steps of an iteration, conditionally on its history, is at most X C , and this history determines whether the iteration takes place. 265"
+   ],
+   "deps": [
+    "15.9",
+    "16.4",
+    "16.9",
+    "17.12",
+    "17.14",
+    "17.15",
+    "17.16",
+    "17.2",
+    "17.4",
+    "17.6",
+    "19.2",
+    "22.10",
+    "22.11",
+    "22.12",
+    "22.18",
+    "22.19",
+    "22.4",
+    "24.1",
+    "9.5",
+    "C.6",
+    "C.8",
+    "9.7",
+    "17.7",
+    "17.9",
+    "17.13",
+    "19.3",
+    "19.5",
+    "19.6",
+    "19.7",
+    "21.14",
+    "22.16",
+    "22.6",
+    "D.2",
+    "D.3"
+   ]
+  },
+  "D.5": {
+   "title": "Lemma D.5",
+   "statement": "Lemma D.5 (Number of steps in terms of the number of calls) . Let Λ , β and m ∗ be as in Theorem A . For every sampling oracle, every initial segment of an execution of Find on Λ consists of at most ( I + 1) 2 C log 2 2 n ( m ∗ β ) C steps, where I is the total number of calls to the sampling oracle and of generations of random bits in this segment.",
+   "proof": [
+    "Proof. For an algorithm, a loop or an iteration A with a given input let u ( A ) be the supremum of s/ ( I + 1) over the initial segments of its executions, for all sampling oracles, where s is the number of steps and I the total number of calls to the sampling oracle and of generations of random bits in the segment. If A has a rank-two oracle, a call to it counts as one step, and the supremum is also taken over all correct rank-two oracles. Step 1: compositions. Let T ≥ 1 and T ′ ≥ 0. If an execution of A consists of successive executions of A 1 , A 2 , . . . with u ( A i ) ≤ T on the inputs that occur, then an initial segment that ends in the j -th of them has at most ( I + j ) T steps. This proves the first two of the following assertions. (i) If there are always at most j 0 such executions, then u ( A ) ≤ j 0 T . (ii) If each of these executions that is followed by another one contains a call to the sampling oracle or a generation of random bits, then j ≤ I + 1, and u ( A ) ≤ 2 T . (iii) Let u ( A ) ≤ T , and let the calls of A to the rank-two oracle be answered by an algorithm B whose outputs are correct answers, with u ( B ) ≤ T ′ on the inputs that occur. Then the resulting algorithm A ′ has u ( A ′ ) ≤ T (1 + T ′ ). For (iii) let s 0 and I 0 be the contributions to s and I from outside the executions of B . Then s 0 ≤ ( I 0 +1) T , and there are at most s 0 executions of B , with at most ( I − I 0 + s 0 ) T ′ steps in total; hence s ≤ ( I 0 + 1) T (1 + T ′ ) + ( I − I 0 ) T ′ ≤ ( I + 1) T (1 + T ′ ). Step 2: the algorithm Approx with a rank-two oracle. Let Approx be executed as in Proposition D.4 , and consider the parts of the algorithms that are named in Step 2 of the proof of Proposition D.4 . An elementary computation takes at most X C steps, by Proposition D.4(a) . The loops that are listed in the first sentence of Step 4 of that proof have at most X C iterations in every execution. In the other loops, those of the calls in a randomized rounding, of the iterations in Lemma 22.18 and of the trials, every iteration contains a call to the sampling oracle or a generation of random bits. As the numbers of parts and the depth of nesting of the calls and the loops are bounded by an absolute constant, (i) and (ii) yield u (Approx) ≤ X C , by induction on the depth of nesting. Step 3: the tower of rings. Let u N ( β ′ ) be the supremum of u ( RankTwo N ) over the inputs of at most β ′ bits. By Step 2, and by Step 1 of the proof of Lemma 23.6 , there is a constant c ≥ 1 such that u 1 ( β ′ ) ≤ β ′ c and, for N ≥ 2, the algorithm RankTwo N with a rank-two oracle in place of RankTwo N/ 2 has u ≤ (2 Nβ ′ ) c on these inputs and calls this oracle on inputs of at most (2 N ) c bits. The outputs of the RankTwo N are correct answers (Proposition 23.5(a) ). Hence, by (iii), the first inequality of ( 23.2 ) holds with u in place of t , and the second follows as in Step 2 of the proof of Lemma 23.6 . For the number m ∗ of Theorem 14.1 we have X ≤ m ∗ β , and the inputs of RankTwo N have at most m ∗ bits (proof of Theorem 14.1 ); so Approx with RankTwo N as the rank-two oracle has u ≤ 2 C log 2 2 N ( m ∗ β ) C , by Step 2 and (iii). 266 Step 4: the algorithm Find . For δ = 1 in Construction 24.6 the algorithm Find is deterministic and takes polynomial time; so let δ ≥ 2. By Steps 2 and 3 of the proof of Theorem A , Verify accepts in its first execution; so an execution of Find consists of at most m ∗ executions of Approx , on inputs of at most β C bits for which the number m ∗ of Theorem 14.1 is at most that of Theorem A , and of deterministic computations that take at most ( m ∗ β ) C steps in total. As N ≤ n , the assertion follows from Step 3 and (i)."
+   ],
+   "deps": [
+    "14.1",
+    "22.18",
+    "23.5",
+    "23.6",
+    "24.6",
+    "D.4",
+    "A"
+   ]
+  }
+ }
+}

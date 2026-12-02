@@ -1,0 +1,6 @@
+{
+  "name": "proof-golf-quantum-lattices-full-paper",
+  "description": "Shorten the whole-paper proof of the quasi-polynomial quantum lattice results (rotations of Z^m, Gaussian sampling, module lattices, list decoding, orthogonal decompositions) with contract-local mathematical review.",
+  "kind": "llm-verifier",
+  "templateVersion": "939a35dbb233c062ae514bd9abc62d3168eba1fc"
+}

@@ -1,0 +1,152 @@
+{
+  "initial_results": [
+    {
+      "base_state_sha256": "87c12849e072201decf4a721833cabd647c6f3fb4084566fd7106041b4271e88",
+      "cut_lines": 0,
+      "depth": 0,
+      "errors": [],
+      "lines": 7269,
+      "obligation_ids": [
+        "baseline-source"
+      ],
+      "packet_bytes": 56113,
+      "packet_sha256": "e1aed2e557079fe7d86491c1fdea53f884abdb7418dffa3fb2ee7900b76c793f",
+      "parent_lines": 7269,
+      "parent_state_sha256": "87c12849e072201decf4a721833cabd647c6f3fb4084566fd7106041b4271e88",
+      "passed": true,
+      "state_sha256": "87c12849e072201decf4a721833cabd647c6f3fb4084566fd7106041b4271e88"
+    }
+  ],
+  "initial_reviews": {
+    "planner": {
+      "regions": [
+        {
+          "id": "r1",
+          "path": "entry.json",
+          "start_line": 1,
+          "end_line": 4,
+          "purpose": "Exercise complete file coverage for the packaged seed."
+        },
+        {
+          "id": "r2",
+          "path": "metrics.json",
+          "start_line": 1,
+          "end_line": 16,
+          "purpose": "Exercise complete file coverage for the packaged seed."
+        },
+        {
+          "id": "r3",
+          "path": "packet.md",
+          "start_line": 1,
+          "end_line": 728,
+          "purpose": "Exercise complete file coverage for the packaged seed."
+        },
+        {
+          "id": "r4",
+          "path": "state.json",
+          "start_line": 1,
+          "end_line": 5,
+          "purpose": "Exercise complete file coverage for the packaged seed."
+        },
+        {
+          "id": "r5",
+          "path": "submission.json",
+          "start_line": 1,
+          "end_line": 18,
+          "purpose": "Exercise complete file coverage for the packaged seed."
+        }
+      ]
+    },
+    "proof": {
+      "assessment": "Synthetic offline fixture for review routing.",
+      "findings": [],
+      "requests": []
+    },
+    "closure": {
+      "assessment": "Synthetic offline fixture for review routing.",
+      "findings": [],
+      "requests": []
+    },
+    "skeptic": {
+      "assessment": "Synthetic offline fixture for review routing.",
+      "findings": [],
+      "requests": []
+    },
+    "region": [
+      {
+        "assessment": "Synthetic offline fixture for review routing.",
+        "findings": [],
+        "requests": [],
+        "coverage": {
+          "region_id": "r1",
+          "start_line": 1,
+          "end_line": 4,
+          "complete": true
+        }
+      },
+      {
+        "assessment": "Synthetic offline fixture for review routing.",
+        "findings": [],
+        "requests": [],
+        "coverage": {
+          "region_id": "r2",
+          "start_line": 1,
+          "end_line": 16,
+          "complete": true
+        }
+      },
+      {
+        "assessment": "Synthetic offline fixture for review routing.",
+        "findings": [],
+        "requests": [],
+        "coverage": {
+          "region_id": "r3",
+          "start_line": 1,
+          "end_line": 728,
+          "complete": true
+        }
+      },
+      {
+        "assessment": "Synthetic offline fixture for review routing.",
+        "findings": [],
+        "requests": [],
+        "coverage": {
+          "region_id": "r4",
+          "start_line": 1,
+          "end_line": 5,
+          "complete": true
+        }
+      },
+      {
+        "assessment": "Synthetic offline fixture for review routing.",
+        "findings": [],
+        "requests": [],
+        "coverage": {
+          "region_id": "r5",
+          "start_line": 1,
+          "end_line": 18,
+          "complete": true
+        }
+      }
+    ],
+    "adjudicator": {
+      "decision": {
+        "kind": "judgment",
+        "judgment": {
+          "valid": true,
+          "scores": null,
+          "reason": "Synthetic offline fixture exercises the seed score projection.",
+          "evidence_refs": [
+            "source:packet.md",
+            "run:initial:0"
+          ],
+          "review_standard": "lattice-whole-dag-v1"
+        },
+        "requests": []
+      },
+      "resolutions": []
+    }
+  },
+  "followup_results": [],
+  "final_reviews": null
+}

@@ -1,0 +1,1191 @@
+{
+ "nodes": {
+  "13.6": {
+   "title": "Corollary 13.6",
+   "statement": "Corollary 13.6 (Module lattices of rank two) . Let M be a module lattice of ring degree n and rank two. (a) The lattice M is semistable if and only if it has no saturated rank-one submodule L with nd ( L ) < nd ( M ) . It is not semistable if it contains a z ̸ = 0 with nd ( Rz ) < nd ( M ) , in particular if it contains a z ̸ = 0 with ∥ z ∥ < nd( M ) . (b) If M is not semistable, its canonical filtration is 0 ⊊ L ⊊ M , and L = M ≤ λ for nd ( L ) ≤ λ < nd ( M ) 2 / nd ( L ) . In particular, L is the only saturated rank-one submodule of M with nd ( L ) < nd ( M ) , and it contains every saturated rank-one submodule L ′ with nd ( L ′ ) < nd ( M ) 2 / nd ( L ) and every z ̸ = 0 in M with nd ( Rz ) < nd( M ) 2 / nd( L ) , hence every z with ∥ z ∥≤ nd( M ) . (c) In every output of Find on M the chain is either 0 ⊊ L ⊊ M , for the submodule L of (b) , or 0 ⊊ M ; in the second case π is a certificate that nd ( L ′ ) ≥ nd ( M ) for all saturated rank-one submodules L ′ of M .",
+   "proof": [
+    "Proof. By Theorem 10.1 the terms of the canonical filtration of M are saturated submodules. Hence there are two cases. 1. The canonical filtration is 0 ⊊ M . Then nd min ( M ) = nd ( M ), that is, M is semistable. 2. The canonical filtration is 0 ⊊ L ⊊ M for a saturated rank-one submodule L . Then nd( L ) < nd( M/L ) = nd( M ) 2 / nd( L ), so that nd( L ) < nd( M ) < nd( M ) 2 / nd( L ). (b) This is case 2 . The assertion on M ≤ λ is Corollary 11.4(a) , and the other assertions follow by Lemma 11.5(c) ; a saturated rank-one submodule that is contained in L is equal to L . (a) In case 1 no saturated rank-one submodule L ′ has nd ( L ′ ) < nd ( M ), and in case 2 L is such a submodule. If z ̸ = 0 and nd ( Rz ) < nd ( M ) or ∥ z ∥ < nd ( M ), the saturated rank-one submodule L ′ = M ∩ Kz has nd( L ′ ) < nd( M ) (Lemma 11.5(c) ). (c) By (a) , this is Theorem A(a) , (b) ."
+   ],
+   "deps": [
+    "10.1",
+    "11.4",
+    "11.5",
+    "A"
+   ]
+  },
+  "13.7": {
+   "title": "Definition 13.7",
+   "statement": "Definition 13.7 (NTRU lattices; for Z [ x ] / ( x N − 1) see [ HPS98 , Section 3.4.1]) . For h ∈ R q the NTRU lattice of h is M h = { ( u, v ) ∈ R 2 : v ≡ uh mod q } . 89 Here h is arbitrary, whereas an NTRU instance in the sense of [ PMS21 , Definition 3.1] is an h for which M h contains a short nonzero vector, the trapdoor or secret key. The lattice M h is Λ A for d = m = 1 and A = ( h ); hence nd ( M h ) = √ q . By f ↦ ¯ f we denote the automorphism of K with ¯ ζ = ζ − 1 .",
+   "proof": [
+    "(The source gives the argument in surrounding text.)"
+   ],
+   "deps": [
+    "3.1"
+   ],
+   "fixed": true
+  },
+  "13.8": {
+   "title": "Corollary 13.8",
+   "statement": "Corollary 13.8 (The canonical filtration of an NTRU lattice) . Let h ∈ R q , let 0 ̸ = ( f, g ) ∈ M h , and let L be the saturated rank-one submodule of M h that contains ( f, g ) . If the geometric mean Nm ( f ¯ f + g ¯ g ) 1 /n of the images of f ¯ f + g ¯ g under the n embeddings of K into C is less than q , then the canonical filtration of M h is 0 ⊊ L ⊊ M h .",
+   "proof": [
+    "Proof. For z = ( f, g ) the Gram matrix of the vectors ζ i z , 0 ≤ i < n , is the matrix of multiplication by f ¯ f + g ¯ g in the basis ( ζ i ) 0 ≤ i<n of K over Q . Hence, by Lemma 11.5(c) , nd( L ) ≤ nd( Rz ) = Nm( f ¯ f + g ¯ g ) 1 / (2 n ) < √ q. The assertion follows from Corollary 13.6(a) , (b) . The hypothesis of Corollary 13.8 holds if ∥ ( f, g ) ∥ < √ q , as nd ( Rz ) ≤∥ z ∥ for z = ( f, g ). A ( γ, q )-NTRU instance over K in the sense of [ PMS21 , Definition 3.1] is an h for which M h contains a vector ( f, g ) ̸ = 0 with √ n ∥ f ∥≤ √ q/γ and √ n ∥ g ∥≤ √ q/γ ; in that paper the norm is that induced by the canonical embedding, and the letters f and g are interchanged. √ For these instances and γ > 2 the computation of the saturated rank-one submodule L that contains ( f, g ) is equivalent to the search NTRU module problem of [ PMS21 , Definition 3.6], which is defined over all number fields. 90"
+   ],
+   "deps": [
+    "11.5",
+    "13.6",
+    "3.1"
+   ]
+  },
+  "14.1": {
+   "title": "Theorem 14.1",
+   "statement": "Theorem 14.1 (Approximation of the canonical polygon over O N ) . There are a constant C , which may depend on the constant c s of Definition 9.5 , and a classical randomized algorithm Approx with a sampling oracle such that the following holds. Let N be a power of two, let δ ≥ 2 , let U be a lattice of rank δ over O N whose metric h is defined over E N , and 0 < η ≤ 1 a rational number, given by at most β bits in total; let m ∗ = ⌈ (2 N/η ) Cδ 2 2 Cδ 4 ⌉ , m ♯ = ⌈ C δ 2 log(2 δN/η ) /η ⌉ . For every sampling oracle, every terminating execution on ( U, η ) returns objects as described in (a) to (c) ; moreover (d) and (e) hold. (a) Terms. A chain W : 0 = Y 0 ⊊ · · · ⊊ Y s = U of terms of the canonical filtration of U over O N (Definition 10.9 ) that contains every nonzero proper term whose rank g satisfies µ g ( U ) − µ g +1 ( U ) > 3 8 η . (b) Certificate. An integer m with δ 2 ≤ m ≤ m ♯ and a certificate that p U ≤ p W + 3 16 η , with exponent m (Definition 15.13 ) . 3 (c) An integral form on U . A rational number a and an integral form F on U with 10 δ a h ≤ F ≤ 1 δ a h and ln a ≤ 2 p W (1) + 4 ln Θ 0 ( N ) + C δ 2 , where Θ 0 ( N ) = 17 N ln 1 / 2 (2 N 2 ) ; moreover p W (1) ≤ µ max ( U ) . 91 (d) Oracle calls. Every call is made on a sampling instance (Definition 9.5 ) of rank at most m ∗ and of at most ( m ∗ β ) C bits. (e) Running time. If the sampling oracle is Gaussian, the expected number of steps, a call counting as one step, conditionally on all that precedes the execution, is at most 2 C log 2 2 N ( m ∗ β ) C . The lattice U need not arise from a module lattice (Definition 15.6 ). Applied to the lattices between p U and U , where p is the prime ideal above 2 (Lemma 15.3 ), Theorem 14.1 yields Theorem A (Section 24 ). The proof of Theorem 14.1 is in Section 23 ; there Approx over O N/ 2 is applied to restrictions of scalars of lattices over O N .",
+   "proof": [
+    "Proof of Theorem 14.1 . The algorithm Approx is Construction 17.15 with RankTwo N as the rank-two oracle; so the properties (a) to (c) hold by Theorem 17.16 . By ( 16.4 ) and as c Q = O ( log 2 N + δ 2 + log log D ), the constant in m ∗ can be chosen such that m ∗ is an upper bound for N (2 D + 1) δ 2 , for the ranks in Proposition 23.5(b) , and for the bit lengths of the inputs of RankTwo N (Theorem 22.4 ). Then (d) follows from Proposition D.4(b) , where X ≤ m ∗ β , for the calls outside the calls to RankTwo N , and from Proposition 23.5(b) for the others. If the sampling oracle is Gaussian, then, conditionally on the history, the expected number of steps outside the calls to RankTwo N , hence also the expected number of these calls, is at most ( m ∗ β ) C (Proposition D.4(c) ), and a call takes an expected number of at most 2 C log 2 2 N m C ∗ steps (Proposition 23.5(b) ). Therefore (e) follows from Lemma 23.3 ."
+   ],
+   "deps": [
+    "10.9",
+    "15.13",
+    "15.3",
+    "15.6",
+    "17.15",
+    "17.16",
+    "22.4",
+    "23.3",
+    "23.5",
+    "9.5",
+    "D.4"
+   ]
+  },
+  "15.1": {
+   "title": "Definition 15.1",
+   "statement": "Definition 15.1 (The field E , the ring O , the normalized trace) . Let N ≥ 1 be a power of two, z a primitive 4 N -th root of unity, and E = E N = Q ( z + z − 1 ) , O = O N = Z [ z + z − 1 ] , θ 0 = 1 , θ j = z j + z − j ( j ≥ 1) . Let V be the set of real places of E , x v ∈ R the image of x ∈ E at v , and E R = E ⊗ Q R . Let tr = 1 N Tr E/ Q , the normalized trace , and O ♯ = { x ∈ E : tr( x O ) ⊆ Z } . The field E is totally real of degree N , and O is its ring of integers [ Was97 , Proposition 2.16]; P O 1 = Z . Hence V has N elements, E R = R V , mean v x v = 1 N v x v and tr x = mean v x v . The fractional ideal O ♯ is N times the codifferent of O . In Part 3 , E and O denote E N and O N , except in Sections 15.2 , 20 and 25 and in Section 24.2 up to the end of the proof of Theorem 24.5 , where they are an arbitrary number field and its ring of integers unless stated otherwise. Lemmas 15.2 and 15.3 are well known.",
+   "proof": [
+    "(The source gives the argument in surrounding text.)"
+   ],
+   "deps": [
+    "15.2"
+   ],
+   "fixed": true
+  },
+  "15.2": {
+   "title": "Lemma 15.2",
+   "statement": "Lemma 15.2 (The normalized trace form) . (a) The elements θ 0 , . . . , θ N − 1 form a Z - basis of O that is orthogonal with respect to the form tr ( xy ) , with tr ( θ 2 0 ) = 1 and tr( θ 2 j ) = 2 for 1 ≤ j < N ; moreover | θ j,v | ≤ 2 , and tr( O ) = Z . (b) The group O ♯ has the Z -basis θ 0 , 1 2 θ 1 , . . . , 1 2 θ N − 1 . In particular, O ⊆O ♯ ⊆ 1 2 O and 4 ( O ♯ ) 2 ⊆O . (c) Rounding the coordinates of x ∈ E R in the basis ( θ j ) to nearest integers gives a y ∈O with | x v − y v | ≤ N for all v .",
+   "proof": [
+    "Proof. As z 2 N = − 1, we have θ N = 0, and θ N + i = − θ N − i for 0 < i < N . Moreover θ j θ l = θ j + l + θ | j − l | for j ̸ = l , and θ 2 j = θ 2 j + 2, where 1 ≤ j, l < N . Hence the span of θ 0 , . . . , θ N − 1 is a ring. It contains θ 1 , and it lies in O , as θ 2 = θ 2 1 − 2 and θ j +1 = θ 1 θ j − θ j − 1 for j ≥ 2; so it is equal to O , which has rank N . For 0 < i < 2 N the conjugates of z i , a root of unity of order 2 a ≥ 4, add up to 0; so tr θ i = 0, and the formulas for θ j θ l give the values of tr ( θ j θ l ). As θ j,v , j ≥ 1, is a sum of two roots of unity, this proves (a) ; and (b) follows by passing to the dual basis. In (c) , P | x v − y v | ≤ 1 2 j<N | θ j,v | ≤ 1 2 (1 + 2( N − 1)) ≤ N ."
+   ],
+   "deps": []
+  },
+  "15.3": {
+   "title": "Lemma 15.3",
+   "statement": "Lemma 15.3 (The prime above 2) . Let C N ∈ Z [ x ] be the monic polynomial of degree N with C N ( y + y − 1 ) = y N + y − N . It is the minimal polynomial of θ 1 over Q . Moreover Nm(2 − θ 1 ) = C N (2) = 2 , and p = (2 − θ 1 ) O N is a prime ideal with O N / p = F 2 .",
+   "proof": [
+    "Proof. For the root of unity z of Definition 15.1 we have z N = ± i; therefore C N ( θ 1 ) = z N + z − N = 0. As E = Q ( θ 1 ) has degree N , the monic polynomial C N of degree N is the minimal polynomial of θ 1 . Hence Nm (2 − θ 1 ) = C N (2), which is 2, the value of y N + y − N at y = 1. It follows that O N / p has two elements. Up to normalization, C N is the N -th Chebyshev polynomial of the first kind: C N (2 cos x ) = 2 cos Nx for x ∈ R ."
+   ],
+   "deps": [
+    "15.1"
+   ]
+  },
+  "15.4": {
+   "title": "Definition 15.4",
+   "statement": "Definition 15.4 (Euclidean norm; objects defined over E ; O -valued forms) . Let ( M, h ) v M v . The Euclidean norm on M R , given by be a lattice of rank r over O , and M R = L ∥ x ∥ 2 = mean v h v ( x, x ), makes M a Euclidean lattice of rank rN . A family F = ( F v ) of forms or functionals on the M v , or of vectors, is defined over E if it is induced by a form or a functional on M E with values in E , or by a vector of M E ; the inducing object is denoted by the same letter. A bilinear form on M E is O -valued if it has values in O on M × M . For 97 symmetric forms, F ≤ G means that G v − F v is positive semidefinite for all v , and ± F ≤ G that F ≤ G and − F ≤ G . For a metric h ′ on M let deg h ′ be the degree with respect to h ′ , and let ∥·∥ v be the norm on M ∗ v that is dual to h v . The Euclidean norm is N − 1 / 2 times the norm (P ) 1 / 2 , which for O r with the metric v h v ( x, x ) P i x i y i is the norm induced by the canonical embedding. If h is defined over E , so are the metrics of duals, quotients, tensor products and exterior powers. In Sections 17 , 19 , 21 and 22 , ( U, h ) is a lattice of rank δ over O whose metric is defined over E .",
+   "proof": [
+    "(The source gives the argument in surrounding text.)"
+   ],
+   "deps": [],
+   "fixed": true
+  },
+  "15.5": {
+   "title": "Lemma 15.5",
+   "statement": "Lemma 15.5 (Determinants; the degree of a rank-one submodule) . Let M ̸ = 0 be a lattice of rank r over O , with its Euclidean norm. (a) det( M ) = 2 r ( N − 1) / 2 exp( − N deg M ) ; that is, √ (15.1) nd( M ) = c N e − µ ( M ) , c N = 2 (1 − 1 /N ) / 2 ∈ [1 , 2) . (b) For 0 ̸ = x ∈ M the saturated rank-one submodule M ∩ Ex has degree at least − mean v ln ∥ x ∥ v ≥− ln ∥ x ∥ . i x i y i is 2 r ( N − 1) / 2 .",
+   "proof": [
+    "Proof. (a) By Lemma 15.2(a) the determinant of O r with the metric P v det ( h v ( e i , e l )) 1 / 2 ; That of M = L i ≤ r a i e i is the product of this number and Q i Nm ( a i ) Q by ( 10.2 ) the product of the last two factors is exp( − N deg M ). (b) The first inequality is Lemma 10.10(b) , and the second holds as mean v ln ∥ x ∥ 2 v ≤ ln mean v ∥ x ∥ 2 v ."
+   ],
+   "deps": [
+    "10.10",
+    "15.2"
+   ]
+  },
+  "15.6": {
+   "title": "Definition 15.6",
+   "statement": "Definition 15.6 (The lattice over O N of a module lattice) . Let (Λ , ζ ) be a module lattice of ring degree n , that is, over Z [ x ] / ( x n + 1) (Definition 9.3 ), and N = ⌈ n/ 2 ⌉ . We regard Λ as a lattice over O N , where θ 1 acts as ζ + ζ − 1 if n ≥ 2, with the metric N ⟨· , ·⟩ on the eigenspaces Λ v of ζ + ζ − 1 .",
+   "proof": [
+    "(The source gives the argument in surrounding text.)"
+   ],
+   "deps": [
+    "9.3"
+   ],
+   "fixed": true
+  },
+  "15.7": {
+   "title": "Lemma 15.7",
+   "statement": "Lemma 15.7 (Module lattices as lattices over O N ) . The lattice over O N of Definition 15.6 has the same underlying group, Euclidean norm and canonical filtration as the Euclidean lattice Λ , and it has rank kn/N ≤ 2 k if (Λ , ζ ) has rank k . Its metric h is defined over E N , and tr ( a h ( x, y )) = ⟨ ax, y ⟩ for a ∈O N and x, y ∈ Λ . Its encoding (Definition C.2 ) can be computed from that of (Λ , ζ ) deterministically in polynomial time.",
+   "proof": [
+    "Proof. The O N -module Λ is finitely generated and torsion-free, hence projective. As ζ is an isometry, ζ + ζ − 1 is self-adjoint, with orthogonal eigenspaces; therefore X X ∥ x ∥ 2 = ⟨ ax, y ⟩ = v ⟨ x v , x v ⟩ = mean v N ⟨ x v , x v ⟩ , v a v ⟨ x v , y v ⟩ = tr( a h ( x, y )) . For x, y ∈ Λ the number ⟨ ax, y ⟩ is a Q -linear function of a ∈ E N with values in Q ; hence h ( x, y ) ∈ E N . The assertion on the encoding is Lemma C.3(b) . The terms X i of the canonical filtration of the Euclidean lattice are preserved by ζ ; hence they are saturated submodules over O N . The Euclidean norm of X i /X i − 1 , regarded as a lattice over O N , is the quotient norm induced by the norm of X i , and the saturated submodules of this lattice over O N are sublattices of the Euclidean lattice X i /X i − 1 ; hence X i /X i − 1 is semistable over O N , by ( 15.1 ) . As the slopes decrease strictly, (Characterization) of Corollary 10.8 applies."
+   ],
+   "deps": [
+    "10.8",
+    "15.6",
+    "C.2",
+    "C.3"
+   ]
+  },
+  "15.8": {
+   "title": "Definition 15.8",
+   "statement": "Definition 15.8 (Totally positive definite integral forms; operator norm) . A totally positive definite integral form on a lattice ( M, h ) over O N is a symmetric O N -bilinear map ϕ : M × M →O N that is positive definite at every real place of E N . In Part 3 an integral form is always a totally positive definite integral form; a form with values in O N that need not be definite is called O N -valued (Definition 15.4 ). The operator norm ∥ ϕ ∥ h of ϕ with respect to h is the least number x ≥ 0 such that x h − ϕ is positive semidefinite at every place. 98",
+   "proof": [
+    "(The source gives the argument in surrounding text.)"
+   ],
+   "deps": [
+    "15.4"
+   ],
+   "fixed": true
+  },
+  "15.9": {
+   "title": "Lemma 15.9",
+   "statement": "Lemma 15.9 (Properties of integral forms) . Let ϕ be a totally positive definite integral form on ( M, h ) . (a) Slopes. Let Y ̸ = 0 be a sublattice, and Ω v real numbers with ϕ v ≤ e Ω v h v on Y v , for all v . Then deg ϕ Y ≤ 0 and 2 µ ( Y ) ≤ mean v Ω v . In particular 2 µ max ( M ) ≤ ln ∥ ϕ ∥ h . (b) Products and restrictions. For an integral form ϕ ′ on ( M ′ , h ′ ) the forms ϕ ⊗ ϕ ′ on M ⊗ M ′ and ∧ g ϕ on ∧ g M are integral forms, of operator norms at most ∥ ϕ ∥ h ∥ ϕ ′ ∥ h ′ and ∥ ϕ ∥ g h , respectively; the restriction of ϕ to a sublattice is an integral form.",
+   "proof": [
+    "Proof. (a) Let f : Y → Y ∨ be the map f ( y ) = ϕ ( y, · ) | Y . It is injective, as ϕ is positive definite; its norm at v , with respect to h , is the largest eigenvalue of ϕ v relative to h v on Y v , hence at most e Ω v ; and f ( Y ) has finite index in Y ∨ . Thus (Images) , (Index) and (Duality) of Lemma 10.5 give µ ( Y ) ≤ µ ( f ( Y )) + mean v Ω v ≤ µ ( Y ∨ ) + mean v Ω v = − µ ( Y ) + mean v Ω v . For the metric ϕ in place of h , and Ω v = 0, this is deg ϕ Y ≤ 0; for Ω v = ln ∥ ϕ ∥ h it is the last assertion. (b) At every place v the eigenvalues of these forms relative to the induced metrics are products of eigenvalues of ϕ v and ϕ ′ v ; so the forms are positive definite, with operator norms as asserted. The vectors x ⊗ x ′ and x 1 ∧· · · ∧ x g generate the modules; at pairs of such vectors the values of these forms are products of values of ϕ and ϕ ′ , and determinants of matrices of values of ϕ , respectively. For O N = Z and ϕ = h the last assertion of Lemma 15.9(a) , that an integral lattice has µ max ≤ 0, is an observation of André [ And11 , Section 0.2]."
+   ],
+   "deps": [
+    "10.5"
+   ]
+  },
+  "15.10": {
+   "title": "Definition 15.10",
+   "statement": "Definition 15.10 (Shapes, flag vectors, Weyl modules) . • A shape is a partition with at most δ parts, that is, a vector ν = ( ν 1 ≥· · · ≥ ν δ ≥ 0) g a g ω g with the fundamental weights ω g = (1 g , 0 δ − g ), of integers. We write ν = P g a g columns in 1 ≤ g ≤ δ , of GL δ ; the shape ν has a g columns of length g , and ν 1 = P total. The lengths of its columns are written in increasing order, c 1 ≤· · · ≤ c l , where g a g p U ( g ). l = ν 1 . Let p U ( ν ) = P i ∧ c i U , with the induced metric, where ∥ x 1 ∧· · ·∧ x g ∥ 2 v = • Let T ν ( U ) = N g ( ∧ g U ) ⊗ a g = N det ) (Definition 10.3 ); products of the same factors in another order are ( h v ( x a , x b ) identified with T ν ( U ) by the permutation of the factors. i ( x 1 ∧· · ·∧ x c i ) • For a field F ⊇ E , a flag vector of shape ν over F is a multiple of a tensor N for a basis ( x a ) of U ⊗ F ; let V ν ( F ) be the span of these flag vectors. • The Weyl module of shape ν is the saturated submodule L ν = L ν ( U ) = T ν ( U ) ∩ V ν ( E ) of T ν ( U ), with the induced metric T ; let L m,g = L mω g and V m,g = V mω g . • A unit flag vector of shape ν at a real place v is a flag vector p of shape ν over C , where E is embedded in C by v , with T v ( p , ¯ p ) = 1, for the C -bilinear extension of T v . It is real if it lies in T ν ( U ) v . 99 Thus L m,g is the intersection of ( ∧ g U ) ⊗ m with the span over E of the powers w m = w ⊗ m of the decomposable vectors w ∈∧ g U E . Moreover L 0 = O , the lattice L m,δ = ( ∧ δ U ) ⊗ m has rank one, and L ν ( Z δ ), without the metric, is the usual Weyl module of highest weight ν over Z , that is, the coSchur functor K ν ( Z δ ) of [ ABW82 , Definition II.1.3] (compare Lemma 20.10 ). In particular L m, 1 consists of the symmetric tensors in U ⊗ m ; it is the m -th divided power of U (see [ ABW82 , Section I.4] for free modules), and in general it is not the symmetric power. The Schur functors, which are denoted by the letter L in [ ABW82 ] and include the symmetric powers, are dual to the coSchur functors; there the Schur functor dual to K ν is indexed by the partition conjugate to ν [ ABW82 , Proposition II.4.1]. The space V ν ( F ) is the Cartan component of T ν ( U ) ⊗ F , that is, its irreducible subrepresentation of highest weight ν . The flag vectors of shape ν over a field F ⊇ E are the multiples of the vectors in the orbit under GL ( U ⊗ F ) of a highest weight vector of V ν ( F ) (Section 20.1 ); the name is that of [ Mey09 , Definition 19]. g a g ω g and ν ′ be",
+   "proof": [
+    "(The source gives the argument in surrounding text.)"
+   ],
+   "deps": [
+    "10.3",
+    "20.10"
+   ],
+   "fixed": true
+  },
+  "15.11": {
+   "title": "Lemma 15.11",
+   "statement": "Lemma 15.11 (Products; chains of saturated submodules) . Let ν = P shapes. (a) L ν + ν ′ is a saturated submodule of L ν ⊗ O L ν ′ , with the induced metric, and its unit flag vectors are products p ⊗ p ′ of unit flag vectors. (b) Let ( W g ) be a chain of saturated submodules of U , one of rank g for every g with i ∧ c i W c i is a saturated rank-one submodule of L ν , spanned by a flag a g > 0 . Then N g a g deg W g . In particular, for a saturated submodule W of vector over E , of degree P rank g , ( ∧ g W ) ⊗ m is a saturated rank-one submodule of L m,g of degree m deg W .",
+   "proof": [
+    "Proof. (a) A flag vector of shape ν + ν ′ is the tensor product of flag vectors of shapes ν and ν ′ that are formed from the same basis. For such flag vectors p and p ′ over C and a real place v , the number T v ( p ⊗ p ′ , p ⊗ p ′ ) is the product of T v ( p , ¯ p ) ≥ 0 and T v ( p ′ , p ′ ) ≥ 0; if it is 1, then c p and c − 1 p ′ are unit flag vectors for a suitable c > 0. As L ν and L ν ′ are saturated, hence direct summands, in T ν ( U ) and T ν ′ ( U ), their tensor product is a direct summand of T ν + ν ′ ( U ), and it contains L ν + ν ′ . a a a e a with W g = (b) As the successive quotients of the chain are projective, U = L L i ∧ c i W c i is a direct summand of rank one of T ν ( U ), spanned over E a ≤ g a a e a . Therefore N i ( e 1 ∧· · · ∧ e c i ). Its degree is given by (Tensor products) of Lemma 10.5 , by the flag vector N as deg ∧ g W g = deg W g ."
+   ],
+   "deps": [
+    "10.5"
+   ]
+  },
+  "15.12": {
+   "title": "Theorem 15.12",
+   "statement": "Theorem 15.12 (Weak duality) . Let ϕ be a totally positive definite integral form on L ν ( U ) , g a g ω g , and Ω v real numbers with ϕ v ( p , p ) ≤ e Ω v for every place v and ν = P g a g deg W g ≤ mean v Ω v for every chain ( W g ) every real unit flag vector p at v . Then 2 P In particular of saturated submodules of U , one of rank g for every g with a g > 0 . g a g deg W g ≤ ln ∥ ϕ ∥ T . 2 P",
+   "proof": [
+    "Proof. The saturated rank-one submodule Y of Lemma 15.11(b) is spanned by a flag vector over E ; hence Y v is spanned by a real unit flag vector, and ϕ v ≤ e Ω v T v on Y v . By Lemma 15.9(a) , g a g deg W g = 2 deg Y ≤ mean v Ω v . The last assertion is the case 2 P Ω v = ln ∥ ϕ ∥ T ."
+   ],
+   "deps": [
+    "15.11",
+    "15.9"
+   ]
+  },
+  "15.13": {
+   "title": "Definition 15.13",
+   "statement": "Definition 15.13 (Certificate of a bound for the polygon) . Let δ ≥ 2, let W be a finite set of saturated submodules of U that contains 0 and U , and 0 < η ≤ 1. A certificate that 100 p U ≤ p W + η , with exponent m ≥ 1, is a family of totally positive definite integral forms ϕ g on the lattices L m,g ( U ), 0 < g < δ , such that ϕ g ≤ exp ( 2 m ( p W ( g ) + η ) ) T. (15.2) If the metric of U is defined over E and η is rational, a deterministic polynomial-time algorithm accepts every certificate that p U ≤ p W + 3 4 η with an exponent m ≥ δ 2 , and accepts only certificates that p U ≤ p W + η (Proposition 24.1(a) ); the string π of Theorem A encodes such certificates for several lattices (Construction 24.6 ). Compare the witnesses i ⟨ w i , ·⟩ 2 if for GapCVP in [ AR05 ], lists of dual vectors w i , which define the integral form P they span the dual space.",
+   "proof": [
+    "(The source gives the argument in surrounding text.)"
+   ],
+   "deps": [
+    "24.1"
+   ],
+   "fixed": true
+  },
+  "15.14": {
+   "title": "Corollary 15.14",
+   "statement": "Corollary 15.14 (Soundness) . If there is a certificate that p U ≤ p W + η , with some exponent, then p W ≤ p U ≤ p W + η .",
+   "proof": [
+    "Proof. The lower bound holds because W consists of saturated submodules (Definition 10.12 ). For a saturated submodule W of rank g , 0 < g < δ , Theorem 15.12 for ϕ g and the shape m ω g yields deg W ≤ p W ( g ) + η ; for g ∈{ 0 , δ } the only saturated submodules are 0 and U . Thus the concave function p W + η is an upper bound for d U , hence for p U ."
+   ],
+   "deps": [
+    "10.12",
+    "15.12"
+   ]
+  },
+  "16.1": {
+   "title": "Definition 16.1",
+   "statement": "Definition 16.1 (The shape λ ◦ , dominance order, the function f ) . g a g ω g let λ ◦ = λ − a δ ω δ ; the condition a δ = 0 means that λ has (a) For a shape λ = P no column of length δ , that is, at most δ − 1 parts. a ≤ g x a ≤ P a ≤ g x ′ a for all g , (b) For x, x ′ ∈ R δ we write x ≤ x ′ ( dominance order ) if P with equality for g = δ . g ≤ δ ( x g − (c) For a function u on { 0 , . . . , δ } with u (0) = 0 and x ∈ R δ let u ( x ) = P x g +1 ) u ( g ), where x δ +1 = 0. For u ( g ) = t g we write f ( x ) for u ( x ). g a g ω g . Thus u ( ν ) = P g a g u ( g ) and f ( ν ) = P g a g t g for a shape ν = P 101",
+   "proof": [
+    "(The source gives the argument in surrounding text.)"
+   ],
+   "deps": [],
+   "fixed": true
+  },
+  "16.2": {
+   "title": "Lemma 16.2",
+   "statement": "Lemma 16.2 (Monotonicity) . (a) Let u be a concave function on { 0 , . . . , δ } with u (0) = 0 , and x, x ′ ∈ R δ with x ≤ x ′ . Then u ( x ) ≤ u ( x ′ ) . (b) Let ν be a shape with l columns, none of length δ , and λ ≤ 2 ν a shape. Then f ( λ ) ≤ 2 f ( ν ) ; and if λ ◦ has at most l columns, then f ( λ ) ≤ 2 (1 − 1 2 τ ) f ( ν ) .",
+   "proof": [
+    "Proof. Let d g be the sum of the first g coordinates of x ′ − x ; so d g ≥ 0 and d δ = 0. Summation by parts, twice, gives X u ( x ′ ) − u ( x ) = ( 2 u ( g ) − u ( g − 1) − u ( g + 1) ) d g , g<δ g<δ d g ≥ d 1 + d δ − 1 ≥ 0 which proves (a) . As t g − 1 + t g +1 = 2 t g − 2, we have 2 f ( ν ) − f ( λ ) = 2 P for x = λ and x ′ = 2 ν . Here d 1 = 2 l − λ 1 and d δ − 1 = λ δ , as ν 1 = l and ν δ = 0; so λ ◦ has λ 1 − λ δ = 2 l − d 1 − d δ − 1 columns. If this number is at most l , then 2 f ( ν ) − f ( λ ) ≥ l ≥ f ( ν ) /τ ."
+   ],
+   "deps": []
+  },
+  "16.3": {
+   "title": "Definition 16.3",
+   "statement": "Definition 16.3 (The shapes ν ( α )) . Let 0 < g < δ and m ≥ 1, and let A m be the set of partitions α with at most min { g, δ − g } parts and α 1 ≤ m . For α ∈A m let a = α 1 , let c 1 ≥· · · ≥ c a ≥ 1 be the lengths of the columns of α , here in decreasing order, and let, with ω 0 = 0 and α i = 0 for i > min { g, δ − g } , λ ± ( α ) = X thus ν ( α ) = 2 ( m − a ) ω g + λ − ( α ) + λ + ( α ); k ≤ a ω g ± c k , (16.1) ν ( α ) = (2 m − α g , . . . , 2 m − α 1 , α 1 , . . . , α δ − g ) . k c k even. For m = 2 j ≥ 4 let P j be the set of all α ̸ = ∅ in A m with | α | = P The sets A m and P j and the shapes λ ± ( α ) and ν ( α ) depend on g , and ν ( α ) depends on m ; it arises from 2 m ω g by replacing pairs of columns of lengths g, g by pairs of columns of lengths g − c k , g + c k . As t g − c + t g + c = 2 t g − 2 c 2 for 0 ≤ c ≤ min { g, δ − g } , we have k c 2 k . f ( ν ( α )) = 2 m t g − 2 P",
+   "proof": [
+    "(The source gives the argument in surrounding text.)"
+   ],
+   "deps": [],
+   "fixed": true
+  },
+  "16.4": {
+   "title": "Lemma 16.4",
+   "statement": "Lemma 16.4 (The number M ) . For every C the following holds if C M is sufficiently large. (a) ln M ≥ C ( L + c Q ) , M ≥ m c and ln D ≤ 2 ln M . (b) c ( D ) + c ϕ + c Q ≤ (ln M ) 2 , and ηM 1 / 4 ≥ δ 3 (ln M ) 4 .",
+   "proof": [
+    "Proof. We have C M L ≤ ln M ≤ C M L + 2, and ln D ≤ ln 16 τ + C M L + 2 ≤ C ′ C M L ; hence L + c Q ≤ C ′ ( L + ln ln D ) ≤ C ′′ (1 + ln C M ) L , and this is at most C M L /C if C M is sufficiently large. As ln m c , ln 16 τ , ϑ 0 and c ϕ are O ( L ), (a) follows, and each of the numbers c ( D ) = O ( L (1 + log D )) and c ϕ + c Q = O ( L + c Q ) is at most 1 2 ( ln M ) 2 . Moreover ln ( δ 3 /η ) ≤ 2 L ≤ 1 8 ln M , and M 1 / 8 ≥ (ln M ) 4 . We fix a C M for which Lemma 16.4 holds with C sufficiently large for the finitely many estimates in which the lemma is used. As M ≥ m c ≥ δ 2 ≥ 4, the power of two M is even. As ln D = O ( C M L ) by the proof of Lemma 16.4 , we have, with a constant C that depends on C M , ln D ≤ C (ln 2 N + δ 2 + ln(1 /η )) . (16.4) The coefficients w α . For 0 < g < δ , M < m = 2 j ≤ D and α ∈P j let w α > 0 be numbers with X X (16.5) | α | = e w α ≤ exp( δ 2 e ) m − e/ 8 (2 ≤ e ≤ m 1 / 4 ) , | α | = e w α ≤ m 2 δ 2 ( e ≥ 2) ."
+   ],
+   "deps": []
+  },
+  "16.5": {
+   "title": "Definition 16.5",
+   "statement": "Definition 16.5 (A bound in terms of p , f and c ) . Let p be a concave function on { 0 , . . . , δ } with p (0) = 0. For a real function H , defined at least on the shapes with at most D columns, and a number A ≥ 0 we consider the condition H ( ν ) ≤ 2 p ( ν ) + A f ( ν ) + c ( ν 1 ) (Shape bound) for all ν ̸ = 0 with a δ = 0 and ν 1 ≤ D .",
+   "proof": [
+    "(The source gives the argument in surrounding text.)"
+   ],
+   "deps": [],
+   "fixed": true
+  },
+  "16.6": {
+   "title": "Proposition 16.6",
+   "statement": "Proposition 16.6 (An upper bound for functions on shapes) . Let p be a concave function on { 0 , . . . , δ } with p (0) = 0 , and H a real function on the set of all shapes with H (0) = 0 and the following properties. (Subadditivity) H ( ν + ν ′ ) ≤ H ( ν ) + H ( ν ′ ) for all shapes ν , ν ′ . (Rank-one bound) H ( k ω δ ) ≤ 2 k p ( δ ) + c ϕ for k ≥ 1 . 1 (Square-root bound) H ( ν ) ≤ 2 max λ ≤ 2 ν H ( λ ) + ϑ 0 + z ( l ) for shapes ν with l columns, 1 ≤ l ≤ 1 2 D . (Weighted bound) For 0 < g < δ and M < m = 2 j ≤ D , n X ( 1 ) o H ( m ω g ) ≤ max 2 m p ( g ) , ln + c Q + 2 . 2 H ( ν ( α )) α ∈P j w α exp Then H satisfies ( Shape bound ) for A ∗ and p . The four properties correspond, in this order, to (Product) , (Rank one) , (Square root) and (Improvement) of Proposition 17.9 . The proof of Proposition 16.6 is given in Section 16.4 . 103",
+   "proof": [
+    "Proof of Proposition 16.6 . By (Subadditivity) and (Rank-one bound) , ( 16.6 ) holds. There are finitely many shapes ν ̸ = 0 with a δ = 0 and at most D columns, and f ( ν ) > 0 for each of them; hence there is a least number A in [ A ∗ , ∞ ) such that H satisfies ( Shape bound ) for A and p . The numbers γ g ( i ) = H ( i ω g ) satisfy ( 16.10 ) . Indeed, for i ≤ M this follows from ( Shape bound ) and ( 16.9 ) . Let M < m = 2 j ≤ D , and suppose that ( 16.10 ) holds for all 1 i < m . By (Subadditivity) , 2 H ( ν ( α )) is at most the argument of exp in the summand of index α in ( 16.11 ) ; and 2 m p ( g ) ≤ B g ( m ) − c Q − 2 by ( 16.12 ) . Hence H ( m ω g ) ≤ B g ( m ), by Lemma 16.8 and (Weighted bound) . If i = m + 1 ≤ D , or i = M + 1, then H ( i ω g ) ≤ H (( i − 1) ω g ) + H ( ω g ), and ( 16.9 ) gives the bound for i . By (Subadditivity) and (Square-root bound) the hypotheses of Lemma 16.9 hold for H ′ = H . Hence H satisfies ( Shape bound ) for (1 − 1 4 τ ) A and p , and A = A ∗ by the choice of A ."
+   ],
+   "deps": [
+    "16.8",
+    "16.9",
+    "17.9"
+   ]
+  },
+  "16.7": {
+   "title": "Lemma 16.7",
+   "statement": "Lemma 16.7 (A sum over P j ) . Let A ≥ A ∗ , 0 < g < δ and M < m = 2 j ≤ D . Then, with a = α 1 , X 1 ( 2 c ( a ) + 1 2 c ϕ − 1 4 A a ) ≤ exp( − c Q − 2) , 2 A m > c ( D ) + c Q + 2 . α ∈P j w α exp",
+   "proof": [
+    "Proof. We use Lemma 16.4 . The second inequality holds as 1 2 A m ≥ ηM/ (8 τ ) ≥ ( ln M ) 4 . Let e = | α | ; so a ≤ e ≤ δ 0 a . The terms with e ≤ m 1 / 4 . As 1 + ln e ≤ e , we have 2 c ( a ) + 1 2 c ϕ ≤ C L (1 + ln e ) ≤ C L e . Hence the α with | α | = e contribute at most exp ( C L e + δ 2 e ) m − e/ 8 ≤ m − e/ 16 , and these numbers add up to at most 2 m − 1 / 8 ≤ 1 2 exp( − c Q − 2). The terms with e > m 1 / 4 . Here 1 4 A a ≥ η m 1 / 4 / (16 τδ 0 ) ≥ 1 2 ( ln M ) 4 , as 8 τδ 0 ≤ δ 3 . There are at most δ 0 m ≤ m 2 values of e , and ln m ≤ 2 ln M ; hence this part of the sum is at most exp ( (2 + 2 δ 2 ) · 2 ln M + 2 (ln M ) 2 − 1 2 (ln M ) 4 ) ≤ 1 2 exp( − c Q − 2) . For A ≥ A ∗ , 0 < g < δ and i ≥ 0 let ( 1 − 1 (16.8) A ′ = ) A, B g ( i ) = 2 i p ( g ) + A ′ t g i + 1 2 τ 2 A M + c ( M ) . As t g ( A − A ′ ) ≤ 1 2 A , we have 2 i p ( g )+ A t g i + c ( i ) ≤ B g ( i ) (1 ≤ i ≤ M ) , 2 p ( g )+ A t g ≤ B g ( i +1) − B g ( i )+ 1 2 A. (16.9) Let γ g ( i ), 1 ≤ i ≤ D , be real numbers; they are the values H ( i ω g ) in the proof of Proposition 16.6 , and in Section 17 the natural logarithms of the bounds of the forms that Construction 17.12 computes. We consider the bounds (16.10) γ g ( i ) ≤ B g ( i ) if i ≤ M or i is even , γ g ( i ) ≤ B g ( i ) + 1 2 A + c (1) for all i ; for i > M the coefficient of i in these bounds is 2 p ( g ) + A ′ t g in place of 2 p ( g ) + A t g (Figure 16.1 ). For the numbers γ g ( i ) specified above these bounds are proved by induction on i ; the corresponding algorithm is Construction 17.12 , the first stage ."
+   ],
+   "deps": [
+    "16.4",
+    "17.12"
+   ]
+  },
+  "16.8": {
+   "title": "Lemma 16.8",
+   "statement": "Lemma 16.8 (Estimates for the first stage) . Let A ≥ A ∗ , let H satisfy ( Shape bound ) for A and p , let 0 < g < δ and M < m = 2 j ≤ D , let γ g (0) = 0 , and let γ g ( i ) ≤ B g ( i )+ 1 2 A + c (1) for 1 ≤ i < m . Then X ( γ g ( m − α 1 ) + 1 2 H ( λ − ( α )) + 1 2 H ( λ + ( α )) ) ≤ exp( B g ( m ) − c Q − 2) , (16.11) α ∈P j w α exp (16.12) B g ( m ) − c Q − 2 > 2 m p ( g ) + A ( t g − 1) m + c ( m ) . 104 A m square-root step ¯ A m 1 A ′ m + 2 τ A M first stage m M 1 D 2 D Figure 16.1: Bounds for ( H ( m ω g ) − 2 m p ( g )) /t g , schematic, for t g = τ and without the error 1 terms: A m for the given function, the thick line after the first stage, ¯ A m with ¯ A = (1 − 4 τ ) A after the second stage.",
+   "proof": [
+    "Proof. Let t = t g , α ∈P j and λ ± = λ ± ( α ). The shapes λ ± have at most a = α 1 columns, and λ − has no column of length δ ; moreover p ( λ − + λ + ) ≤ 2 a p ( g ), as p is concave, and k . Hence, by ( Shape bound ) and ( 16.7 ) , and as H (0) = 0 ≤ c ( a ), k c 2 f ( λ − + λ + ) = 2 a t − 2 P 1 X 2 H ( λ − ) + 1 2 H ( λ + ) ≤ 2 a p ( g ) + A a t − A k + c ( a ) + 1 2 c ϕ . k c 2 The assumption on γ g ( m − a ), which holds for γ g (0) as well, and t ( A − A ′ ) ≤ 1 2 A give ( 1 X γ g ( m − a ) + 1 ) + 2 c ( a ) + 1 2 H ( λ − ) + 1 2 H ( λ + ) ≤ B g ( m ) + A 2 ( a + 1) − k 2 c ϕ . k c 2 Here 1 2 ( a + 1) − P k c 2 k ≤ 1 2 ( a + 1) − a ≤− 1 4 a if a ≥ 2; and if a = 1, then c 1 = | α | is even, so that c 2 1 ≥ 4 and the same bound holds. Thus ( 16.11 ) follows from Lemma 16.7 . As t A ′ m ≥ A ( t − 1 2 ) m , the difference of the two sides of ( 16.12 ) is at least 1 2 A m − c ( m ) − c Q − 2 > 0, by the same lemma."
+   ],
+   "deps": [
+    "16.7"
+   ]
+  },
+  "16.9": {
+   "title": "Lemma 16.9",
+   "statement": "Lemma 16.9 (Estimates for the second stage) . Let A ≥ A ∗ , let H satisfy ( Shape bound ) for g a g ω g ̸ = 0 A and p , and let numbers γ g ( i ) satisfy ( 16.10 ) . Suppose that, for all shapes ν = P with a δ = 0 and with l ≤ D columns, (i) if l > 1 g γ g ( a g ) , the sum over the g with a g > 0 ; 2 D , then H ′ ( ν ) ≤ 3 + P (ii) if l ≤ 1 2 D , then H ′ ( ν ) ≤ 1 2 H l ( λ )+ ϑ 0 + z ( l ) for some shape λ ≤ 2 ν , where H l ( λ ) = H ′ ( λ ) if λ ◦ has more than l columns, and H l ( λ ) = H ( λ ) otherwise. Then H ′ satisfies ( Shape bound ) for ¯ A = (1 − 1 4 τ ) A and p .",
+   "proof": [
+    "Proof. Step 1: more than 1 2 D columns. By (i) and ( 16.10 ), ( 1 H ′ ( ν ) − 2 p ( ν ) ≤ A ′ f ( ν ) + δ ) ≤ A ′ f ( ν ) + δA M ; 2 A M + 1 2 A + 2 c ( M ) + 3 1 1 the last inequality holds as 1 2 A ≤ 4 A M and, by Lemma 16.4 , 4 A M ≥ ηM/ (16 τ ) ≥ 2 c ( M ) + 3. Every column contributes at least δ − 1 ≥ 1 2 δ to f ( ν ); so f ( ν ) ≥ 1 4 δD = 4 τδM , 1 and δA M ≤ 4 τ A f ( ν ). Hence H ′ ( ν ) − 2 p ( ν ) ≤ ¯ Af ( ν ). Step 2: at most 1 2 D columns. The proof is by descending induction on l . Let λ ≤ 2 ν be as in (ii); so λ 1 ≤ 2 l and p ( λ ) ≤ 2 p ( ν ) (Lemma 16.2 ). If λ ◦ has more than l columns, 105 then H ′ ( λ ) − 2 p ( λ ) ≤ ¯ Af ( λ ) + c (2 l ) + c ϕ , by Step 1 or the induction hypothesis, as in ( 16.7 ) ; otherwise H ( λ ) − 2 p ( λ ) ≤ A f ( λ ) + c (2 l ) + c ϕ . In both cases the bound is at most 2 ¯ Af ( ν ) + c (2 l ) + c ϕ , by Lemma 16.2(b) . Therefore, by ( 16.2 ), H ′ ( ν ) − 2 p ( ν ) ≤ ¯ Af ( ν ) + 1 2 c (2 l ) + 1 2 c ϕ + ϑ 0 + z ( l ) ≤ ¯ Af ( ν ) + c ( l ) ."
+   ],
+   "deps": [
+    "16.2",
+    "16.4"
+   ]
+  },
+  "17.1": {
+   "title": "Definition 17.1",
+   "statement": "Definition 17.1 (Norming sets; majorized forms) . Functionals are extended C -linearly, and forms C -bilinearly. • A lattice with norming sets (Σ , T, P ) is a lattice (Σ , T ) over O whose metric is defined over E , together with, for every place v , a compact set P v ⊆ Σ v ⊗ C , the norming set at v , that spans Σ v ⊗ C , is preserved by complex conjugation, and consists of vectors p with T v ( p , ¯ p ) = 1. On a lattice L ν the norming sets consist of the unit flag vectors (Definition 15.10 ); if no norming sets are specified, P v is the unit sphere of Σ v . An element of P v is real if it lies in Σ v . • For a functional u and a positive semidefinite form G on Σ v let ∥ u ∥ P = sup P v | u ( p ) | and ∥ G ∥ P = sup P v G ( p , ¯ p ). • Let K be a metric on Σ. We say that a pair ( G, s ) satisfies ( 17.1 ) for K if G is a metric that is defined over E , s > 0 is a rational number, and Tr( G − 1 and ∥ G v ∥ P ≤ s ( v ∈ V ) . (17.1) v K v ) ≤ 1 106 • A majorized form on (Σ , T, P ) is a triple ( ϕ, G, s ) that consists of an integral form ϕ and a pair ( G, s ) that satisfies ( 17.1 ) for K = ϕ ; its bound is s . The logarithm of a bound is always the natural logarithm ln s . As P v spans Σ v ⊗ C , the function u ↦∥ u ∥ P is a norm on Σ ∗ v ; it is at most the norm dual to T v , and may be smaller. The inequality Tr ( G − 1 v ϕ v ) ≤ 1 implies ϕ v ≤ G v ; the converse does not hold if rk Σ ≥ 2. The word majorized does not refer to the majorization of vectors, which for nonincreasing vectors is the dominance order of Definition 16.1 .",
+   "proof": [
+    "(The source gives the argument in surrounding text.)"
+   ],
+   "deps": [
+    "15.10",
+    "16.1"
+   ],
+   "fixed": true
+  },
+  "17.2": {
+   "title": "Lemma 17.2",
+   "statement": "Lemma 17.2 (Elementary properties of majorized forms) . Let ( ϕ, G, s ) be a majorized form on (Σ , T, P ) , and let Ω= ln s . (a) We have ϕ ≤ G and ∥ ϕ v ∥ P ≤ e Ω . If P v is an orbit of a compact group that acts irreducibly on Σ v ⊗ C and preserves the Hermitian form T v ( x, ¯ y ) , then G ′ ≤∥ G ′ ∥ P rk Σ · T v for all positive semidefinite forms G ′ on Σ v ; in particular G v ≤ s rk Σ · T v . (b) If Y is a saturated rank-one submodule of Σ such that, for every v , the space Y v is spanned by a real element of P v , then 2 deg T Y ≤ Ω . (c) Let ( ϕ ′ , G ′ , s ′ ) be a majorized form on (Σ ′ , T ′ , P ′ ) , and Ξ a saturated submodule of Σ ⊗ Σ ′ , with the induced metric and with norming sets whose elements are of the form p ⊗ p ′ with p ∈ P v , p ′ ∈ P ′ v . Then the restrictions of ϕ ⊗ ϕ ′ and G ⊗ G ′ to Ξ , together with the number ss ′ , constitute a majorized form on Ξ . (d) If ϕ ′ is an integral form on Σ with ϕ ′ ≤ x T , and s ′ > 0 is a rational number with s ′ ≥ x rk Σ , then ( ϕ ′ , s ′ T, s ′ ) is a majorized form. (e) For a functional y , a metric G ′ and c > 0 we have Tr (( G ′ + c y 2 ) − 1 y 2 ) ≤ 1 /c at every place, where y 2 is the form y ( x ) y ( x ′ ) . If ( G 1 , s 1 ) satisfies ( 17.1 ) for a metric K 1 , and c i ∥ y i,v ∥ 2 P ≤ s i for functionals y i on Σ E and rational c i , s i > 0 , 1 < i ≤ l , then i> 1 c i y 2 i> 1 c i y 2 i . ( l G 1 + l P i , l P i ≥ 1 s i ) satisfies ( 17.1 ) for every metric K ≤ K 1 + P",
+   "proof": [
+    "Proof. (a) The largest eigenvalue of ϕ v relative to G v is at most the trace; hence ϕ v ≤ G v and ∥ ϕ v ∥ P ≤∥ G v ∥ P ≤ s = e Ω . For the second assertion consider the mean of p ⊗ ¯ p over the orbit, with respect to the invariant probability measure. By Schur’s lemma it is a multiple of the tensor dual to T v ; as T v ( p , ¯ p ) = 1, the factor is 1 / rk Σ. Therefore Tr( T − 1 and G ′ ≤ Tr( T − 1 v G ′ ) = rk Σ · mean p G ′ ( p , ¯ p ) ≤∥ G ′ ∥ P rk Σ v G ′ ) T v . (b) By (a) , ϕ v ≤ e Ω T v on Y v , and Lemma 15.9(a) applies, with Ω v = Ωfor all v . (c) The form ϕ ⊗ ϕ ′ is an integral form, and so is its restriction (Lemma 15.9(b) ). In a basis of Σ v ⊗ Σ ′ v that is orthonormal with respect to G v ⊗ G ′ v and extends a basis of Ξ v , the ϕ ′ trace of ϕ v ⊗ ϕ ′ v is a sum of nonnegative terms with value Tr ( G − 1 v ϕ v ) Tr ( G ′− 1 v v ) ≤ 1, and the trace of the restriction of ϕ v ⊗ ϕ ′ v , is the sum v to Ξ v , relative to the restriction of G v ⊗ G ′ of some of these terms. On the norming sets ( G ⊗ G ′ )( p ⊗ p ′ , p ⊗ p ′ ) = G ( p , ¯ p ) G ′ ( p ′ , ¯ p ′ ) ≤ ss ′ . (d) We have Tr(( s ′ T v ) − 1 ϕ ′ v ) ≤ x rk Σ /s ′ ≤ 1, and ∥ s ′ T v ∥ P = s ′ . i> 1 c i y 2 i . By the (e) The trace is x/ (1+ cx ) ≤ 1 /c , for x = G ′− 1 ( y, y ). Let G = l G 1 + l P first assertion, with l c i in place of c , Tr ( G − 1 v c i y 2 i,v ) ≤ 1 l for 1 < i ≤ l ; and Tr ( G − 1 v K 1 ,v ) ≤ 1 l Tr( G − 1 1 ,v K 1 ,v ) ≤ 1 l . Hence Tr( G − 1 i> 1 s i . v K v ) ≤ 1. Moreover ∥ G v ∥ P ≤ l s 1 + l P The majorized form in Lemma 17.2(c) is called the product of the two majorized forms; products of several majorized forms are defined by induction. By (Unitary group) of Fact 20.2 and Remark 20.3 the unit flag vectors of a lattice L ν at a place form an orbit as in Lemma 17.2(a) , for the group U(1) × U( δ ). 107 i x 2 i and"
+   ],
+   "deps": [
+    "15.9",
+    "20.2"
+   ]
+  },
+  "17.4": {
+   "title": "Lemma 17.4",
+   "statement": "Lemma 17.4 (Majorized forms of bounded bit length) . Let ( ϕ, G, s ) be a majorized form on (Σ , T, P ) whose norming sets P v are orbits as in Lemma 17.2 (a) , let (Σ , T ) be given by at most β Σ bits, and let s ′ ≥ 4 s be a power of two. A metric G ′ such that ( ϕ, G ′ , s ′ ) is a majorized form of at most ( β Σ + | log s | + | log s ′ | ) C bits can be computed in polynomial time.",
+   "proof": [
+    "Proof. Let r = rk Σ and G 1 = G + sT ; so sT ≤ G 1 ≤ s ( r + 1) T by Lemma 17.2(a) , and ∥ G 1 ,v ∥ P ≤ 2 s . Let τ 0 be the power of two of Lemma C.4(b) for T , and ϵ the power of two with 1 8 s τ 0 < rNϵ ≤ 1 4 s τ 0 . In the basis in which (Σ , T ) is given, round the coordinates of the entries of G 1 to nearest multiples of ϵ . The result is a form G 2 that is defined over E , and by ( C.1 ) the entries of G 2 − G 1 have absolute value at most Nϵ at every place. Hence ± ( G 2 − G 1 ) ≤ ( rNϵ/τ 0 ) T ≤ 1 4 s T ≤ 1 4 G 1 . Let G ′ = 4 v ϕ v ) ≤ 1 and ∥ G ′ v ∥ P ≤ 10 3 G 2 . Then G ≤ G 1 ≤ G ′ ≤ 5 3 G 1 ; therefore Tr ( G ′− 1 3 s ≤ s ′ . The coordinates of the entries of G ′ are multiples of 4 3 ϵ , of absolute value at most Csr | T | , with | T | as in Definition C.2 ; further sr | T | /ϵ ≤ 8 r 2 N | T | /τ 0 , and | log ϵ | ≤| log s | + poly ( β Σ ), as | log τ 0 | ≤ poly( β Σ ). The integral form ϕ satisfies ϕ ≤ G ′ ≤ 5 3 s ( r + 1) T ; its bit length is bounded in Lemma C.6(d) ."
+   ],
+   "deps": [
+    "17.2",
+    "C.2",
+    "C.4",
+    "C.6"
+   ]
+  },
+  "17.5": {
+   "title": "Definition 17.5",
+   "statement": "Definition 17.5 (The majorized form ( ϕ, G ′ , s ′ )) . The majorized form that Lemma 17.4 computes from ( ϕ, G, s ) and s ′ is the triple ( ϕ, G ′ , s ′ ) with the metric G ′ that the algorithm in its proof computes. Where no other value is prescribed for s ′ in a construction, Lemma 17.4 is applied with the least power of two s ′ ≥ 4 s . As this power of two is less than 8 s , the number ln s ′ is larger than ln s by at most ln 8 ≤ 3.",
+   "proof": [
+    "(The source gives the argument in surrounding text.)"
+   ],
+   "deps": [
+    "17.4"
+   ],
+   "fixed": true
+  },
+  "17.6": {
+   "title": "Convention 17.6",
+   "statement": "Convention 17.6 (Powers of two) . For a real number B > 0 that is given by a formula, we write x ≃ B if x is the following power of two in [ B, 4 B ]: a rational number ˜ B ∈ [ B, 2 B ] is computed from the parameters of the formula, by a fixed algorithm, and x is the least power of two with x ≥ ˜ B . A statement in which x ≃ B occurs holds for every power of two x ∈ [ B, 4 B ]. The number x depends only on the parameters that occur in the formula; | log x | ≤| log B | + 2; and x is an integer if B ≥ 1.",
+   "proof": [
+    "(The source gives the argument in surrounding text.)"
+   ],
+   "deps": [],
+   "fixed": true
+  },
+  "17.7": {
+   "title": "Definition 17.7",
+   "statement": "Definition 17.7 (The metrics g r,t ; rank-two oracles) . For a power of two r and t ∈ E let g r,t = r ( z 1 − tz 2 ) 2 + z 2 2 /r , a metric on O 2 in the coordinates z 1 , z 2 ; its Gram determinant is one at every place. Let a 0 ≃ C a Θ 0 ( N ) 4 , for the absolute constant C a ≥ 6 of Proposition 23.5 . A rank-two oracle over O returns, for every lattice ( O 2 , g ) with g = g r,t and every number κ ≥ 0 for which e 2 κ is a power of two, a symmetric form on E 2 or a saturated rank-one 108 submodule of O 2 ; the answer may be random, and may depend on all that precedes the call. An answer is correct if it has one of the following properties. (Form) It is an integral form h on O 2 with 1 3 g ≤ h ≤ a 0 e 2 κ g . (Rank-one submodule) It is a saturated rank-one submodule ℓ of ( O 2 , g ) with deg ℓ> κ . A rank-two oracle is correct if all its answers are correct. A rank-two algorithm over O is a Las Vegas algorithm with a sampling oracle (Convention 17.8 ) that, given a lattice ( O 2 , g r,t ) and a number κ , returns a correct answer. In contrast to the oracles for modules of rank two in [ LPMSW19 ], a rank-two oracle is not required to return a short vector. For the order in which C a and the other constants are chosen see Remark 23.7 . By ( 10.2 ) the lattices ( O 2 , g r,t ) have degree 0. By Lemma 15.9(a) , 2 deg ℓ ≤ ln ∥ h ∥ g for every saturated rank-one submodule ℓ and every integral form h .",
+   "proof": [
+    "(The source gives the argument in surrounding text.)"
+   ],
+   "deps": [
+    "15.9"
+   ],
+   "fixed": true
+  },
+  "17.8": {
+   "title": "Convention 17.8",
+   "statement": "Convention 17.8 (Algorithms with oracles) . All algorithms of Part 3 are algorithms with a sampling oracle (Definition 9.7 ) and, where stated, with a rank-two oracle (Definition 17.7 ); all objects that they use are defined over E . They are Las Vegas algorithms if the sampling oracle is Gaussian and the rank-two oracle is correct; for other oracles termination is not asserted. One computes X means that such an algorithm returns X . Every answer of an oracle is tested by inequalities that are decided exactly (Lemma C.4 , Lemma C.6(a) ) before it is used; if a test fails, the call is repeated or, in an improvement step, the trial that contains the call ends and a new trial begins (Construction 22.10 ). Assertions on outputs hold in every execution, for every sampling oracle and every rank-two oracle; bounds for probabilities and for expected numbers of iterations are asserted for Gaussian sampling oracles and correct rank-two oracles, conditionally on the history. For an algorithm with a rank-two oracle the history (Definition 9.7 ) of a call, or of a part of an execution, also contains the answers of the rank-two oracle that precede it.",
+   "proof": [
+    "(The source gives the argument in surrounding text.)"
+   ],
+   "deps": [
+    "9.7",
+    "C.4",
+    "C.6",
+    "17.7"
+   ],
+   "fixed": true
+  },
+  "17.9": {
+   "title": "Proposition 17.9",
+   "statement": "Proposition 17.9 (Properties of majorized forms) . Let the norming sets of the lattices L ν = L ν ( U ) consist of the unit flag vectors, and let one computes be understood as in Convention 17.8 . (Weak duality) The logarithm of the bound of a majorized form on L m,g , 0 < g < δ , is at least 2 m deg W for every saturated submodule W of rank g of U ; in particular, it is at least 2 m d U ( g ) . (Product) The product of majorized forms with bounds e Ω on L ν and e Ω ′ on L ν ′ is a majorized form on L ν + ν ′ with bound e Ω+Ω ′ . (Rank one) For k ≥ 1 one computes a majorized form on ( ∧ δ U ) ⊗ k with bound at most exp(2 k deg U + c ϕ ) . 109 (Square root) For a shape ν with l ≥ 1 columns there are finitely many shapes λ ≤ 2 ν , with at most 2 l columns, such that from one majorized form on each L λ , with bounds at most e Ω , one computes a majorized form ( F, sT, s ) on L ν with 3 ln s ≤ 1 (17.2) 10 s T ≤ rk( L ν ) F ≤ s T, 2 Ω+ ϑ 0 + z ( l ) . (Improvement) For every D ≥ 4 there is a number c Q = O ( log 2 N + δ 2 + log log D ) that depends on N , δ and D only, with the following property. Let 0 < g < δ and 4 ≤ m = 2 j ≤ D , and let w α > 0 , α ∈P j , be the numbers of Definition 21.10 . Let a majorized form on L m,g , majorized forms with bounds e Ω α on the L ν ( α ) , α ∈P j , and a number Ω sum be given, where e Ω sum is a power of two and X (17.3) 2 Ω α ) ≤ exp Ω sum . α ∈P j w α exp( 1 For every sampling oracle and every rank-two oracle, every output of the improvement procedure (Construction 22.16 ) is a majorized form on L m,g , computed by Lemma 17.4 , with bound at most exp (Ω sum + c Q ) , or a saturated submodule W of rank g of U with 2 m deg W ≥ Ω sum . The numbers w α depend on δ , g , m and α only, and they satisfy the inequalities ( 16.5 ) if m ≥ 2 δ 2 .",
+   "proof": [
+    "Proof. (Weak duality) The saturated rank-one submodule ( ∧ g W ) ⊗ m of L m,g , of degree m deg W , is spanned by a flag vector over E , which is real at every place (Lemma 15.11(b) ); so Lemma 17.2(b) applies. (Product) is Lemma 17.2(c) , with Lemma 15.11(a) ; (Rank one) is Proposition 19.7 ; (Square root) is Proposition 21.14 , with Theorem 20.16(a) ; and (Improvement) is Theorem 22.4 . From now on m c and M are computed as in Convention 17.6 , and c Q is the number in (Improvement) for D = 16 τM ; the improvement procedure is always executed with the numbers Θ and c Q that are determined by this D (Definition 22.2 ). As M ≥ 2 δ 2 by Lemma 16.4 , the w α satisfy the inequalities ( 16.5 )."
+   ],
+   "deps": [
+    "15.11",
+    "16.4",
+    "17.2",
+    "17.4",
+    "17.6",
+    "17.8",
+    "19.7",
+    "20.16",
+    "22.2"
+   ]
+  },
+  "17.11": {
+   "title": "Definition 17.11",
+   "statement": "Definition 17.11 (Families of majorized forms) . We consider families C that assign to every shape ν ̸ = 0 with a δ = 0 and at most D columns a majorized form C ( ν ) on L ν . For a shape λ = λ ◦ + k ω δ with at most D columns and k ≥ 1 let C ( λ ) be the product of C ( λ ◦ ) and the majorized form of (Rank one) on ( ∧ δ U ) ⊗ k ; here, as in all products, factors of shape 110 0 are omitted. Let p be a concave function on { 0 , . . . , δ } with p (0) = 0 and p ( δ ) = deg U . We say that the family C satisfies ( Shape bound ) for A and p if the function that assigns to λ ̸ = 0 the logarithm of the bound of C ( λ ), and 0 to the shape 0, satisfies ( Shape bound ) for A and p (Definition 16.5 ). This function satisfies ( 16.6 ) , by (Product) and (Rank one) . If the family C satisfies ( Shape bound ) for A and p , it satisfies ( Shape bound ) for A and every function p ′ ≥ p with the properties required of p in Definition 17.11 .",
+   "proof": [
+    "(The source gives the argument in surrounding text.)"
+   ],
+   "deps": [
+    "16.5"
+   ],
+   "fixed": true
+  },
+  "17.12": {
+   "title": "Construction 17.12",
+   "statement": "Construction 17.12 (First stage: forms on the L m,g ) . Input: a chain W of saturated submodules from 0 to U , with p = p W ; a rational number A ≥ A ∗ ; majorized forms as in (Rank one) for 1 ≤ k ≤ D ; and a family C of majorized forms as in Definition 17.11 . For 0 < g < δ let G g ( i ) = C ( i ω g ) if i ≤ M . For g = 1 , . . . , δ − 1 and m = M +2 , M +4 , . . . , D let G g ( m − 1) be the product of G g ( m − 2) and C ( ω g ), and execute the improvement procedure (Construction 22.16 ) for j = 1 2 m and the following input: 1. on L m,g , the product of G g ( m − 2) and C (2 ω g ); 2. on L ν ( α ) , α ∈P j , with a = α 1 , the product G g ( m − a ) ⊗G g ( m − a ) ⊗C ( λ − ( α )) ⊗C ( λ + ( α )); (17.4) 3. the number e Ω sum ≃ e y for y = B g ( m ) − c Q − 2, with B g as in ( 16.8 ). If the improvement procedure returns a saturated submodule W , return W ; otherwise let G g ( m ) be the majorized form that it returns. At the end return all G g ( i ), i ≤ D .",
+   "proof": [
+    "(The source gives the argument in surrounding text.)"
+   ],
+   "deps": [
+    "17.11",
+    "22.16"
+   ],
+   "fixed": true
+  },
+  "17.13": {
+   "title": "Construction 17.13",
+   "statement": "Construction 17.13 (Second stage: forms on all L ν ) . Input: the family C and the majorized forms of (Rank one) in the input of the first stage, and forms G g ( i ) that the first stage returns. Output: the family C ′ , as in Definition 17.11 , that is defined as follows. g a g ω g with a δ = 0 and with more than 1 2 D and at most D 1. For a shape ν = P columns, C ′ ( ν ) is the majorized form that Lemma 17.4 computes from the product of the G g ( a g ), for the least power of two s ′ ≥ 4 s , where s is the bound of this product (Definition 17.5 ). 2. For l = 1 2 D, 1 2 D − 1 , . . . , 1 and every shape ν with a δ = 0 and with l columns, C ′ ( ν ) is the majorized form of (Square root) , where the given form on L λ is C ′ ( λ ) if λ ◦ has more than l columns, and C ( λ ) otherwise.",
+   "proof": [
+    "(The source gives the argument in surrounding text.)"
+   ],
+   "deps": [
+    "17.11",
+    "17.4",
+    "17.5"
+   ],
+   "fixed": true
+  },
+  "17.14": {
+   "title": "Proposition 17.14",
+   "statement": "Proposition 17.14 (The two stages) . In Construction 17.12 let C satisfy ( Shape bound ) for A and p = p W , where A ≥ A ∗ . For every sampling oracle and every rank-two oracle, every output is (i) a nonzero proper term W of the canonical filtration of U with deg W > p (rk W ) , or (ii) a list of majorized forms G g ( i ) such that the logarithms γ g ( i ) of their bounds satisfy ( 16.10 ) ; then the family of Construction 17.13 satisfies ( Shape bound ) for (1 − 1 4 τ ) A and p . In every execution of the improvement procedure within Construction 17.12 , Ω in − Ω sum ≤ A + c (2) + c Q + 2 , where Ω in is the logarithm of the bound of the form in part 1 of Construction 17.12 . 111",
+   "proof": [
+    "Proof. Step 1: forms. By ( 16.9 ) , the inequalities ( 16.10 ) for the logarithms of the bounds hold for i ≤ M , and for an odd i > M if they hold for i − 1. Let m = 2 j > M , and suppose that they hold for all i < m . By Lemma 16.8 , for the function H that assigns to λ ̸ = 0 the logarithm of the bound of C ( λ ) and 0 to the shape 0 (Definition 17.11 ), for the logarithms γ g ( i ) of the bounds of the G g ( i ), and for γ g (0) = 0, the forms ( 17.4 ) satisfy ( 17.3 ) ; and by (Improvement) the logarithm of the bound of a majorized form that is returned is at most Ω sum + c Q ≤ y + ln 4 + c Q ≤ B g ( m ). The hypotheses of Lemma 16.9 hold for the logarithms of the bounds of the forms of Construction 17.13 : (i) because the application of Lemma 17.4 in part 1 increases the logarithm of the bound by at most 3 (Section 17.2 ), and (ii) by (Square root) . Step 2: saturated submodules. Suppose that the improvement procedure for ( m, g ) returns W ; then 2 m deg W ≥ Ω sum ≥ y . Let u ( g ′ ) = p ( g ′ ) + 1 (0 < g ′ < δ ) , u (0) = 0 , u ( δ ) = p ( δ ) . 2 A t g ′ + c ( m ) 2 m This function is concave, as p and g ′ ↦ t g ′ are concave and c ( m ) ≥ 0; and u ≥ d U , As by (Weak duality) and by ( Shape bound ) of Definition 16.5 for the shapes m ω g ′ . p ( g − 1) + p ( g + 1) ≤ 2 p ( g ) and t g − 1 + t g +1 = 2 t g − 2, ( 16.12 ) gives m ( u ( g − 1) + u ( g + 1)) ≤ 2 m p ( g ) + A ( t g − 1) m + c ( m ) < y ≤ 2 m deg W. Hence W is a nonzero proper term of the canonical filtration by Lemma 10.11 ; and 2 m p ( g ) < 2 m deg W , as t g ≥ 1. Step 3: the last assertion. We have Ω in ≤ B g ( m − 2) + 4 p ( g ) + 2 A t g + c (2) = B g ( m ) + 2 t g ( A − A ′ ) + c (2), and 2 t g ( A − A ′ ) ≤ A ."
+   ],
+   "deps": [
+    "10.11",
+    "16.5",
+    "16.8",
+    "16.9",
+    "17.11",
+    "17.12",
+    "17.13",
+    "17.4"
+   ]
+  },
+  "17.15": {
+   "title": "Construction 17.15",
+   "statement": "Construction 17.15 (The algorithm Approx) . 1. Initialization. Let W = { 0 , U } . Compute the least integer b ≥ 1 such that the form ϕ 0 = b h is O -valued on U , the number A 0 ≃ max { 1 , ln b − 2 µ ( U ) } , and the majorized forms of (Rank one) for 1 ≤ k ≤ D . For a shape ν ̸ = 0 with a δ = 0 and at most D i ∧ c i ϕ 0 columns, of lengths c i , let C ( ν ) = ( ϕ ν , sT, s ), where ϕ ν is the restriction of N to L ν and s ≃ rk L ν · exp(2 p W ( ν ) + A 0 f ( ν )). 2. Outer iterations. Let A = A 0 . As long as A > A ∗ , execute the following outer iteration : execute the first stage for W , A and C ; as long as it returns a saturated submodule, add this submodule to W and execute the first stage again; then replace C by the family of Construction 17.13 , and A by max { A ∗ , (1 − 1 4 τ ) A } . 3. Output. Let ( ϕ g , s g T, s g ) = C ( m c ω g ) and ( F, ah, a ) = C ( ω 1 ). Return W , m = m c , the ϕ g , F and a .",
+   "proof": [
+    "(The source gives the argument in surrounding text.)"
+   ],
+   "deps": [
+    "17.13"
+   ],
+   "fixed": true
+  },
+  "17.16": {
+   "title": "Theorem 17.16",
+   "statement": "Theorem 17.16 (The algorithm Approx with a rank-two oracle) . For every sampling oracle and every rank-two oracle, every terminating execution of Construction 17.15 returns objects as described in (a) to (c) of Theorem 14.1 , and (17.5) ln a ≤ 2 p W (1) + 1 + 4 ϑ 0 + C c δ 2 . In every execution there are at most Cδ 2 log (2 β/η ) outer iterations, for an input of at most β bits, and at most δ − 1 executions of the first stage return saturated submodules; and D satisfies ( 16.4 ) . 112",
+   "proof": [
+    "Proof. Step 1: the initial family. The form ϕ 0 is an integral form, and p W ( g ) = g µ ( U ). As ln b ≤ 2 µ ( U ) + A 0 and g ≤ t g for 0 < g < δ , we have ∧ g ϕ 0 = b g ∧ g h ≤ exp (2 p W ( g ) + A 0 t g ) ∧ g h . Thus ϕ ν is an integral form with ϕ ν ≤ exp (2 p W ( ν )+ A 0 f ( ν )) T (Lemma 15.9(b) ), and C ( ν ) is a majorized form (Lemma 17.2(d) ), with ln s ≤ 2 p W ( ν ) + A 0 f ( ν ) + ln (4 rk L ν ); and ln(4 rk L ν ) ≤ c ( ν 1 ) by Weyl’s dimension formula (Fact 20.2(Dimension) ) and ( 16.2 ). Step 2: the outer iterations. At the beginning of each outer iteration W is a chain of terms of the canonical filtration, and the family C satisfies ( Shape bound ) for A and p W . Indeed, a saturated submodule W that the first stage returns is a term with deg W > p W ( rk W ) (Proposition 17.14 ), whereas deg W ′ = p U ( rk W ′ ) = p W ( rk W ′ ) for all W ′ ∈W ; so W contains no term of the same rank as W , and W ∪{ W } is a chain of terms. At most δ − 1 saturated submodules are added in total; p W does not decrease, so that the family C satisfies ( Shape bound ) for A and the new p W . The new family satisfies ( Shape bound ) for (1 − 1 4 τ ) A and p W , by Proposition 17.14 . There is at least one outer iteration, as A 0 ≥ 1 > A ∗ , and there are at most 1 + 4 τ ln ( A 0 /A ∗ ). Here A 0 ≤ β C , as | µ ( U ) | ≤ β C (Lemma C.6(b) ) and b is the least common multiple of the denominators of the coordinates, in a Z -basis of O , of the values of h at the pairs of vectors of a Z -basis of U . Step 3: properties (a) to (c) . At the end the family C satisfies ( Shape bound ) for A ∗ = η/ (4 τ ) and p = p W . As m c ≤ M ≤ 1 2 D , the majorized forms C ( m c ω g ) and C ( ω 1 ) are those of (Square root) . By ( Shape bound ) and ( 16.3 ), ϕ g ≤ s g T, ln s g ≤ 2 m c p ( g ) + A ∗ τ m c + c ( m c ) ≤ 2 m c ( p ( g ) + 1 ) . 8 η + 1 16 η Thus the ϕ g form a certificate that p U ≤ p W + 3 16 η , with an exponent as in (b) , and (a) follows by Corollary 15.14 and Lemma 10.13 . 3 On L ω 1 = U we have 10 a h ≤ δF ≤ a h by ( 17.2 ), and ln a ≤ 2 p (1) + A ∗ ( δ − 1) + c (1) ≤ 2 p (1) + 1 + 4 ϑ 0 + C c δ 2 , where p (1) ≤ p U (1) = µ max ( U ). The bound ( 17.5 ) is independent of c Q and of the number a 0 of Definition 17.7 ."
+   ],
+   "deps": [
+    "10.13",
+    "15.14",
+    "15.9",
+    "17.14",
+    "17.15",
+    "17.2",
+    "20.2",
+    "C.6",
+    "17.7"
+   ]
+  },
+  "19.1": {
+   "title": "Lemma 19.1",
+   "statement": "Lemma 19.1 (Estimates for discrete Gaussians on L ∨ ) . Let b be a positive definite form on L R with b ( w, w ) ≥ 1 for all 0 ̸ = w ∈ L . 1 1 (a) If Tr ( S − 1 b ) ≤ In particular, every sampling instance 8 , then ρ S ( L \\ 0) ≤ 100 . 1 (Definition 9.5 ) has ρ S ( L \\ 0) ≤ 100 . 1 √ (b) Let ρ S ( L \\ 0) ≤ 100 , y ∼D L ∨ , S,c , z ∈ L R and x ≥ 1 . Then | ( y − c )( z ) | 2 ≤ x S ( z, z ) , except with probability at most 1 . 03 e − x . √ (c) Let Tr( S − 1 b ) ≤ 2 − 4 and 0 ̸ = e ∈ L R . If χ ∼D L ∨ , S, 0 , then Pr[ χ ( e ) = 0] ≤ 3 4 . Part (c) is a variant of [ Reg09 , Lemma 3.15], whose proof we follow; compare Lemma A.7 .",
+   "proof": [
+    "Proof. (a) This is Lemma A.5 for the Euclidean lattice ( L, b ), λ 0 = 1 and x = 6, as 1 ∥ S − 1 b ∥≤ Tr ( S − 1 b ) and 8 − 1 / 2 + (12 / 8) 1 / 2 < 1 . 58 < (2 π ) 1 / 2 ; and 2 e − 6 < For a 100 . sampling instance, b has values in Z , and Tr( S − 1 b ) ≤ 1 / (4 ln 8) < 1 8 . (b) We may assume that z ̸ = 0. Apply Lemma A.2(b) to the lattice L ∨ in the Euclidean space ( L ∗ R , S − 1 ), to the width 1, and to the orthogonal projection A onto the span of S ( z, · ); so ⟨ w, Aw ⟩ = w ( z ) 2 /S ( z, z ), and Tr A = ∥ A ∥ = 1. The threshold is √ 1 1 ( 1+(2 x ) 1 / 2 ) 2 ≤ 2 π 2 π (1+ 2 ) 2 x ≤ x , and by Lemma A.2(a) the factor ρ S − 1 ( L ∨ ) /ρ S − 1 ( L ∨ − c ) is at most 101 99 < 1 . 03. (c) We may assume that S ( e, e ) = 1. Let A ( χ, χ ) = S − 1 ( χ, χ ) + χ ( e ) 2 . Since the function exp ( − πχ ( e ) 2 ) is 1 where χ ( e ) = 0, the probability is at most its expectation, which is ρ A ( L ∨ ) /ρ S − 1 ( L ∨ ). The form dual to A is S ′ = S − 1 2 S ( e, · ) 2 ≥ 1 2 S , of Gram determinant 1 2 det L S ; hence Tr ( S ′− 1 b ) ≤ 1 8 . By ( 19.1 ) and (a) , ρ S − 1 ( L ∨ ) ≥ ( det L S ) 1 / 2 and ρ A ( L ∨ ) = 2 − 1 / 2 (det L S ) 1 / 2 ρ S ′ ( L ) ≤ 2 − 1 / 2 · 1 . 01 (det L S ) 1 / 2 ; and 2 − 1 / 2 · 1 . 01 < 3 4 . Let Σ ̸ = 0 be a lattice over O , and O ♯ Σ ⊂ Σ E the product of Σ with the fractional ideal v Σ v , O ♯ of Definition 15.1 . A metric S on Σ is regarded as the form mean v S v on Σ R = L and a family c = ( c v ) of functionals as the functional mean v c v ; if they are defined over E , these are tr ◦ S and tr ◦ c . With the identification of Σ ∨ and Hom ( O ♯ Σ , Z ) in Lemma 19.2(a) , √ let D Σ ∨ , S,c be the discrete Gaussian of Definition 9.5 for the Z -module L = O ♯ Σ, this form and this functional."
+   ],
+   "deps": [
+    "15.1",
+    "9.5",
+    "A.2",
+    "A.5",
+    "A.7"
+   ]
+  },
+  "19.2": {
+   "title": "Lemma 19.2",
+   "statement": "Lemma 19.2 (Samples of O -valued functionals) . Let ϕ be an integral form on Σ , ε ∈{ 1 4 , 1 8 } , v Tr( S − 1 v ϕ v ) ≤ 2 − 6 and c a family of functionals, both defined over E . S a metric with P (a) The map χ ↦ tr ◦ χ identifies Σ ∨ with Hom ( O ♯ Σ , Z ) , and (4 tr ◦ ϕ, tr ◦ S, tr ◦ c, ε ) , on a Z -basis of O ♯ Σ , is a sampling instance (Definition 9.5 ) of rank N rk Σ , with Tr( S − 1 b ) ≤ 2 − 4 for b = 4 tr ◦ ϕ . √ (b) For χ ∼D Σ ∨ , S,c , v ∈ V , z ∈ Σ v ⊗ C and x ≥ 1 we have | ( χ v − c v )( z ) | 2 ≤ x N S v ( z, ¯ z ) , except with probability at most 5 e − x .",
+   "proof": [
+    "Proof. (a) Every homomorphism O ♯ Σ → Z is tr ◦ χ for a unique E -linear map χ : Σ E → E , which satisfies tr ( χ ( y ) O ♯ ) ⊆ Z for y ∈ Σ, that is, χ ( y ) ∈O . As 4( O ♯ ) 2 ⊆O (Lemma 15.2(b) ), the form 4 tr ◦ ϕ has values in Z on O ♯ Σ. Its trace relative to S , computed in a basis adapted v Tr( S − 1 v ϕ v ) ≤ 2 − 4 < 1 / (4 ln 16). to the decomposition Σ R = L v Σ v , is 4 P (b) For a real z ∈ Σ v ⊆ Σ R we have ( χ − c )( z ) = 1 N ( χ v − c v )( z ) and S ( z, z ) = 1 N S v ( z, z ). Hence for real z the assertion, with 1 . 03 e − x in place of 5 e − x , is Lemma 19.1(b) , whose hypothesis holds by (a) and Lemma 19.1(a) ; for complex z it follows by adding the inequalities for the real and imaginary parts. 117"
+   ],
+   "deps": [
+    "15.2",
+    "9.5",
+    "19.1"
+   ]
+  },
+  "19.3": {
+   "title": "Proposition 19.3",
+   "statement": "Proposition 19.3 (Randomized rounding) . Let ( ϕ, G, s ) be a majorized form on (Σ , T, P ) , Σ ̸ = 0 , and c a functional on Σ E . Let ι be an injective E -linear map from Hom E (Σ E , E ) to the space of symmetric forms on an E -vector space X of finite dimension, and let A be a symmetric form on X that is positive definite at every place. Let ε ι > 0 and m Z ≥ 1 be numbers such that for every v there is a set Z v ⊆ P v of at most m Z elements with ± ι v ( u ) ≤ ε ι max z ∈ Z v | u ( z ) | · A v ( u ∈ Σ ∗ (19.3) v ) , and let ϱ ≥ Θ 0 ( N, m Z ) ε ι s 1 / 2 be rational. One computes (Convention 17.8 ) a χ ∈ Σ ∨ with ± ι ( χ − c ) ≤ ϱA . If the sampling oracle is Gaussian, the expected number of calls to it is at most two.",
+   "proof": [
+    "Proof. The algorithm calls the sampling oracle on the sampling instance of Lemma 19.2 for S = 2 6 N G and ε = 1 4 , until the answer χ ∈ Σ ∨ satisfies ± ι ( χ − c ) ≤ ϱA . The hypothesis of v Tr( S − 1 v ϕ v ) = 2 − 6 N − 1 P v Tr( G − 1 v ϕ v ) ≤ 2 − 6 . the lemma holds, as P Let χ be distributed according to the discrete Gaussian of this sampling instance, and let x = ln (20 Nm Z ). The sets Z v have at most Nm Z elements in total; hence the inequalities of Lemma 19.2(b) hold at all of them, except with probability at most Nm Z · 5 e − x = 1 4 . As ∥ G v ∥ P ≤ s , they imply that | ( χ v − c v )( z ) | 2 ≤ x N S v ( z, ¯ z ) ≤ x N · 2 6 N s ≤ Θ 0 ( N, m Z ) 2 s, and then ± ι ( χ − c ) ≤ ϱA by ( 19.3 ) . If the sampling oracle is Gaussian, the distribution of its answer, conditionally on the history, is within statistical distance 1 4 of this discrete Gaussian; so the answer fails the test with probability at most 1 4 + 1 4 . An execution of this algorithm is called a randomized rounding (compare [ Kle00 ]); as samples are drawn until the test is passed, the distribution of its output need not be a discrete Gaussian. The inequality ± ι ( χ − c ) ≤ ϱA , which is decided exactly, bounds its error χ − c ."
+   ],
+   "deps": [
+    "17.8",
+    "19.2"
+   ]
+  },
+  "19.4": {
+   "title": "Definition 19.4",
+   "statement": "Definition 19.4 (Filtered spaces of forms; components) . Let (Σ , T ) be a lattice whose metric is defined over E . A filtered space of forms on Σ consists of • a space S of bilinear forms on Σ E , namely all forms or all symmetric forms; • a finite totally ordered set A ; • for every α ∈A , a lattice with norming sets (Σ α , T α , P α ), Σ α ̸ = 0; injective E -linear maps ι α , ϑ α : Hom E (Σ α,E , E ) →S ; and a number ε α > 0, 118 such that the following conditions hold: α ι α (Σ ∗ α ι α ([ F ] α ), with the components [ F ] α , and S ≥ α (i) S = L α,E ); we write F = P (respectively S >α ) for the space of all F ∈S with [ F ] α ′ = 0 for all α ′ < α (respectively α ′ ≤ α ); (ii) ϑ α ( χ ) is O -valued on Σ for χ ∈ Σ ∨ α , and ϑ α ( u ) − 2 ι α ( u ) ∈S >α for all u ; (iii) for all v there is a finite set Z α,v ⊆ P α,v with ∥ ι α ( u ) ∥ v ≤ ε α max z ∈ Z α,v | u ( z ) | for u ∈ Σ ∗ α,v , where ∥ F ∥ v is the operator norm of a bilinear form F on (Σ v , T v ). Thus ι α ( χ ) has component zero at every α ′ ̸ = α , but need not be O -valued, whereas ϑ α ( χ ) is O -valued, has component 2 χ at α , and may have nonzero components at α ′ > α ; the factor 2 arises from the symmetrization in Lemma 21.9(b) .",
+   "proof": [
+    "(The source gives the argument in surrounding text.)"
+   ],
+   "deps": [],
+   "fixed": true
+  },
+  "19.5": {
+   "title": "Lemma 19.5",
+   "statement": "Lemma 19.5 (Randomized rounding along a filtration) . For a filtered space of forms on Σ let B = { α : α − ≤ α ≤ α + } be an interval of A , let m Z ≥ # Z α,v for all α ∈B and v ∈ V , and for α ∈B let a majorized form with bound e Ω α on Σ α and a rational ϱ α ≥ Θ 0 ( N, m Z ) ε α e Ω α / 2 be given. With # B randomized roundings one computes (Convention 17.8 ) , for F ∗ ∈S ≥ α − , an O -valued F ∈S ≥ α − and an F e ∈S ≥ α − with X ( v ∈ V ) . F − F ∗ − F e ∈S >α + , ∥ F e ∥ v ≤ 2 α ∈B ϱ α",
+   "proof": [
+    "Proof. For a bilinear form F on Σ E let ˆ F be the symmetric form ˆ F (( x, y ) , ( x ′ , y ′ )) = F ( x, y ′ ) + F ( x ′ , y ) on Σ E ⊕ Σ E . As ˆ F (( x, y ) , ( x, y )) = 2 F ( x, y ), the inequality ∥ F ∥ v ≤ ϱ is equivalent to ± ˆ F v ≤ ϱ ( T v ⊕ T v ). For α ∈B , in increasing order, let c α = [ F ∗ − P α ′ <α ϑ α ′ ( χ α ′ )] α , where α ′ runs through B , and apply Proposition 19.3 to the majorized form on Σ α , the functional 1 2 c α , the map u ↦ [ ι α ( u ) , the form A = T ⊕ T and ε ι = ε α ; ( 19.3 ) is condition (iii) of Definition 19.4 . This yields χ α ∈ Σ ∨ α with ∥ ι α ( χ α − 1 2 c α ) ∥ v ≤ ϱ α for all v . Let X X F = F e = α ϑ α ( χ α ) , α ι α (2 χ α − c α ) . Then F is O -valued, and ∥ F e ∥ v ≤ P α 2 ϱ α . By (ii), ϑ α ′ ( χ α ′ ) lies in S ≥ α ′ and has the component 2 χ α ′ at α ′ . Hence the component of F at α ∈B is i h X 2 χ α + α ′ <α ϑ α ′ ( χ α ′ ) α = 2 χ α − c α + [ F ∗ ] α , which is that of F ∗ + F e ; and F , F ∗ and F e lie in S ≥ α − ."
+   ],
+   "deps": [
+    "17.8",
+    "19.3",
+    "19.4"
+   ]
+  },
+  "19.6": {
+   "title": "Corollary 19.6",
+   "statement": "Corollary 19.6 (The square-root step) . For a filtered space of forms on Σ let majorized α ϱ α be forms and numbers ϱ α as in Lemma 19.5 be given for all α ∈A , and let X ≥ 16 P rational. One computes (Convention 17.8 ) an integral form F on Σ with 3 4 X T ≤ F ≤ 5 4 X T .",
+   "proof": [
+    "Proof. For B = A we have S >α + = 0, and Lemma 19.5 , for F ∗ = 1 2 XT , yields an O -valued form B 0 = 1 α ϱ α ≤ 1 8 X . The form F ( x, y ) = B 0 ( x, y ) + B 0 ( y, x ) 2 XT + F e with ∥ F e ∥ v ≤ 2 P is symmetric and O -valued, and F ( x, x ) = X T ( x, x ) + 2 F e ( x, x ). An execution of this algorithm is called a square-root step . If the ϱ α and X exceed their lower bounds by at most a constant factor, Lemma 17.2(d) yields a majorized form ( F, sT, s ) such that ln s exceeds half the largest of the Ω α by at most a number that depends only on this factor, N , m Z , rk Σ, # A and the ε α . 119"
+   ],
+   "deps": [
+    "17.2",
+    "17.8",
+    "19.5"
+   ]
+  },
+  "19.7": {
+   "title": "Proposition 19.7",
+   "statement": "Proposition 19.7 (An integral form on a lattice of rank one) . Let ( L, h ) be a lattice of rank one over O whose metric is defined over E . With a sampling oracle one computes (Convention 17.8 ) an integral form ϕ on L and a rational s with ϕ ≤ s h and ln s ≤ 2 deg L + c ϕ , where c ϕ = 2 ln Θ 0 ( N ) + 12 . In particular, ( ϕ, sh, s ) is a majorized form for every choice of norming sets on L .",
+   "proof": [
+    "Proof. Let J = log N and L ( i ) = L ⊗ 2 J − i for 0 ≤ i ≤ J , a lattice of rank one and of degree 2 J − i deg L , with metric h i ; then L ( J ) = L . Step 1: a form on L (0) . By (Duality) of Lemma 10.5 and Lemma 15.5(a) the Euclidean Hence the LLL lattice ( L (0) ) ∨ has rank N and determinant 2 ( N − 1) / 2 exp ( N deg L (0) ). algorithm, with the constant 3 4 in [ LLL82 , (1.5)], computes an element ψ ̸ = 0 of ( L (0) ) ∨ with ∥ ψ ∥ 2 ≤ 2 N +1 exp (2 deg L (0) ) [ LLL82 , (1.9)]. The form ϕ 0 = ψ 2 on L (0) is an integral form, and as ∥ ψ ∥ 2 v ≤ N ∥ ψ ∥ 2 , we have ϕ 0 ≤ s 0 h 0 for s 0 ≃ N 2 N +1 exp(2 deg L (0) ). Step 2: square-root steps. The space of bilinear forms on L ( i +1) and the single lattice Σ α = L ( i +1) ⊗ L ( i +1) = L ( i ) constitute a filtered space of forms on L ( i +1) , where ι α = 1 2 ϑ α is the identity and ε α = 1; the set Z α,v has one element, a unit vector. In rank one an integral form ϕ i ≤ s i h i yields the majorized form ( ϕ i , s i h i , s i ). Therefore Corollary 19.6 , for ϱ ≃ Θ 0 ( N ) s 1 / 2 i and X = 16 ϱ , yields an integral form ϕ i +1 ≤ s i +1 h i +1 with s i +1 = 5 4 X = 20 ϱ ≤ 80 Θ 0 ( N ) s 1 / 2 . i Step 3: the bound. By induction ln s J ≤ 2 − J ln s 0 + 2 ln (80 Θ 0 ( N )). As 2 J = N and deg L (0) = N deg L , the first term is at most 2 deg L + 1 N ln ( N 2 N +3 ) ≤ 2 deg L + 2 . 8; and 2 ln 80 < 8 . 8. Hence the assertion holds for ϕ = ϕ J and s = s J . The method of computing a power of an element and recovering the element from it is due to Gentry and Szydlo [ GS02 ]; see [ LS14 ]. In the proof of Proposition 19.7 samples from discrete Gaussians are used in place of exact roots."
+   ],
+   "deps": [
+    "10.5",
+    "15.5",
+    "17.8",
+    "19.6"
+   ]
+  },
+  "20.1": {
+   "title": "Definition 20.1",
+   "statement": "Definition 20.1 (Tableaux, representations, highest weight vectors) . • A tableau of shape ν assigns an entry in [ δ ] to every box of the Young diagram of ν . A tableau is column-increasing if its entries increase strictly from top to bottom in every column; it is then identified with the sequence A = ( A 1 , . . . , A l ) of the sets of entries of its columns, from right to left, so that # A i = c i . The weight of A is i e A i . σ ( A ) = P i ϵ A i , and e A = N • A tensor representation is a subspace, defined over Q and invariant under GL δ , of a finite direct sum of tensor products of spaces T µ , for shapes µ ; it is a polynomial representation of GL δ . Weights are taken with respect to the torus of diagonal matrices, and X [ σ ] is the space of vectors of weight σ of a representation X . • A highest weight vector is a nonzero weight vector that is fixed by the upper unitri- angular matrices; equivalently, it is annihilated by the matrix units ϵ ab with a < b , acting as derivations. The e A , for the column-increasing tableaux A of shape ν , form a basis of T ν that is orthonormal with respect to the standard inner product ⟨ , ⟩ of T ν , which over C is Hermitian, and linear in the first variable. The dominance order x ≤ x ′ on R δ is that of Definition 16.1 . The tensor e A has weight σ ( A ). As ϵ A ≤ ϵ [ c ] for sets A of c elements, with equality for A = [ c ] only, T ν [ ν ] is spanned by p ν , and all other weights of T ν are smaller than ν . (20.1)",
+   "proof": [
+    "(The source gives the argument in surrounding text.)"
+   ],
+   "deps": [
+    "16.1"
+   ],
+   "fixed": true
+  },
+  "20.2": {
+   "title": "Fact 20.2",
+   "statement": "Fact 20.2 (Representations of GL δ [ FH91 , Lectures 14 and 15], [ Ful97 , §§8.2 and 8.3]) . Let Q ⊆ F ⊆ C . (Irreducibility) V ν ( F ) = V ν ( Q ) ⊗ F is an irreducible representation, of highest weight ν . It is spanned by the γ p ν with γ in any Zariski dense subset of the lower unitriangular matrices. (Isotypic components) Orthogonal complements of subrepresentations are subrepresenta- tions, and adjoints of equivariant maps are equivariant. Every tensor representation X is the orthogonal sum of its isotypic components , one for every shape λ ; the λ -isotypic component is a sum of copies of V λ . Equivariant maps map λ -isotypic components to λ -isotypic components, and those from V λ to itself are scalars. a<b ≤ δ d ab ( ν ) , (Dimension) With d ab ( ν ) = ν a − ν b + b − a and d ( ν ) = Q d ( ν ) d ab ( ν ) Y rk L ν = dim V ν = (20.2) a<b b − a = Q k<δ k ! . Hence rk L m,g ≤ ( m +1) g ( δ − g ) , rk L ν ≤ (1+ ν 1 ) δ ( δ − 1) / 2 and d ( ν ) ≤ ( ν 1 + δ − 1) δ ( δ − 1) / 2 . 121 (Unitary group) The unitary group U( δ ) preserves the standard Hermitian inner products and acts irreducibly on V ν ( C ) . The second equality in ( 20.2 ) is Weyl’s dimension formula. A nonzero λ -isotypic component contains nonzero vectors of weight λ . By ( 20.1 ) , T ν is the orthogonal sum of V ν and of λ -isotypic components with λ < ν . Let pr ν be the orthogonal projection of T ν onto V ν . The flag vectors of shape ν over a field F ⊇ E are the multiples of the vectors γ p ν , γ ∈ GL δ ( F ), in the orbit of the highest weight vector p ν of V ν .",
+   "proof": [
+    "(The source gives the argument in surrounding text.)"
+   ],
+   "deps": [],
+   "fixed": true
+  },
+  "20.4": {
+   "title": "Definition 20.4",
+   "statement": "Definition 20.4 (Elementary natural map) . An elementary natural map is, up to sign, a composition of tensor products of comultiplications ∧ i + i ′ →∧ i ⊗∧ i ′ , exterior products ∧ i ⊗∧ i ′ →∧ i + i ′ and permutations of factors. An elementary natural map is equivariant, and the same formulas define an O -linear map between the corresponding tensor products of exterior powers of U . These maps are natural transformations that are defined over Z ; other natural transformations over Q , such as the projections pr ν , need not preserve the lattices.",
+   "proof": [
+    "(The source gives the argument in surrounding text.)"
+   ],
+   "deps": [],
+   "fixed": true
+  },
+  "20.5": {
+   "title": "Definition 20.5",
+   "statement": "Definition 20.5 (Weak Weyl filtration) . Let T be a tensor product of spaces T µ , and X ⊆T a tensor representation. A weak Weyl filtration of X is a family ( λ ( α ) , R α , π α ) α ∈A , indexed by a finite totally ordered set, of shapes λ ( α ), equivariant maps R α : X → V λ ( α ) and elementary natural maps π α : T →T λ ( α ) with the following two properties. α V λ ( α ) . (Decomposition) The map x ↦ ( R α x ) α is an isomorphism of X onto L α ′ >α ker R α ′ . (Integrality) The maps π α and R α agree on X ≤ α = T Let X <α = X ≤ α ∩ ker R α , let B = T ( U ) ∩ X ( E ), where X ( E ) = X ⊗ Q E and T ( U ) is the corresponding tensor product of the lattices T µ ( U ), and let B ≤ α = B ∩ X ≤ α ( E ) and B <α = B ∩ X <α ( E ). As π α maps T ( U ) to T λ ( α ) ( U ), it follows that R α maps B ≤ α to L λ ( α ) ( U ), with kernel B <α . (20.3) Thus the B ≤ α form a filtration of B whose successive quotients are isomorphic to submodules of finite index of the L λ ( α ) ( U ), whereas the successive quotients of a Weyl filtration are isomorphic to Weyl modules [ Mat90 , 1.14]. By (Independence of the place) , ∥ R α ∥ with respect to the standard inner products is also the norm at every place, with respect to the metrics that h induces. 122",
+   "proof": [
+    "(The source gives the argument in surrounding text.)"
+   ],
+   "deps": [],
+   "fixed": true
+  },
+  "20.6": {
+   "title": "Proposition 20.6",
+   "statement": "Proposition 20.6 (A criterion for weak Weyl filtrations) . Let ν, ν ′ be shapes and X = V ν ⊗ V ν ′ ⊆T ν ⊗T ν ′ . Let A be a finite totally ordered set, and ( λ ( α ) , R α , π α ) α ∈A a family of shapes, equivariant maps R α : X → V λ ( α ) with R α ̸ = 0 , and elementary natural maps π α : T ν ⊗T ν ′ →T λ ( α ) , such that (i) R α R ∗ α ′ = 0 for α ̸ = α ′ , and no vector of X other than 0 is annihilated by all R α ; (ii) if λ ( α ′ ) < λ ( α ) in the dominance order, then α < α ′ ; (iii) on X the map pr λ ( α ) ◦ π α − R α is a linear combination of maps R α ′′ with α ′′ > α and λ ( α ′′ ) = λ ( α ) . Let Π α be the rational number with R α R ∗ α = Π α , let I α = R ∗ α V λ ( α ) , and X ≤ α as in (Integrality) . (a) The family is a weak Weyl filtration of X . α ′ ≤ α I α ′ . (b) X is the orthogonal sum of the spaces I α , and X ≤ α = L (c) Π α > 0 , and ∥ R α x ∥ = Π 1 / 2 α ∥ x ∥ for x ∈ I α ; the map R α vanishes on I α ′ for α ′ ̸ = α . At every place the sum in (b) is orthogonal, and ∥ R α x ∥ v = Π 1 / 2 α ∥ x ∥ v for x ∈ I α .",
+   "proof": [
+    "Proof. Step 1: the spaces I α . By (Isotypic components) , R α R ∗ α is a scalar Π α . For y ∈ V λ ( α ) and x = R ∗ α y we have ∥ x ∥ 2 = ⟨ R α R ∗ α y, y ⟩ = Π α ∥ y ∥ 2 and R α x = Π α y . Hence Π α > 0, as R ∗ α ̸ = 0, and R α maps I α onto V λ ( α ) and multiplies the norms of the vectors of I α by Π 1 / 2 α . By (i), R α ′ vanishes on I α for α ′ ̸ = α , and the I α are orthogonal to one another, as ⟨ R ∗ α y, R ∗ α ′ y ′ ⟩ = ⟨ R α ′ R ∗ α y, y ′ ⟩ . They span X , since a vector that is orthogonal to all I α is annihilated by all R α , hence zero by (i). This proves (Decomposition) , (b) and, with (Independence of the place) , (c) . Step 2: integrality. Let α ′ ≤ α ; we show that π α = R α on I α ′ . The maps R α ′′ with α ′′ > α vanish on I α ′ . Hence pr λ ( α ) ◦ π α = R α on I α ′ , by (iii), and it remains to show that π α ( I α ′ ) ⊆ V λ ( α ) . If this space is not zero, it is isomorphic to V λ ( α ′ ) , and λ ( α ′ ) ≤ λ ( α ), by ( 20.1 ) . The two shapes are equal, as otherwise α < α ′ , by (ii). Hence π α ( I α ′ ) is V λ ( α ) , the only subrepresentation of T λ ( α ) that is isomorphic to V λ ( α ) . With (b) this is (Integrality) , and (a) is proved.",
+    "Proof of (Multiplicities) . By (Characters) the character of V µ is the Schur polynomial T x σ ( T ) , the sum over the semistandard tableaux T of shape µ with entries in [ δ ], s µ = P where σ ( T ) is the weight of T . By [ Ste02 , second Corollary, for the empty inner shape], T s ν + σ ( T ) , over the semistandard tableaux T of shape ν ′ such that ν + σ ( T ≥ j ) s ν s ν ′ = P is a shape for all j ≥ 1, where T ≥ j is the part of T in the columns j, j + 1 , . . . . These tableaux are the ν -dominant ones, because for T = P this part consists of P 1 , . . . , P l +1 − j . λ d λ s λ , The character of V ν ⊗ V ν ′ is s ν s ν ′ , and by (Isotypic components) of Fact 20.2 it is P where d λ is the dimension of the space of equivariant maps V ν ⊗ V ν ′ → V λ ; and the s λ are linearly independent. For one column this is Pieri’s formula : V µ ⊗∧ c is isomorphic to the direct sum of the V µ + ϵ S , each with multiplicity one, for the sets S of c elements such that µ + ϵ S is a shape, that is, arises from µ by adding a vertical strip."
+   ],
+   "deps": [
+    "20.2"
+   ]
+  },
+  "20.7": {
+   "title": "Definition 20.7",
+   "statement": "Definition 20.7 (Semistandard and ν -dominant tableaux; orders) . Let ν ′ be a shape with column lengths c 1 ≤· · · ≤ c l . (a) For sets A = { a 1 < · · · < a c } and A ′ = { a ′ 1 < · · · < a ′ c ′ } with c ≤ c ′ we write A ′ ≤ A if a ′ k ≤ a k for all k ≤ c . A column-increasing tableau A of shape ν ′ is semistandard if A i +1 ≤ A i for all i < l , that is, if its entries increase weakly from left to right in every row. (b) For column-increasing tableaux of shape ν ′ and of the same weight we write A ⪯ B if P i ′ ≤ i ϵ A i ′ ≤ P i ′ ≤ i ϵ B i ′ for all i ; and A ⊏ B if, for the first i with A i ̸ = B i , the vector ϵ A i is smaller than ϵ B i in the lexicographic order. (c) Let ν be a shape. A semistandard tableau P of shape ν ′ is ν -dominant if all vectors i ′ ≤ i ϵ P i ′ , 0 ≤ i ≤ l , are shapes; here ν ( l ) = ν + σ ( P ). ν ( i ) = ν + P 123 On the column-increasing tableaux of a given shape and weight the relation ⊏ is a strict total order that refines ⪯ , that is, A ⪯ B and A ̸ = B imply A ⊏ B , as the lexicographic order refines the dominance order; ⪰ , ≻ , ⊑ , ⊐ and ⊒ are defined accordingly.",
+   "proof": [
+    "(The source gives the argument in surrounding text.)"
+   ],
+   "deps": [],
+   "fixed": true
+  },
+  "20.8": {
+   "title": "Fact 20.8",
+   "statement": "Fact 20.8 (Characters; the Littlewood–Richardson rule) . (Characters) The dimension of V ν ′ [ σ ] is the number of semistandard tableaux of shape ν ′ and weight σ [ Ful97 , §8.3]. (Multiplicities) The dimension of the space of equivariant maps V ν ⊗ V ν ′ → V λ is the number of ν -dominant tableaux of shape ν ′ and weight λ − ν .",
+   "proof": [
+    "(The source gives the argument in surrounding text.)"
+   ],
+   "deps": [],
+   "fixed": true
+  },
+  "20.9": {
+   "title": "Definition 20.9",
+   "statement": "Definition 20.9 (The vectors b Q ; the coordinates x Q ) . Let ν be a shape. For a tableau T of shape ν with entries in [ δ ] let e T be the tensor product, over the columns from right to left, of the exterior products of the e a for the entries a of the column, from top to bottom. T e T , over the distinct tableaux T that For a semistandard tableau Q of shape ν let b Q = P arise from Q by permutations of the entries within the rows. For a vector x ∈ V ν ( E ) and a semistandard tableau Q of shape ν let x Q be the coordinate of x at e Q .",
+   "proof": [
+    "(The source gives the argument in surrounding text.)"
+   ],
+   "deps": [],
+   "fixed": true
+  },
+  "20.10": {
+   "title": "Lemma 20.10",
+   "statement": "Lemma 20.10 (A pseudo-basis of L ν ; see [ ABW82 , Theorem II.3.16] and, for the Schur functors, [ ABW82 , Theorem II.2.16], [ Ful97 , §8.1]) . Let ν be a shape. (a) For a semistandard tableau Q of shape ν the vector b Q lies in V ν , has weight σ ( Q ) , and is the sum of e Q and of an integral linear combination of tensors e A with A ≻ Q . Q a σ ( Q ) b Q for (b) The b Q form a basis of V ν , the semistandard basis , and L ν ( U ) = L a a σ a a . A vector x ∈ V ν ( E ) is determined by its coordinates U = L a a a e a , where a σ = Q x Q at the e Q with Q semistandard; it lies in L ν ( U ) if and only if x Q ∈ a σ ( Q ) for all Q . T (Q z ak ) e T ,",
+   "proof": [
+    "Proof. (a) Let γ = ( z ak ) be a matrix of indeterminates. By expansion, γ p ν = P over the tableaux T of shape ν ; the product is over the boxes, where a is the entry and k the row of a box. The monomials of two tableaux are equal if and only if, for all a and k , the entry a occurs the same number of times in row k of the one and in row k of the other. Hence b Q is a coefficient of the polynomial γ p ν , and it lies in V ν , as the values at rational matrices do; it has weight σ ( Q ). In the tableau Q the entries of a row increase weakly from left to right, and the boxes of the row that belong to the columns Q 1 , . . . , Q i are its rightmost boxes. Thus, among all arrangements of the row, the arrangement in Q has the largest entries in these boxes; 124 that is, the sum of the ϵ a over their entries a is least with respect to the dominance order. Summation over the rows shows that A ⪰ Q for every tableau T in the sum b Q with e T = ± e A ̸ = 0. If A = Q , equality holds in every row and for every i , and T = Q . (b) By (a) the coordinate of b Q at e Q ′ , for semistandard tableaux of the same weight, is 1 for Q ′ = Q , and 0 unless Q ′ ⊒ Q . Hence the b Q form a basis of V ν , by (Characters) ; and Q z Q b Q the coordinate x Q is the sum of z Q and of integral multiples of numbers for x = P z Q ′ with Q ′ ⊏ Q of the same weight. Hence the x Q determine x , and, as a σ ( Q ) depends on the weight only, all x Q lie in these ideals if and only if all z Q do. The first condition is A a σ ( A ) e A ; the second is sufficient, as the b Q are necessary for x ∈ L ν ( U ), as T ν ( U ) = L weight vectors with integral coordinates."
+   ],
+   "deps": []
+  },
+  "20.11": {
+   "title": "Definition 20.11",
+   "statement": "Definition 20.11 (The maps π µ,S and W µ,S ) . Let µ be a shape, and S ⊆ [ δ ] a set of c elements such that µ ′ = µ + ϵ S is a shape. For 1 ≤ i ≤ µ 1 + 1 let h i = # { a : µ a ≥ i } , let s i be the number of elements a ∈ S with µ a = i − 1, and let h 0 = δ . As µ ′ is a shape, these a are the first s i of the indices h i + 1 , . . . , h i − 1 ; in particular, µ ′ has the column lengths h i + s i . Let π µ,S : T µ ⊗∧ c →T µ ′ be the comultiplication ∧ c → N i ∧ s i , followed by the exterior products w i ⊗ ξ i ↦ w i ∧ ξ i with the factors ∧ h i of T µ , where ∧ h i = Q for i = µ 1 + 1; the sign is chosen such that π µ,S ( p µ ⊗ e S ) = p µ ′ , which is possible by Lemma 20.12(a) . Let W µ,S be the restriction of pr µ ′ ◦ π µ,S to V µ ⊗∧ c , the Pieri map that is normalized by W µ,S ( p µ ⊗ e S ) = p µ ′ .",
+   "proof": [
+    "(The source gives the argument in surrounding text.)"
+   ],
+   "deps": [],
+   "fixed": true
+  },
+  "20.12": {
+   "title": "Lemma 20.12",
+   "statement": "Lemma 20.12 (Pieri maps) . In the situation of Definition 20.11 : (a) π µ,S ( p µ ⊗ e S ) = p µ ′ , for a suitable sign of π µ,S ; (b) W µ,S W ∗ µ,S is the scalar d ab ( µ ) Y Π S ( µ ) = a<b, a/ ∈ S, b ∈ S d ab ( µ ) − 1 . For the pairs a < b in the product we have µ a > µ b , as µ ′ is a shape; so d ab ( µ ) ≥ b − a + 1. Part (b) is contained in [ KO17 , Propositions 3.5 and 4.5(i)], with a different proof. i ( e [ h i ] ∧ e S i ) over the",
+   "proof": [
+    "Proof. (a) The vector π µ,S ( p µ ⊗ e S ) is the sum of the tensors ± N i S i with # S i = s i . A term that is not zero is, up to sign, a tensor e A decompositions S = F of weight µ ′ . By ( 20.1 ) it is ± p µ ′ , which holds only for S i = { h i + 1 , . . . , h i + s i } . (b) We work over R . By Pieri’s formula there is an isometric equivariant map Φ : V µ ′ → V µ ⊗∧ c , and W µ,S = x Φ ∗ for a number x . Let ˆ w = Φ( p µ ′ ); up to sign it is the only highest weight vector of norm one and weight µ ′ of V µ ⊗∧ c . By (a) , 1 = ⟨ W µ,S ( p µ ⊗ e S ) , p µ ′ ⟩ = x ⟨ p µ ⊗ e S , ˆ w ⟩ . As W µ,S W ∗ µ,S = x 2 , the assertion is that the number κ ( µ, S ) = ⟨ p µ ⊗ e S , ˆ w ⟩ 2 is 1 /Π S ( µ ). The proof is by induction on i 0 = max S , simultaneously for all δ and µ ; for S = ∅ both κ ( µ, S ) and Π S ( µ ) are 1. Step 1: reduction to δ = max S . Let GL i 0 act on the span R i 0 of e 1 , . . . , e i 0 , and trivially on the other e a ; let V − be the span of the orbit of p µ under GL i 0 , and µ − = ( µ 1 , . . . , µ i 0 ). The exterior multiplication of the factors with h i > i 0 by e i 0 +1 ∧· · · ∧ e h i is isometric, commutes with GL i 0 , and maps the vector p µ − of V µ − ( R i 0 ) to p µ ; so it maps V µ − ( R i 0 ) onto V − . By Pieri’s formula there is a highest weight vector ˆ w − for GL i 0 , of norm one and weight µ ′ , in V − ⊗∧ c R i 0 . It is a highest weight vector for GL δ as well. Indeed, let a < b and b > i 0 . Then ϵ ab annihilates ∧ c R i 0 . For a weight σ of V − and g ≥ i 0 the first g coordinates of σ have the 125 same sum as those of µ ; with g = max { a, i 0 } < b this shows that σ + ϵ a − ϵ b ̸ ≤ µ . Hence ϵ ab annihilates V − , by ( 20.1 ). Therefore ˆ w − = ± ˆ w , and κ ( µ, S ) is equal to the number κ ( µ − , S ) for GL i 0 . The same holds for Π S ( µ ), whose factors have a < b ≤ i 0 . Hence we may assume that δ = i 0 ∈ S . Step 2: passage to the complement of S . Let N µ = dim V µ , let S c be the complement of S , A Φ A ( y ) ⊗ e A . Let Ψ : V µ ′ ⊗∧ δ − c → V µ ⊗∧ δ = V µ + ω δ be the composition and write Φ( y ) = P of Φ ⊗ 1 and of the exterior product of the last two factors; so Ψ( y ⊗ e B ) = ± Φ B c ( y ) ⊗ e [ δ ] . A Tr Φ A Φ ∗ A = Tr Φ ∗ Φ = The map ΨΨ ∗ , a scalar by (Isotypic components) , has trace P N µ ′ ; so this scalar is N µ ′ /N µ . Hence Ψ ∗ ( p µ ⊗ e [ δ ] ) is a highest weight vector of weight µ + ω δ = µ ′ + ϵ S c , the square of its norm is N µ ′ /N µ , and its inner product with p µ ′ ⊗ e S c is ±⟨ p µ , Φ S ( p µ ′ ) ⟩ = ±⟨ p µ ⊗ e S , ˆ w ⟩ . Hence κ ( µ, S ) = κ ( µ ′ , S c ) N µ ′ /N µ , by the definition of κ for ( µ ′ , S c ) and for ( µ, S ). Step 3: induction. Let d ab = d ab ( µ ); all products are over a < b . We have δ / ∈ S c , and d ab ( µ ′ ) = d ab + 1 for a ∈ S , b / ∈ S . By the induction hypothesis and ( 20.2 ), d ab N µ ′ d ab + 1 d ab − 1 Y Y Y κ ( µ ′ , S c ) = = · , N µ d ab + 1 , d ab d ab a ∈ S, b/ ∈ S a ∈ S, b/ ∈ S a/ ∈ S, b ∈ S and the product of the two is 1 /Π S ( µ )."
+   ],
+   "deps": [
+    "3.5",
+    "20.11"
+   ]
+  },
+  "20.13": {
+   "title": "Lemma 20.13",
+   "statement": "Lemma 20.13 (Products of the numbers Π S ( µ )) . Let P be a ν -dominant tableau of a i ≤ l Π P i ( ν ( i − 1) ) . Then shape ν ′ with column lengths c 1 ≤· · · ≤ c l , and let Π ( P ) = Q Π ( P ) ≤ d ( ν ) and ln Π ( P ) ≤ (1 + ln δ ) X i min { c i , δ − c i } . b>a d ab ( µ ) ≥ 1.",
+   "proof": [
+    "Proof. For a shape µ and S ⊆ [ δ ] let Ψ S ( µ ) = Q a/ ∈ S d a ( µ ), where d a ( µ ) = Q If µ + ϵ S is a shape, then Π S ( µ ) = Ψ S ( µ ) / Ψ S ( µ + ϵ S ), because for a / ∈ S the number d ab ( µ + ϵ S ) is d ab ( µ ) − 1 if b ∈ S , and d ab ( µ ) otherwise. If S ′ ≤ S in the sense of Definition 20.7 , then Ψ S ′ ( µ ) ≤ Ψ S ( µ ). Indeed, #( S ′ ∩ [ g ]) ≥ #( S ∩ [ g ]) for all g ; thus the complement of S ′ has at most as many elements as that of S , and its j -th element is at least the j -th element of the complement of S . Moreover d 1 ( µ ) ≥· · · ≥ d δ ( µ ) = 1, as d ab ( µ ) ≥ d a +1 ,b ( µ ) for b > a + 1, and d a,a +1 ( µ ) ≥ 1. As P i +1 ≤ P i for all i < l , and Ψ ≥ 1, Ψ P i +1 ( ν ( i ) ) Y Ψ P i ( ν ( i − 1) ) Y Π ( P ) = = Ψ P 1 ( ν ) ≤ Ψ P 1 ( ν ) ≤ d ( ν ) . i ≤ l Ψ P i ( ν ( i ) ) Ψ P l ( ν ( l ) ) i<l Ψ P i ( ν ( i ) ) The natural logarithm of a factor of Π S ( µ ) is at most 1 / ( d ab ( µ ) − 1) ≤ 1 / ( b − a ). The sum of these numbers over a , for a fixed b , and their sum over b , for a fixed a , are at most 1 + ln δ . Hence ln Π S ( µ ) ≤ min { # S, δ − # S } (1 + ln δ ); the second bound follows, as # P i = c i ."
+   ],
+   "deps": [
+    "20.7"
+   ]
+  },
+  "20.14": {
+   "title": "Definition 20.14",
+   "statement": "Definition 20.14 (Maps associated with ν -dominant tableaux) . Let ν and ν ′ ̸ = 0 be shapes, and l = ν ′ 1 . • Let A ( ν, ν ′ ) be the set of ν -dominant tableaux of shape ν ′ ; for α ∈A ( ν, ν ′ ) let λ ( α ) = ν + σ ( α ). The set A ( ν, ν ′ ) is totally ordered as follows: α < α ′ if λ ( α ) is larger than λ ( α ′ ) in the lexicographic order, or if λ ( α ) = λ ( α ′ ) and α ⊐ α ′ . 126 • For P ∈A ( ν, ν ′ ) and λ = λ ( P ) let π P : T ν ⊗T ν ′ →T λ be the composition of the maps π ν ( i − 1) ,P i ⊗ 1, i = 1 , . . . , l , which is an elementary natural map, and let ˜ R P be the map pr λ ◦ π P on V ν ⊗ V ν ′ . • Let M λ be the space of equivariant maps A : V ν ⊗ V ν ′ → V λ , with the inner product defined by AA ′∗ = ⟨ A, A ′ ⟩· 1, see (Isotypic components) ; let τ A ( x ) = ⟨ A ( p ν ⊗ x ) , p λ ⟩ , and let M ⊏ P be the space of all A ∈M λ with τ A ( b Q ) = 0 for all semistandard Q ⊒ P of weight λ − ν . • For α = P let π α = π P , and let R α be the component of ˜ R P orthogonal to M ⊏ P .",
+   "proof": [
+    "(The source gives the argument in surrounding text.)"
+   ],
+   "deps": [],
+   "fixed": true
+  },
+  "20.15": {
+   "title": "Lemma 20.15",
+   "statement": "Lemma 20.15 (Properties of the maps R α ) . In the situation of Definition 20.14 let P = α ∈A ( ν, ν ′ ) and λ = λ ( α ) . All tableaux are assumed to have weight λ − ν . (a) The maps ˜ R P ′ for the P ′ ∈A ( ν, ν ′ ) with λ ( P ′ ) = λ form a basis of M λ , and those with P ′ ⊏ P form a basis of M ⊏ P . (b) R α is the only A ∈M λ that is orthogonal to M ⊏ P and has τ A ( b P ) = 1 and τ A ( b Q ) = 0 for all semistandard Q ⊐ P . (c) ⟨ R α , R α ⟩≤ Π ( P ) .",
+   "proof": [
+    "Proof. Let ˇ W : V ν ⊗T ν ′ → V λ be the composition of the maps W ν ( i − 1) ,P i ⊗ 1, and W its restriction to V ν ⊗ V ν ′ . For A = ˜ R P and for A = W , and for semistandard tableaux Q , τ A ( b P ) = 1 , τ A ( b Q ) = 0 unless Q ⊑ P . (20.4) Indeed, A is the restriction of a composition ˇ A : V ν ⊗T ν ′ → V λ of the maps π ν ( i − 1) ,P i ⊗ 1 and of orthogonal projections. For a column-increasing tableau A of shape ν ′ , after the i -th of these maps the image of p ν ⊗ e A is the tensor product of a vector of T ν ( i ) , of weight i ′ ≤ i ϵ A i ′ , and of the e A i ′ with i ′ > i ; by ( 20.1 ) it vanishes unless this weight is at most ν + P ν ( i ) . Thus ⟨ ˇ A ( p ν ⊗ e A ) , p λ ⟩ is zero unless A ⪯ P , and it is 1 for A = P , by Lemma 20.12(a) . With Lemma 20.10(a) this proves ( 20.4 ), as the order ⊏ refines ⪯ . (a) By ( 20.4 ) , applied to every ν -dominant tableau of weight λ − ν , the matrix of the numbers τ A ( b P ′′ ), for A = ˜ R P ′ and the ν -dominant tableaux P ′ , P ′′ of weight λ − ν , is unitriangular. Thus the ˜ R P ′ are linearly independent, and by (Multiplicities) they form a P ′ z P ′ ˜ R P ′ ̸ = 0 basis of M λ . Those with P ′ ⊏ P lie in M ⊏ P , by ( 20.4 ) . Conversely, let A = P lie in M ⊏ P , and let P 0 be the largest of these tableaux, with respect to ⊏ , with z P 0 ̸ = 0. Then τ A ( b P 0 ) = z P 0 ̸ = 0, and hence P 0 ⊏ P . (b) By ( 20.4 ) the numbers τ A ( b P ) and τ A ( b Q ), Q ⊐ P , have the asserted values for A = ˜ R P , and hence also for A = R α . The difference of two maps with the asserted properties lies in M ⊏ P and is orthogonal to it; so it is zero. (c) By ( 20.4 ) , W − ˜ R P ∈M ⊏ P . Hence R α is also the component of W that is orthogonal to M ⊏ P , and ⟨ R α , R α ⟩≤⟨ W, W ⟩ . As the W µ,S W ∗ µ,S are scalars, ˇ W ˇ W ∗ is their product Π ( P ), and WW ∗ = ˇ W (1 ⊗ pr ν ′ ) ˇ W ∗ ≤ ˇ W ˇ W ∗ ."
+   ],
+   "deps": [
+    "20.10",
+    "20.12",
+    "20.14"
+   ]
+  },
+  "20.16": {
+   "title": "Theorem 20.16",
+   "statement": "Theorem 20.16 (The tensor product of two Weyl modules) . Let ν and ν ′ ̸ = 0 be shapes. α ∈A ( ν, ν ′ ) , of Definition 20.14 satisfy the hypotheses of The triples ( λ ( α ) , R α , π α ) , Proposition 20.6 , and hence form a weak Weyl filtration of V ν ⊗ V ν ′ ; moreover, in the notation of Proposition 20.6 and Lemma 20.13 : (a) Shapes. λ ( α ) ≤ ν + ν ′ and λ ( α ) 1 ≤ ν 1 + ν ′ 1 . The set A ( ν, ν ′ ) has at most dim V ν ′ elements. 127 (b) Norms. ∥ R α ∥ 2 = Π α ≤ Π ( α ) and ∥ R α ∥ 2 ≤ d ( ν ) .",
+   "proof": [
+    "Proof. For hypothesis (i), by Lemma 20.15(a) the R α with λ ( α ) = λ arise from the basis ( ˜ R P ) of M λ , in increasing order with respect to ⊏ , by the Gram–Schmidt process. Hence none is zero, and R α R ∗ α ′ = 0 for α ̸ = α ′ with λ ( α ) = λ ( α ′ ); for λ ( α ) ̸ = λ ( α ′ ) this holds by (Isotypic components) . The vectors that all R α annihilate form a subrepresentation on which all equivariant maps to spaces V λ vanish; so it is zero. Hypothesis (ii) holds as the lexicographic order refines the dominance order. For (iii), on V ν ⊗ V ν ′ the map pr λ ◦ π P = ˜ R P is the sum of R α , α = P , and of an element of M ⊏ P , a linear combination of the R α ′ with α ′ = P ′ ⊏ P and λ ( α ′ ) = λ ( α ); these satisfy α ′ > α in A ( ν, ν ′ ). (a) The weights of T ν ⊗T ν ′ = T ν + ν ′ are at most ν + ν ′ , by ( 20.1 ) . The elements of A ( ν, ν ′ ) are semistandard tableaux of shape ν ′ ; by (Characters) there are at most dim V ν ′ of them. (b) As R α R ∗ α = Π α , we have ∥ R α ∥ 2 = Π α = ⟨ R α , R α ⟩ ; and ⟨ R α , R α ⟩≤ Π ( α ) ≤ d ( ν ) by Lemma 20.15(c) and Lemma 20.13 ."
+   ],
+   "deps": [
+    "20.13",
+    "20.14",
+    "20.15",
+    "20.6"
+   ]
+  },
+  "21.1": {
+   "title": "Definition 21.1",
+   "statement": "Definition 21.1 (The maps π c , π α and R α ) . For 0 ≤ c ≤ r 0 let π c be the elementary natural map π c : ∧ g U ⊗∧ g U →∧ g − c U ⊗∧ g + c U, ξ ⊗ ξ ′ ↦ ( − 1) c ( g − c ) X ξ (1) ⊗ ( ξ (2) ∧ ξ ′ ) , where ξ ↦ P ξ (1) ⊗ ξ (2) is the comultiplication ∧ g →∧ g − c ⊗∧ c ; in particular π 0 is the identity. For α ∈A m , with the lengths c 1 ≥ c 2 ≥· · · of its columns (Definition 16.3 ) and 128 i ≤ m π c i : T mω g ⊗T mω g →T ν ( α ) , where π c i acts on the i -th c i = 0 for i > α 1 , let π α = N factors of the two copies, and let R α be the restriction of pr ν ( α ) ◦ π α to V m ⊗ V m .",
+   "proof": [
+    "(The source gives the argument in surrounding text.)"
+   ],
+   "deps": [
+    "16.3"
+   ],
+   "fixed": true
+  },
+  "21.2": {
+   "title": "Theorem 21.2",
+   "statement": "Theorem 21.2 (The tensor square of L m,g ) . (a) Filtration. The triples ( ν ( α ) , R α , π α ) , α ∈A m , satisfy the hypotheses of Proposition 20.6 . In particular they form a weak Weyl filtration of V m ⊗ V m , with distinct shapes ν ( α ) and pairwise orthogonal spaces I α = R ∗ α [ F ] α ◦ R α , α V ν ( α ) , and every bilinear form F on V m ( F ) is uniquely a sum P with the components [ F ] α = F ◦ R ∗ α /Π α . (b) Symmetry; the Cartan component. On V m ⊗ V m we have R α ( y ⊗ x ) = ( − 1) | α | R α ( x ⊗ y ) . We have I ∅ = V 2 m , and R ∅ is the orthogonal projection onto it. (c) The orbit of the highest weight vector. If 0 ̸ = y ∈ V m ( E ) and y ⊗ y ∈ V 2 m ( E ) , then y = z w m with z ∈ E and a vector w ̸ = 0 of ∧ g W E , for a saturated submodule W of rank g of U ; the saturated rank-one submodule L m,g ∩ Ey is ( ∧ g W ) ⊗ m . By (a) and (b) , a form F is symmetric if and only if [ F ] α = 0 for odd | α | . The decomposition of V m ⊗ V m into the representations V ν ( α ) , each with multiplicity one, is well known, as a case of the expansion of a product of two Schur functions of rectangular shape, and so is the distribution of the constituents between the symmetric and the exterior square (for arbitrary shapes see [ CL95 , Corollary 5.5]); Theorem 21.2 realizes the decomposition by the explicit maps R α . As a section of a line bundle on the product of two copies of the Grassmannian, a form u ◦ R α ̸ = 0 vanishes along the diagonal to order exactly | α | (Lemma 21.4(a) ); compare the filtrations by the order of vanishing in the slope method [ Bos96 , Sections 4.3 and 5.3]. Over C the first assertion of part (c) is a case of the theorem that the orbit of a highest weight vector, in projective space, is an intersection of quadrics [ Lic82 ].",
+   "proof": [
+    "Proof of Theorem 21.2 . Step 1: the hypotheses of Proposition 20.6 . Hypothesis (iii) holds by the definition of R α . For (i), the shapes ν ( α ) are distinct, by ( 16.1 ) ; so R α R ∗ α ′ = 0 for α ̸ = α ′ , by (Isotypic components) of Fact 20.2 . By Lemma 21.4(a) , σ α ̸ = 0; so R α ̸ = 0. The vectors that all R α annihilate form a representation. If it were not zero, it would contain, over C , a highest weight vector, hence some σ α , by Lemma 21.4(b) ; but ⟨ R α σ α , p ν ( α ) ⟩ = ∥ σ α ∥ 2 > 0. For (ii), let ν ( α ′ ) < ν ( α ). The first g coordinates of ν ( α ) add up to 2 gm −| α | ; so | α ′ | ≥| α | . If the two are equal, then ν ( α ′ ) is smaller than ν ( α ) in the lexicographic order, which refines the dominance order. In both cases α < α ′ . Step 2: the components. On I α the map R ∗ α R α /Π α is the identity, and the R α ′ with α ′ ̸ = α vanish; hence F = [ F ] α ◦ R α on I α for [ F ] α = F ◦ R ∗ α /Π α . This functional is unique, as R α maps I α onto V ν ( α ) ; so (a) is proved. Step 3: proof of (b) . By (a) and (Isotypic components) the equivariant maps V m ⊗ V m → V ν ( α ) are the multiples of R α ; so x ⊗ y ↦ R α ( y ⊗ x ) is a multiple of R α . By Lemma 21.4(a) the factor is ( − 1) | α | , as D c ( − w ) = ( − 1) c D c ( w ). The map π ∅ only permutes the 2 m factors; it is orthogonal and fixes every vector of V 2 m ⊆ V m ⊗ V m , which consists of symmetric tensors; so pr 2 mω g ◦ π ∅ = pr 2 mω g , and R ∅ is the restriction of pr 2 mω g . i η i ⊗ z i with 0 ̸ = η i ∈∧ g U E and linearly independent Step 4: proof of (c) . Write y = P z i ∈ ( ∧ g U E ) ⊗ ( m − 1) . The map π 1 , applied to the factors 1 and m +1 of ( ∧ g U E ) ⊗ 2 m , vanishes at the ξ 2 m with decomposable ξ , which span V 2 m ( E ). Therefore it vanishes at y ⊗ y , that is, π 1 ( η i ⊗ η i ′ ) = 0 for all i, i ′ . Let W E be the smallest subspace with η i ∈∧ g W E for all i . It exists, and it is spanned by the vectors P f ( η i (1) ) η i (2) , for the functionals f on ∧ g − 1 U E and the comultiplication ∧ g →∧ g − 1 ⊗∧ 1 . Applying f to the first factor of π 1 ( η i ⊗ η i ′ ), we obtain x ∧ η i ′ = 0 for all x ∈ W E . Thus every η i ′ is divisible by the exterior product of a basis of W E ; hence dim W E ≤ g , and dim W E = g as 0 ̸ = η i ′ ∈∧ g W E . 130 Hence y ∈∧ g W E ⊗ ( ∧ g U E ) ⊗ ( m − 1) ; as y is a symmetric tensor, y ∈ ( ∧ g W E ) ⊗ m . For W = U ∩ W E the submodule L m,g ∩ Ey is ( ∧ g W ) ⊗ m , by Lemma 15.11(b) ."
+   ],
+   "deps": [
+    "15.11",
+    "20.2",
+    "20.6",
+    "21.4"
+   ]
+  },
+  "21.3": {
+   "title": "Definition 21.3",
+   "statement": "Definition 21.3 (The affine chart; the tensors σ α ) . • Let σ α = R ∗ α p ν ( α ) ∈ V m ⊗ V m , α ∈A m . • For a matrix u = ( u ba ) g<b ≤ δ, a ≤ g , which has t entries, let γ u = 1 + P u ba ϵ ba , with the matrix units ϵ ba , and let ξ ( u ) = γ u e [ g ] be the exterior product of the vectors b u ba e b , a ≤ g ; the map u ↦ ξ ( u ) parametrizes the standard affine chart of e a + P the Grassmannian of subspaces of dimension g , in Plücker coordinates. • Let D c ( u ) be the minor of u on the rows g +1 , . . . , g + c and the columns g − c +1 , . . . , g , c D λ c − λ c +1 c for a partition λ with at most r 0 parts. with D 0 = 1, and let D λ = Q We have γ u γ w = γ u + w , and by (Irreducibility) of Fact 20.2 the ξ ( u ) m span V m ; so a vector y ∈ V m is determined by the polynomial ⟨ ξ ( u ) m , y ⟩ . The polynomial D λ is homogeneous of i ≤ m D c i . degree | λ | , and D α = Q",
+   "proof": [
+    "(The source gives the argument in surrounding text.)"
+   ],
+   "deps": [
+    "20.2"
+   ],
+   "fixed": true
+  },
+  "21.4": {
+   "title": "Lemma 21.4",
+   "statement": "Lemma 21.4 (The tensors σ α in the affine chart) . (a) ⟨ ξ ( u ) m ⊗ ξ ( u ′ ) m , σ α ⟩ = D α ( u ′ − u ) . (b) Every highest weight vector of V m ⊗ V m is a multiple of σ α for some α ∈A m .",
+   "proof": [
+    "Proof. The expressions in question are polynomials in the entries of the matrices; so we may assume that the matrices are real. Then ⟨ γx, y ⟩ = ⟨ x, γ T y ⟩ . (a) By the definitions of σ α and R α , and as p ν ( α ) ∈ V ν ( α ) , the left-hand side is Y ⟨ π α ( ξ ( u ) m ⊗ ξ ( u ′ ) m ) , p ν ( α ) ⟩ = i ≤ m ⟨ π c i ( ξ ( u ) ⊗ ξ ( u ′ )) , e [ g − c i ] ⊗ e [ g + c i ] ⟩ . 129 We show that the factor with c = c i is D c ( w ) for w = u ′ − u . We have ξ ( u ) = γ u e [ g ] and ξ ( u ′ ) = γ u ξ ( w ), the map π c commutes with γ u , and γ T u , which is upper unitriangular, fixes e [ g − c ] ⊗ e [ g + c ] ; so the factor is ⟨ π c ( e [ g ] ⊗ ξ ( w )) , e [ g − c ] ⊗ e [ g + c ] ⟩ . Only the term e [ g − c ] ⊗ e { g − c +1 ,...,g } of the comultiplication of e [ g ] contributes, and ⟨ e { g − c +1 ,...,g } ∧ ξ ( w ) , e [ g + c ] ⟩ is ( − 1) c ( g − c ) times the coordinate of ξ ( w ) at e [ g − c ] ∪{ g +1 ,...,g + c } , which is D c ( w ). The sign cancels that of π c . (b) Let σ ̸ = 0 be a highest weight vector of V m ⊗ V m , possibly complex, and Q ( u, u ′ ) = ⟨ ξ ( u ) m ⊗ ξ ( u ′ ) m , σ ⟩ , a polynomial of degree at most m in each entry, which determines σ . By (a) it suffices to show that Q is a multiple of D λ ( u ′ − u ) for some λ ∈A m . The transpose of a lower unitriangular matrix fixes σ . For γ w this gives Q ( u + w, u ′ + w ) = Q ( u, u ′ ); so Q = Q 0 ( u ′ − u ) for a polynomial Q 0 . For γ = diag ( γ 1 , γ 2 ), with blocks of sizes g and δ − g , we have γ ξ ( u ) = det ( γ 1 ) ξ ( γ 2 uγ − 1 1 ). For lower unitriangular blocks this shows that Q 0 is invariant under adding multiples of rows to later rows and of columns to earlier columns; and diagonal matrices γ multiply it by a character. The row and column operations preserve the D c . If D c ( w ) ̸ = 0 for all c , Gaussian elimination with pivots in the positions ( g + i, g + 1 − i ), i ≤ r 0 , transforms w into a matrix with entries d i ̸ = 0 in these positions and 0 elsewhere; then D c = ± d 1 · · · d c . These matrices form one orbit of the group of diagonal matrices; so on them Q 0 is a monomial i , with x ∈ C and a i ∈ Z . Hence, on a dense open set and with a r 0 +1 = 0, we have x Q d a i c c D a c − a c +1 . The D c are irreducible polynomials, of different degrees, and Q 0 is a Q 0 = ± x Q nonzero polynomial, as σ ̸ = 0; so x ̸ = 0, no exponent is negative, and Q 0 = ± x D λ for the partition λ = ( a 1 , . . . , a r 0 ). Every D c with c ≥ 1 has degree one in the entry w g +1 ,g , hence D λ has degree λ 1 in this entry; so λ 1 ≤ m ."
+   ],
+   "deps": []
+  },
+  "21.5": {
+   "title": "Fact 21.5",
+   "statement": "Fact 21.5 (The dual Cauchy identity; the hook-content formula [ Mac95 , I (4.3 ′ ) and I.3, Example 4]) . For a square matrix A and m ≥ 1 we have det (1 + A ) m = P λ dim V λ ′ ( C m ) Tr V λ ( A ) , the sum over the partitions λ , where λ ′ is the conjugate partition, V λ ( C d ) is the representation V λ of GL d ( C ) , which is 0 if λ has more than d parts, and V λ ( A ) is the map that A induces on V λ ( C d ) if A has order d . The number dim V λ ′ ( C m ) is the product of the ( m + r − j ) / hook ( r, j ) over the boxes ( r, j ) of λ , where r is the row, j the column and hook( r, j ) the hook length of the box. For a partition λ with at most r 0 parts let X λ = Hom ( V λ ( C g ) , V λ ( C δ − g )), with the inner product ⟨ Z, Z ′ ⟩ = Tr ( Z ′∗ Z ), and N λ ( m ) = dim V λ ′ ( C m ), which is zero if and only if λ 1 > m . A matrix u : C g → C δ − g induces an element V λ ( u ) of X λ .",
+   "proof": [
+    "(The source gives the argument in surrounding text.)"
+   ],
+   "deps": [],
+   "fixed": true
+  },
+  "21.6": {
+   "title": "Lemma 21.6",
+   "statement": "Lemma 21.6 (The norm and the dimension of V m in the affine chart) . Let λ run through the partitions with at most r 0 parts. λ 1 ≤ m X λ with (a) There is a linear isometry Ψ = (Ψ λ ) of V m into L X ⟨ ξ ( u ) m , y ⟩ = λ 1 ≤ m N λ ( m ) 1 / 2 ⟨ V λ ( u ) , Ψ λ y ⟩ . λ ⟨ V λ ( u ) , Z λ ⟩ for at most one family of (b) A polynomial in the entries of u is a sum P Z λ ∈ X λ . (c) For α ∈A m with e = | α | we have dim V ν ( α ) ≤ 2 t dim X α dim V m and dim X α ≤ b e . For parts (a) and (b) compare the Cauchy decomposition of the space of polynomials on matrices under U( g ) × U( δ − g ).",
+   "proof": [
+    "Proof. (a) We have ⟨ ξ ( u ) , ξ ( w ) ⟩ = det (1 + w ∗ u ) and Tr V λ ( w ∗ u ) = ⟨ V λ ( u ) , V λ ( w ) ⟩ ; for partitions with more than r 0 parts this trace is zero, as w ∗ u is a map C g → C δ − g → C g . Thus Fact 21.5 gives X ⟨ ξ ( u ) m , ξ ( w ) m ⟩ = λ N λ ( m ) ⟨ V λ ( u ) , V λ ( w ) ⟩ . Hence there is a linear isometry Ψ that maps ξ ( w ) m to ( N λ ( m ) 1 / 2 V λ ( w )) λ . (b) The X λ are irreducible and pairwise non-isomorphic representations of U( g ) × U( δ − g ), and the maps Z ↦⟨ V λ ( · ) , Z ⟩ to the polynomials are conjugate linear, equivariant and not λ X λ . zero; hence their sum is injective on L (c) By (b) , dim X α is at most the number of monomials of degree e in t variables, ( t + e − 1 which is ) ≤ b e . In ( 20.2 ) for the weight ( 16.1 ) the pairs of indices within [ g ] and e 131 within [ δ ] \\ [ g ] contribute the factor dim V α ( C g ) dim V α ( C δ − g ) = dim X α . Each of the t pairs ( g + 1 − i, g + i ′ ) contributes the factor 2 m − α i − α i ′ + i + i ′ − 1 ≤ 2 · m + i + i ′ − 1 , i + i ′ − 1 i + i ′ − 1 where the right-hand side is twice the corresponding factor of ( 20.2 ) for V m ."
+   ],
+   "deps": [
+    "21.5"
+   ]
+  },
+  "21.7": {
+   "title": "Proposition 21.7",
+   "statement": "Proposition 21.7 (The tensors σ α ) . For α ∈A m with e = | α | the tensor σ α has rank at most b e , and, with 0 0 = 1 , ∥ σ α ∥ 2 F ≤ b e min { 1 , ( δ 0 e/m ) e } , ∥ σ α ∥ 1 ≤ b e min { 1 , ( δ 0 e/m ) e/ 2 } .",
+   "proof": [
+    "Proof. By ( 21.1 ) the second bound follows from the first one and the bound for the rank. Step 1: the rank. Let Y ( i ) be the space of all y ∈ V m for which ⟨ ξ ( u ) m , y ⟩ is homogeneous ( t + i − 1 of degree i in the entries of u ; its dimension is at most the number ) of monomials i of degree i in t variables. These spaces are the common eigenspaces, for the action on V m , of the matrices diag (1 g , z δ − g ), | z | = 1, which map ξ ( u ) to ξ ( zu ); so V m is their sum. As D α ( u ′ − u ) is homogeneous of degree e in the entries of u and u ′ , we have σ α ∈ Y ⊗ Y for ( t + i − 1 i ≤ e ) = b e . i ≤ e Y ( i ) , by Lemma 21.4(a) ; and dim Y ≤ P i Y = L Step 2: ∥ σ α ∥ 2 F ≤ b e . By the expansion of the determinant of a sum, D c ( u ′ − u ) = P ± D ( u ) D ′ ( u ′ ), over the minors D of the submatrix on the rows and columns of D c , with the complementary minors D ′ . Distinct minors of u are, up to signs, the coordinates of ξ ( u ) at distinct e S . Thus X D c ( u ′ − u ) = ⟨ ξ ( u ) ⊗ ξ ( u ′ ) , τ c ⟩ , τ c = ± e S ⊗ e S ′ , i ≤ m τ c i and σ α have with two orthonormal families; so ∥ τ c ∥ ∞ = 1. By Lemma 21.4(a) , N the same inner products with all ξ ( u ) m ⊗ ξ ( u ′ ) m , which span V m ⊗ V m ; that is, σ α is the i ≤ m τ c i onto V m ⊗ V m . The operator norm ∥·∥ ∞ is multiplicative orthogonal projection of N for tensor products, and the orthogonal projection onto V m ⊗ V m , a tensor product of two orthogonal projections, does not increase it. Hence ∥ σ α ∥ ∞ ≤ 1, and ∥ σ α ∥ 2 F ≤ b e by Step 1 and ( 21.1 ). Step 3: the dependence on m . Let e ≥ 1, and let a = α 1 ≤ m and q = ( a + r 0 − 1) / ( m + r 0 − 1); as r 0 ≤ δ 0 and a ≤ e , we have q ≤ r 0 a/m ≤ δ 0 e/m . Let σ ′ ∈ V a ⊗ V a be the tensor σ α for a in place of m . Its polynomial ⟨ ξ ( u ) a ⊗ ξ ( u ′ ) a , σ ′ ⟩ is D α ( u ′ − u ), the same as that of σ α . λ,µ ⟨ V λ ( u ) ⊗ V µ ( u ′ ) , Z λµ ⟩ for unique By Lemma 21.6(a) , (b) , applied in both factors, it is P Z λµ ∈ X λ ⊗ X µ , which vanish unless | λ | + | µ | = e and λ 1 , µ 1 ≤ a ; and, with sums over the pairs ( λ, µ ) with λ 1 , µ 1 ≤ a , ∥ Z λµ ∥ 2 ∥ Z λµ ∥ 2 X F X F ∥ σ α ∥ 2 ∥ σ ′ ∥ 2 F = F = λ,µ λ,µ N λ ( m ) N µ ( m ) , N λ ( a ) N µ ( a ) . If λ has at most r 0 parts and λ 1 ≤ a , then by Fact 21.5 N λ ( m ) Y m + r − j N λ ( a ) = a + r − j ≥ q −| λ | , where the product is over the boxes ( r, j ) of λ ; the inequality holds because ( m + x ) / ( a + x ) does not increase with x , and 1 − a ≤ r − j ≤ r 0 − 1. Hence ∥ σ α ∥ 2 F ≤ q e ∥ σ ′ ∥ 2 F ≤ ( δ 0 e/m ) e b e , by Step 2 for σ ′ . 132"
+   ],
+   "deps": [
+    "21.4",
+    "21.5",
+    "21.6"
+   ]
+  },
+  "21.8": {
+   "title": "Lemma 21.8",
+   "statement": "Lemma 21.8 (Finite subsets of an orbit) . Let G be a compact group, X and X ′ irreducible unitary representations of G , A : X ⊗ X → X ′ an equivariant linear map, p ∈ X ′ a unit vector and σ = A ∗ p . There is a set N ⊆ G of at most ( dim X ′ ) 2 + 2( dim X ) 2 + 1 elements such that for all functionals u on X ′ and all y, y ′ ∈ X | u ( A ( y ⊗ y ′ )) | ≤ dim X ′ dim X ∥ σ ∥ 1 max γ ∈N | u ( γ p ) | · ∥ y ∥∥ y ′ ∥ . i s i a i ⊗ b i be a singular value decomposition. By Schur’s lemma the means",
+   "proof": [
+    "Proof. Let σ = P over γ ∈ G , with respect to the Haar probability measure, of the Hermitian operators X X ⟨· , γ p ⟩ γ p , i s i ⟨· , γa i ⟩ γa i , i s i ⟨· , γb i ⟩ γb i are scalars; their traces show that the first is 1 / dim X ′ and that each of the other two is ∥ σ ∥ 1 / dim X . The triples of Hermitian operators on X ′ , X and X form a real vector space of dimension ( dim X ′ ) 2 + 2( dim X ) 2 . By Carathéodory’s theorem the triple of the means is a convex combination, with coefficients x γ , of the triples for the γ in a set N as stated. The first mean, applied to A ( y ⊗ y ′ ), gives u ( A ( y ⊗ y ′ )) = dim X ′ X γ x γ u ( γ p ) ⟨ A ( y ⊗ y ′ ) , γ p ⟩ . i s i ⟨ y, γa i ⟩⟨ y ′ , γb i ⟩ . The other two means give As A ∗ is equivariant, ⟨ A ( y ⊗ y ′ ) , γ p ⟩ = P P γ,i x γ s i |⟨ y, γa i ⟩| 2 = ∥ y ∥ 2 ∥ σ ∥ 1 / dim X , and the same for y ′ and the b i . By the Cauchy– γ x γ |⟨ A ( y ⊗ y ′ ) , γ p ⟩| is at most ∥ y ∥∥ y ′ ∥∥ σ ∥ 1 / dim X , which proves the Schwarz inequality P assertion."
+   ],
+   "deps": []
+  },
+  "21.9": {
+   "title": "Lemma 21.9",
+   "statement": "Lemma 21.9 (Filtered spaces of forms on L ν ) . Let ν ̸ = 0 be a shape, let the triples ( λ ( α ) , R α , π α ) , α ∈A , satisfy the hypotheses of Proposition 20.6 for V ν ⊗ V ν , and let σ α = R ∗ α p λ ( α ) ; then Π α = ∥ σ α ∥ 2 F . Let ε α ≥∥ σ α ∥ 1 dim V λ ( α ) / dim V ν , ι α ( u ) = u ◦ R α , and let ϖ α be an O -linear projection of B = L ν ⊗ L ν onto the module B ≤ α of ( 20.3 ) . (a) The space of all bilinear forms on L ν,E , the set A , the lattices L λ ( α ) , the maps ι α and ϑ α ( u ) = 2 u ◦ R α ◦ ϖ α and the numbers ε α constitute a filtered space of forms on L ν . (b) Suppose that for every α there is a sign with R α ( y ⊗ x ) = ± R α ( x ⊗ y ) , and let A + be the set of all α with the sign + . The space of symmetric forms, the set A + , the lattices L λ ( α ) , the maps ι α and ϑ α ( u )( x, y ) = ( u ◦ R α ◦ ϖ α )( x ⊗ y + y ⊗ x ) and the numbers ε α , for α ∈A + , constitute a filtered space of forms on L ν . The sets Z α,v of Definition 19.4 can be chosen with at most 4 max { dim V ν , dim V λ ( α ) } 2 elements.",
+   "proof": [
+    "Proof. We verify conditions (i) to (iii) of Definition 19.4 . Let X = V ν ⊗ V ν , with the spaces α ′ ≤ α I α ′ of Proposition 20.6 ; as L ν is a direct summand of T ν ( U ), the I α and X ≤ α = L lattice B is that of ( 20.3 ) . Projections ϖ α exist, because B ≤ α is saturated in B ; they are the identity on X ≤ α ( E ). (i) By Proposition 20.6 the map R α sends I α bijectively onto V λ ( α ) and vanishes on the other I α ′ ; so ι α is injective, and every bilinear form is uniquely a sum of forms 133 u α ◦ R α . Such a sum vanishes on X ≤ α if and only if u α ′ = 0 for all α ′ ≤ α . In (b) the interchange of the two factors multiplies u ◦ R α by the sign of α ; so the symmetric forms are the sums over A + . (ii) By ( 20.3 ) , χ ◦ R α ◦ ϖ α is O -valued on B for χ ∈ L ∨ λ ( α ) ; so is ϑ α ( χ ). In (a) the form ϑ α ( u ) − 2 ι α ( u ) vanishes on X ≤ α . The same holds in (b) , as the interchange of the factors preserves the I α ′ , and ι α ( u ) is symmetric. In particular ϑ α ( u ) has the component 2 u at α , and ϑ α is injective. (iii) At a place v apply Lemma 21.8 to U( δ ) ( (Unitary group) of Fact 20.2 ), V ν , V λ ( α ) , R α and p λ ( α ) , and let Z α,v be the set of all γ p λ ( α ) with γ ∈N . These are unit flag vectors by (Independence of the place) of Remark 20.3 , and there are at most 4 max { dim V ν , dim V λ ( α ) } 2 of them."
+   ],
+   "deps": [
+    "20.2",
+    "20.6",
+    "21.8",
+    "19.4"
+   ]
+  },
+  "21.10": {
+   "title": "Definition 21.10",
+   "statement": "Definition 21.10 (The numbers b e , ε α , w α ) . In the situation of Definition 16.3 let t = t g , ( t + e b e = ) for e ≥ 0, as in Section 21.2 , and e ∗ = 4 t + 8. For α ∈A m with e = | α | let t ε α ≃ 2 t b 2 (0 0 = 1) . (21.2) e min { 1 , ( δ 0 e/m ) e/ 2 } If m = 2 j , let w α = ε α for | α | < e ∗ , and w α = (3 j ) t ε α for | α | ≥ e ∗ . The ε α with even | α | satisfy condition (iii) of Definition 19.4 for the lattices L ν ( α ) (Proposi- tion 21.13 ), and the w α are the coefficients in (Improvement) of Proposition 17.9 .",
+   "proof": [
+    "(The source gives the argument in surrounding text.)"
+   ],
+   "deps": [
+    "16.3",
+    "19.4",
+    "17.9"
+   ],
+   "fixed": true
+  },
+  "21.11": {
+   "title": "Lemma 21.11",
+   "statement": "Lemma 21.11 (Sums of the numbers w α ) . If m = 2 j ≥ 2 δ 2 , the numbers w α of Defini- tion 21.10 satisfy ( 16.5 ) .",
+   "proof": [
+    "Proof. Let e ≥ 2 and t = t g ≤ 1 4 δ 2 ; so m ≥ 2 4 t . A partition α ∈P j with | α | = e has at most t parts and is determined by its parts other than the first; so there are at most (1 + e ) t − 1 such partitions. As b e ≤ (1 + e ) t , it follows that X x e = 2 t +2 (1 + e ) 3 t − 1 . | α | = e ε α ≤ x e min { 1 , ( δ 0 e/m ) e/ 2 } , • Let e ≤ m 1 / 4 . Then ( δ 0 e/m ) e/ 2 ≤ δ e/ 2 m − 3 e/ 8 , and x e δ e/ 2 ≤ exp ( δ 2 e ), because 0 0 ln x e ≤ 0 . 35 e ( t +2)+0 . 55 e (3 t − 1) ≤ (2 t + 1 5 ) e , where 2 t ≤ 1 2 δ 2 and 1 2 δ 2 . 5 + 1 2 ln δ 0 ≤ 1 For e ≥ e ∗ = 4 t + 8 we have (3 j ) t = ( 3 2 ) t m t ≤ m t +1 ≤ m e/ 4 , as ( 3 2 ) t ≤ 2 4 t ≤ m . Hence the sum of the w α with | α | = e is at most exp( δ 2 e ) m − e/ 8 , for e < e ∗ and for e ≥ e ∗ . • In general, e ≤ δ 0 m and 1 + δ 0 m ≤ m 2 ; so the sum of the w α with | α | = e is at most (3 j ) t x e ≤ 4 · 3 t m 7 t − 2 ≤ m 7 t − 1 ≤ m 2 δ 2 ."
+   ],
+   "deps": []
+  },
+  "21.12": {
+   "title": "Convention 21.12",
+   "statement": "Convention 21.12 (Notation for symmetric forms on L m,g ) . Let 0 < g < δ , m ≥ 1, t = t g and Σ = L m,g , with the metric T and the norming sets P . The set A m is ordered as in Section 21.1 ; A + m is the set of all α ∈A m with | α | even. • Forms. Let S be the space of symmetric forms on Σ E , S v that on Σ v , and ∥ F ∥ v = min { x : ± F ≤ x T v } . 134 • The lattices Σ α . For α ∈A + m let Σ α = L ν ( α ) , with the metric T α and the norming sets P α ; the maps ι α and ϑ α are those of Lemma 21.9(b) , for the maps R α of Definition 21.1 . • Orders of vanishing. Let S e be the space of all F ∈S with [ F ] α = 0 for | α | < e , and | α | <e ∗ [ X ] α ◦ R α , a projection of S with kernel S e ∗ , for the number e ∗ of pr ∗ X = P Definition 21.10 . • Even number of columns. If m = 2 j , let Σ ′ = L j,g , with the metric T ′ , the norming sets P ′ and the norms ∥·∥ ′ v ; then Σ ⊆ Σ ′ ⊗ Σ ′ . For a functional u on Σ E let ι 0 ( u ) = u ◦ R ′ ∅ , where R ′ ∅ is the orthogonal projection of Σ ′ E ⊗ Σ ′ E onto Σ E . The first element of A + m is the empty partition, the only one with | α | < 2, and the α with | α | ≥ e ∗ form a final segment. Thus, in the notation of Definition 19.4 , S 2 = S > ∅ , and S e ∗ is S ≥ α for the first α of this segment, or 0 if there is none.",
+   "proof": [
+    "(The source gives the argument in surrounding text.)"
+   ],
+   "deps": [
+    "19.4",
+    "21.1",
+    "21.10",
+    "21.9"
+   ],
+   "fixed": true
+  },
+  "21.13": {
+   "title": "Proposition 21.13",
+   "statement": "Proposition 21.13 (Symmetric forms on L m,g ) . In the notation of Convention 21.12 there is a number n Z with log n Z = O ( δ 2 log( δm )) such that the following holds. (Filtration) The space S , the set A + m , the lattices Σ α , the maps ι α and ϑ α and the numbers ε α of ( 21.2 ) constitute a filtered space of forms on Σ , with sets Z α,v of at most n Z elements. (Flag vectors) A form F ∈S lies in S 2 if and only if F ( p , p ) = 0 for all flag vectors p over E ; for every v , this holds if and only if F v ( p , p ) = 0 for all p ∈ P v . If 0 ̸ = y ∈ Σ E and R α ( y ⊗ y ) = 0 for all α ̸ = ∅ in A + m , then y is a flag vector over E . (Projection) For every v there is a set Z (2) v of at most n Z pairs of unit vectors of Σ v ⊗ C with ∥ pr ∗ X ∥ v ≤ 2 O ( δ 2 ) max ( z,z ′ ) ∈ Z (2) v | X ( z, z ′ ) | for all X ∈S v . (Even number of columns) Let m = 2 j . Then Σ is a saturated submodule of Σ ′ ⊗ Σ ′ that consists of symmetric tensors, and P v = { p ′ ⊗ p ′ : p ′ ∈ P ′ v } . For a functional u on Σ E and the flag vectors p ′ of Σ ′ we have ι 0 ( u )( p ′ , p ′ ) = u ( p ′ ⊗ p ′ ) . For every v there is a set Z v ⊆ P v of at most n Z elements such that ( u ∈ Σ ∗ (21.3) ∥ u ∥ P ≤∥ ι 0 ( u ) ∥ ′ v ≤ 2 t max z ∈ Z v | u ( z ) | v ) . The algorithms do not compute the sets Z α,v , Z (2) v and Z v ; they test inequalities between forms.",
+   "proof": [
+    "Proof. Step 1: (Filtration) . The hypotheses of Lemma 21.9(b) on the maps R α hold, with A + = A + m , by Theorem 21.2(a) , (b) . By Proposition 21.7 and Lemma 21.6(c) , with e = | α | , ∥ σ α ∥ 1 dim V ν ( α ) / dim V m ≤ b e min { 1 , ( δ 0 e/m ) e/ 2 } · 2 t b e ≤ ε α . Step 2: (Flag vectors) . For even | α | the condition | α | < 2 means α = ∅ . Hence F ∈S 2 if and only if F vanishes on I ∅ = V 2 m , which is spanned by the p ⊗ p , over E and, at every place, over C . Under the hypothesis of the last assertion we have R α ( y ⊗ y ) = 0 for all α ̸ = ∅ in A m , by Theorem 21.2(b) ; so y ⊗ y ∈ V 2 m ( E ), and Theorem 21.2(c) shows that y is a flag vector. i s i a i ⊗ b i Step 3: (Projection) . Let N α be the set N in the proof of Lemma 21.9 , and σ α = P a singular value decomposition. Let Z (2) v consist of the pairs ( γa i , γb i ) for the α ∈A + m 135 with | α | < e ∗ , the γ ∈N α and all i , and let B 0 be the maximum of the | X ( γa i , γb i ) | . As R α ′ ( γ ⊗ γ ) σ α = γR α ′ R ∗ α p ν ( α ) is Π α γ p ν ( α ) for α ′ = α and 0 otherwise, we have X ) | ≤ Π α | [ X ] α ( γ p ν ( α ) ) | = | X ( ( γ ⊗ γ ) σ α i s i | X ( γa i , γb i ) | ≤∥ σ α ∥ 1 B 0 . By Lemma 21.8 and Lemma 21.6(c) , and as ∥ σ α ∥ 2 1 ≤ b e ∥ σ α ∥ 2 F = b e Π α for e = | α | , ∥ [ X ] α ◦ R α ∥ v ≤ 2 t b e ∥ σ α ∥ 1 max γ | [ X ] α ( γ p ν ( α ) ) | ≤ 2 t b e ∥ σ α ∥ 2 1 Π − 1 e B 0 . α B 0 ≤ 2 t b 2 There are at most 2 e ∗ partitions α with e = | α | < e ∗ , and b e ≤ 2 t + e ∗ ; as t ≤ 1 4 δ 2 and e ∗ = O ( δ 2 ), the sum over them is at most 2 O ( δ 2 ) B 0 . Step 4: (Even number of columns) . The first assertions are Lemma 15.11(a) ; a unit flag vector of Σ is z p ′ ⊗ p ′ with | z | = 1, and z has a square root. As R ′ ∅ is the identity on V 2 j , the map ι 0 is injective, and ι 0 ( u )( p ′ , p ′ ) = u ( p ′ ⊗ p ′ ). A real symmetric form F satisfies | F ( x, x ) | ≤∥ F ∥ ′ v T ′ v ( x, ¯ x ) for complex x ; this is the first inequality of ( 21.3 ) . The second is Lemma 21.8 for the map R ∅ with j in place of m and the set Z v of all γ p 2 jω g , γ ∈N ; here ∥ σ ∅ ∥ 1 ≤ b 0 = 1, and dim V 2 j ≤ 2 t dim V j by Lemma 21.6(c) for α = ∅ , as dim X ∅ = 1. Step 5: the numbers of elements. By (Dimension) of Fact 20.2 all representations that occur have dimension at most (1 + 2 m ) δ 2 / 2 ; so the sets N have ( δm ) O ( δ 2 ) elements, and Z (2) v has at most 2 e ∗ dim V m times as many."
+   ],
+   "deps": [
+    "15.11",
+    "20.2",
+    "21.12",
+    "21.2",
+    "21.6",
+    "21.7",
+    "21.8",
+    "21.9"
+   ]
+  },
+  "21.14": {
+   "title": "Proposition 21.14",
+   "statement": "Proposition 21.14 (The square-root step on the L ν ) . There is an absolute constant C z for which (Square root) of Proposition 17.9 holds, with the shapes λ = λ ( α ) , α ∈A ( ν, ν ) , of Definition 20.14 .",
+   "proof": [
+    "Proof. Let ν be a shape with l ≥ 1 columns; the notation is that of Definition 20.14 and Lemma 20.13 , for ν ′ = ν . By Theorem 20.16(a) , λ ( α ) ≤ 2 ν and λ ( α ) 1 ≤ 2 l . Step 1: the form F . The hypotheses of Lemma 21.9(a) on the maps R α hold by Theorem 20.16 . By ( 21.1 ) and Theorem 20.16(b) , ∥ σ α ∥ 1 ≤ ( dim V ν ) 1 / 2 Π 1 / 2 α ≤ ( dim V ν ) 1 / 2 Π ( α ) 1 / 2 ; so the numbers ε α = dim V λ ( α ) ( dim V ν ) − 1 / 2 Π ( α ) 1 / 2 satisfy the hypothesis of Lemma 21.9 . Let m Z = 4 (1 + 2 l ) δ 2 , which bounds the numbers of elements of the sets Z α,v , by (Dimension) . For majorized forms with the bounds s α ≤ e Ω on the L λ ( α ) let X ϱ α ≃ Θ 0 ( N, m Z ) ε α s 1 / 2 α , X ≃ 16 s = 5 α ϱ α , 4 X rk L ν . 5 Corollary 19.6 yields an integral form F with 3 4 X T ≤ F ≤ 4 X T , and ( F, sT, s ) is a majorized form, by Lemma 17.2(d) . Moreover 3 5 s T = 3 4 X rk ( L ν ) T ≤ rk ( L ν ) F ≤ s T , which implies the first part of ( 17.2 ). Step 2: ln Π ( α ) ≤ δ 2 ln (1+ l ) . If l > δ , the first bound of Lemma 20.13 gives Π ( α ) ≤ d ( ν ) ≤ (2 l ) δ 2 / 2 ≤ (1 + l ) δ 2 , by (Dimension) . If l ≤ δ , the second bound, with min { c i , δ − c i } ≤ 1 2 δ , gives ln Π ( α ) ≤ 1 2 (1 + ln δ ) δ l ≤ δ 2 ln (1 + l ), because l/ ln (1 + l ) increases with l , and 1 + ln δ ≤ 2 ln(1 + δ ), as e δ ≤ (1 + δ ) 2 . Step 3: the bound. We have s ≤ 2 9 # A ( ν, ν ) rk ( L ν ) Θ 0 ( N, m Z ) max α ε α · e Ω / 2 . Here # A ( ν, ν ) and rk L ν are at most (1 + l ) δ 2 / 2 (Theorem 20.16(a) , (Dimension) ), and ε α ≤ (1+2 l ) δ 2 / 2 Π ( α ) 1 / 2 ≤ (1+ l ) 2 δ 2 by Step 2, as 1+2 l ≤ (1+ l ) 2 . Finally Θ 0 ( N, m Z ) 2 / Θ 0 ( N ) 2 = ln (2 Nm Z ) / ln (2 N 2 ) ≤ 1 + 2 ln m Z , as ln (2 N 2 ) ≥ 1 2 . Hence ln s − 1 2 Ω − ϑ 0 is at most an absolute constant times δ 2 ln(1 + l ). 136"
+   ],
+   "deps": [
+    "17.2",
+    "19.6",
+    "20.13",
+    "20.14",
+    "20.16",
+    "21.9",
+    "17.9"
+   ]
+  },
+  "22.1": {
+   "title": "Lemma 22.1",
+   "statement": "Lemma 22.1 (Rounding of the parameter t ) . Let r ≥ 1 be a power of two, let the coordinates of t ∈ E in the basis ( θ j ) have absolute value at most 1 2 , and let ˜ t arise by rounding them to nearest multiples of 2 − 4 / ( Nr ) . Then g = g r,t and ˜ g = g r, ˜ t satisfy 2 3 g ≤ ˜ g ≤ 3 2 g , and ( r, ˜ t ) has O ( N log(2 Nr )) bits. ≤ 2",
+   "proof": [
+    "Proof. Each of the N coordinates changes by at most 2 − 5 / ( Nr ), and | θ j,v | (Lemma 15.2(a) ); hence x = r ( t v − ˜ t v ) has | x | ≤ 2 − 4 . With y 1 = r 1 / 2 ( z 1 − t v z 2 ) and y 2 = r − 1 / 2 z 2 we have g v = y 2 1 + y 2 2 and ˜ g v = ( y 1 + xy 2 ) 2 + y 2 2 ; therefore ± ( ˜ g v − g v ) ≤ ( | x | + x 2 ) g v ≤ 1 8 g v . The coordinates of ˜ t lie in [ − 1 , 1] and are multiples of the power of two 2 − 4 / ( Nr )."
+   ],
+   "deps": [
+    "15.2"
+   ]
+  },
+  "22.2": {
+   "title": "Definition 22.2",
+   "statement": "Definition 22.2 (Parameters of the improvement procedure) . For D ≥ 4 let ∆= 2 δ 2 N log D and Θ ≃ ∆ C Θ , and let r = Θ 11 , e 2 κ = Θ 4 , e c Q = Θ 22 . The absolute constant C Θ is chosen so large that the finitely many lower bounds for Θ that are used in this section hold. These bounds include Θ ≥ 2 δ 2 a 0 , and each of them follows from an inequality Θ 1 / 8 ≥ c ∆ c with a constant c that is fixed before C Θ . The order in which the constants are chosen is given in Remark 23.7 . As log ∆= O (log 2 N + δ 2 + log log D ), (22.1) c Q = 22 ln Θ = O (log 2 N + δ 2 + log log D ) .",
+   "proof": [
+    "(The source gives the argument in surrounding text.)"
+   ],
+   "deps": [],
+   "fixed": true
+  },
+  "22.3": {
+   "title": "Convention 22.3",
+   "statement": "Convention 22.3 (Notation for the improvement procedure) . In this section 0 < g < δ and 4 ≤ m = 2 j ≤ D , with the notation of Convention 21.12 and Proposition 21.13 ; in particular Σ = L m,g and Σ ′ = L j,g . The number t of Convention 21.12 is written t g ; the letter t denotes an element of E , and λ a positive number. As log n Z = O ( δ 2 log ( δm )) and rk Σ ≤ ( m + 1) t g ≤ (3 j ) t g , by (Dimension) of Fact 20.2 , the numbers a 0 , Θ 0 ( N, n Z ), log ( Nn Z ) and log rk Σ are at most c ∆ c for an absolute constant c . 137",
+   "proof": [
+    "(The source gives the argument in surrounding text.)"
+   ],
+   "deps": [
+    "20.2",
+    "21.12",
+    "21.13"
+   ],
+   "fixed": true
+  },
+  "22.4": {
+   "title": "Theorem 22.4",
+   "statement": "Theorem 22.4 (Properties of the improvement procedure) . Property (Improvement) of Proposition 17.9 holds, with the number c Q of Definition 22.2 . In every execution of the improvement procedure (Construction 22.16 ) there are at most 2 + max { 0 , Ω in − Ω sum } improvement steps (Construction 22.10 ) , where Ω in is the logarithm of the bound of the given form on L m,g ; and the rank-two oracle is called on lattices ( O 2 , g r,t ) of O ( N ( N + c Q ) ) bits and the number κ of Definition 22.2 , where r and κ depend on N , δ and D only. For Ω sum > 2 m d U ( g ) no saturated submodule W of rank g of U satisfies 2 m deg W ≥ Ω sum . Hence, if 2 m d U ( g ) is at least the natural logarithm of the left-hand side of ( 17.3 ) for some majorized forms on the Σ α , α ∈P j , the infimum of the logarithms of the bounds of the majorized forms on Σ lies between 2 m d U ( g ) and 2 m d U ( g ) + c Q + O (1) (see Remark 17.10 ). Informal outline of the proof. The case N = 1, δ = 2 is described in Examples 18.4 and 18.5 . Let a majorized form on Σ with the bound s = Θ 22 e Ω , Ω > Ω sum , be given. An improvement step yields one with the bound Θ − 2 s , or a saturated submodule W with 2 m deg W ≥ Ω; it is repeated until Ω ≤ Ω sum . The improvement step depends on three statements, for the numbers I , λ , k of Proposition 22.6 and k ′ ≤ k of Section 22.4 ; in this outline the order of magnitude of a form or a functional is that of its values at the unit flag vectors. (Vanishing at flag vectors) By randomized roundings one computes an O -valued form q that vanishes at all flag vectors, and an O -valued functional χ whose values at the real unit flag vectors are of the order of I . The form K = q + χ 2 / k 2 is a metric of order of magnitude λ , up to a factor Θ, and the saturated rank-one submodules of Σ of positive degree with respect to K are spanned by flag vectors (Proposition 22.6 ). (Pull-back) Let ξ be an O -valued functional and f = ( ξ, χ ) : Σ →O 2 . If h is an integral form on O 2 with h ◦ f ≥ χ 2 / k 2 , then q + h ◦ f is an integral form; and a saturated rank- one submodule of O 2 of large degree yields a linear equation for all saturated rank-one submodules of Σ of large degree that are spanned by flag vectors (Proposition 22.8 ). (Rank-one submodules of large degree) If no saturated rank-one submodule of Σ has posi- tive degree with respect to H ′ = q + 2 χ 2 / k ′ 2 ≥ K , then for a random ξ the lattice ( O 2 , g ξ ) of Definition 22.7 has a saturated rank-one submodule of large degree only with small probability (Lemma 22.9 ). The integral form q + χ 2 has order of magnitude I 2 ≫ s . For random ξ the rank-two oracle returns a form h for which q + h ◦ f yields a majorized form with the bound Θ − 2 s , or a saturated rank-one submodule of O 2 of large degree. If no saturated rank-one submodule of Σ has positive degree with respect to H ′ , a form is returned with probability at least 1 2 , by (Rank-one submodules of large degree) (Lemma 22.14 ). Otherwise a saturated rank-one submodule of Σ of positive degree with respect to H ′ is spanned by a flag vector, by (Vanishing at flag vectors) ; as q vanishes there, its degree with respect to T is large; and by (Pull-back) the submodules of O 2 that are returned yield equations that determine it, and with it a saturated submodule W . The number λ is determined by the errors of the randomized roundings on the Σ α , which are bounded by means of ( 17.3 ) ; the number I is larger than the error of the randomized rounding that yields χ , which is of the order of s 1 / 2 ; and the probability that O 2 has a saturated rank-one submodule of degree at least κ is small if e 2 κ is large compared with ( N 2 r ) 1 / 3 : λ ≈ Θ e Ω , I = r Θ λ 1 / 2 ≈ Θ 12 . 5 e Ω / 2 ≫ s 1 / 2 , e 2 κ = Θ 4 ≫ ( N 2 r ) 1 / 3 . 138 Here k = r Θ; the metric of O 2 is r ( z 1 − tz 2 ) 2 + z 2 2 /r , where ξ − tχ is of the order of Θ λ 1 / 2 , so that both terms of the pull-back of the metric are of the order of r Θ 2 λ ; and the new bound is of the order of a 0 e 2 κ r Θ 2 λ ≈ a 0 Θ 18 e Ω ≪ s .",
+   "proof": [
+    "Proof of Theorem 22.4 . In an improvement step e Ω = Θ − 22 s > e Ω sum ; so ( 17.3 ) holds for Ω, and by Proposition 22.11 a saturated submodule that is returned has 2 m deg W ≥ Ω > Ω sum . A majorized form that is returned at the end is computed by Lemma 17.4 , and has s ≤ Θ 22 e Ω sum , that is, ln s ≤ Ω sum + c Q . With ( 22.1 ) this proves (Improvement) , for the numbers w α of Definition 21.10 , which satisfy ( 16.5 ) if m ≥ 2 δ 2 , by Lemma 21.11 . The majorized form that Lemma 17.4 computes in the first part of Construction 22.16 has ln s ≤ Ω in + 3, and every improvement step that returns a majorized form decreases ln s by 2 ln Θ ≥ 1. Before the k -th improvement step the number ln s is greater than Ω sum + c Q ≥ Ω sum + 3; so k − 1 < Ω in − Ω sum , which bounds the number of improvement steps. The rank-two oracle is called on the lattices ( O 2 , g r, ˜ t ). The coordinates of ˜ t lie in [ − 1 , 1] and are multiples of 2 − 4 / ( Nr ) (proof of Lemma 22.1 ); hence 2 4 Nr ˜ t ∈O , the entries r , − r ˜ t 143 and r ˜ t 2 + 1 /r of the Gram matrix lie in (2 4 Nr ) − 2 O , and by ( C.1 ) they have O ( N log (2 Nr )) bits, where ln r = 1 2 c Q . The two fractional ideals O in the encoding of such a lattice (Definition C.2 ) have O ( N 2 ) bits, and e 2 κ = Θ 4 has O ( c Q ) bits."
+   ],
+   "deps": [
+    "17.4",
+    "21.10",
+    "21.11",
+    "22.1",
+    "22.10",
+    "22.11",
+    "22.14",
+    "22.16",
+    "22.2",
+    "22.6",
+    "22.7",
+    "22.8",
+    "22.9",
+    "C.2",
+    "17.9"
+   ]
+  },
+  "22.5": {
+   "title": "Definition 22.5",
+   "statement": "Definition 22.5 (Input of an improvement step) . An input of an improvement step consists of a majorized form ( ϕ, G Σ , s ) on Σ whose bound s is a power of two, and of majorized forms ( ϕ α , G α , s α ) on the Σ α , α ∈P j , such that the numbers Ω α = ln s α satisfy ( 17.3 ) for Ω sum = Ω, where e Ω = Θ − 22 s .",
+   "proof": [
+    "(The source gives the argument in surrounding text.)"
+   ],
+   "deps": [],
+   "fixed": true
+  },
+  "22.6": {
+   "title": "Proposition 22.6",
+   "statement": "Proposition 22.6 (A form that vanishes at the flag vectors) . Let an input of an improvement step be given (Definition 22.5 ) . Let λ > 0 be the number with λ 1 / 2 ≃ (Θe Ω ) 1 / 2 , and let I = r Θ λ 1 / 2 and k = r Θ ; then Θ e Ω ≤ λ ≤ 16 Θ e Ω . One computes (Convention 17.8 ) an O -valued symmetric form q on Σ , a functional χ ∈ Σ ∨ and a metric G on Σ such that K = q + χ 2 / k 2 is a metric and the following holds. 5 (a) We have q ( p , p ) = 0 for all flag vectors p over E . Moreover ∥ χ v ∥ P ≤ 4 I , and | χ v ( p ) | ≥ 3 4 I for real p ∈ P v . (b) ( G, Θ λ ) satisfies ( 17.1 ) for K . (c) If a saturated rank-one submodule c y 0 of Σ , with a fractional ideal c and y 0 ∈ Σ E , has positive degree with respect to K , then R α ( y 0 ⊗ y 0 ) = 0 for all α ∈P j . By (Flag vectors) of Proposition 21.13 the vector y 0 in (c) is a flag vector over E ; so q vanishes on the saturated rank-one submodules of positive degree with respect to K . The proof is in Section 22.6 . In Definition 22.7 , Proposition 22.8 , and Lemma 22.9 and in Section 22.7 , Σ is any finitely generated torsion-free O -module.",
+   "proof": [
+    "Proof of Proposition 22.6 . Let λ 0 = 2 − 4 λ/ rk Σ, and for α ∈P j let ϱ α ≃ Θ 1 / 2 ε α s 1 / 2 α . 1 Step 1: the functional χ . We have s 1 / 2 = Θ 11 e Ω / 2 and I ≥ Θ 12 . 5 e Ω / 2 ; hence 4 I ≥ 2 t g Θ 0 ( N, n Z ) s 1 / 2 . Therefore Proposition 19.3 applies to the majorized form on Σ, the functional Iψ 0 , ι = ι 0 , A = T ′ , ε ι = 2 t g and ϱ = 1 4 I ; ( 19.3 ) is the second inequality of ( 21.3 ) . It yields a χ with ± ι 0 ( χ − Iψ 0 ) ≤ 1 4 I T ′ , and the assertions on χ are those of Lemma 22.17 for ψ = χ/I . Step 2: the errors of the randomized roundings. By ( 17.3 ) for Ωand Definition 21.10 , the sum of the ε α s 1 / 2 α over | α | < e ∗ is at most e Ω , and that over | α | ≥ e ∗ is at most (3 j ) − t g e Ω . As ϱ α ≤ 4 Θ 1 / 2 ε α s 1 / 2 α , X X 2 2 | α | <e ∗ ϱ α ≤ 8 Θ 1 / 2 e Ω ≤ 2 − 4 λ, | α |≥ e ∗ ϱ α ≤ (3 j ) − t g 2 − 4 λ ≤ λ 0 , the sums over α ∈P j ; so ϱ α ≤ 2 − 5 λ for all α , and ϱ α ≤ λ 0 if | α | ≥ e ∗ . Moreover ϱ α ≥ Θ 0 ( N, n Z ) ε α s 1 / 2 α . Step 3: the form q . By Lemma 22.17 , λ ( Q ψ − ψ 2 ) ∈S 2 . Therefore Lemma 19.5 , for this form and the α ∈P j with | α | < e ∗ , which form an interval of A + m that contains (2), yields an O -valued F ∈S 2 and an X with ∥ X ∥ v ≤ 2 − 4 λ and F − λ ( Q ψ − ψ 2 ) − X ∈S e ∗ . Let Ψ = λψ 2 = χ 2 / k 2 and K 0 = λQ ψ + X ; so F + Ψ − K 0 ∈S e ∗ and ( 9 16 − 1 16 ) λT ≤ K 0 ≤ ( 25 16 ) λT . Hence Proposition 22.19 applies. It yields q = F ′ ∈ F + S e ∗ ⊆S 2 , which 16 + 1 vanishes at all flag vectors by (Flag vectors) ; the metric K = q + χ 2 / k 2 , with K ≥ λ 0 T and K − K 0 ∈S e ∗ ; and a metric G as in (b) . Step 4: rank-one submodules of positive degree. Let c y 0 have positive degree with respect to K ; that is, Nm ( c ) 2 Q v K v ( y 0 , y 0 ) < 1. By the product formula, in the form ( 10.1 ) (Liouville’s inequality), an element of c − 4 whose absolute value at every v is at most K v ( y 0 , y 0 ) 2 is zero. 146 Suppose that (c) does not hold, and let α be the last element of A m with z = R α ( y 0 ⊗ y 0 ) ̸ = 0; so α ̸ = ∅ , and | α | is even by Theorem 21.2(b) ; hence α ∈P j . By the choice of α , c 2 y 0 ⊗ y 0 ⊆ B ≤ α for B = Σ ⊗ Σ; thus c 2 z ⊆ Σ α by ( 20.3 ) . As ϕ α is O -valued and totally positive definite, ϕ α ( z, z ) is a totally positive element of c − 4 . Let v ∈ V , and x = ϕ α,v ( · , z ). By condition (iii) of Definition 19.4 , the Cauchy–Schwarz inequality and Lemma 17.2(a) , ϕ α,v ( z, z ) = ι α ( x )( y 0 , y 0 ) ≤ ε α ∥ x ∥ P T v ( y 0 , y 0 ) ≤ ε α s 1 / 2 α ϕ α,v ( z, z ) 1 / 2 T v ( y 0 , y 0 ) , hence ϕ α,v ( z, z ) 1 / 2 ≤ ϱ α T v ( y 0 , y 0 ). It remains to show that ϱ α T v ( y 0 , y 0 ) ≤ K v ( y 0 , y 0 ) for all v ; then ϕ α ( z, z ) = 0, a contradiction. • Let | α | ≥ e ∗ . Then ϱ α T ≤ λ 0 T ≤ K . • Let | α | < e ∗ . Then R α ′ ( y 0 ⊗ y 0 ) = 0 for | α ′ | ≥ e ∗ , by the choice of α , as A m is ordered by increasing | α | ; so the forms in S e ∗ vanish at ( y 0 , y 0 ). Hence K v ( y 0 , y 0 ) = K 0 ,v ( y 0 , y 0 ) ≥ 1 2 λT v ( y 0 , y 0 ) ≥ ϱ α T v ( y 0 , y 0 )."
+   ],
+   "deps": [
+    "17.2",
+    "19.4",
+    "21.10",
+    "21.13",
+    "21.2",
+    "22.17",
+    "22.19",
+    "22.5",
+    "22.7",
+    "22.8",
+    "22.9",
+    "17.8",
+    "19.3",
+    "19.5"
+   ]
+  },
+  "22.7": {
+   "title": "Definition 22.7",
+   "statement": "Definition 22.7 (The distribution D and the metrics g ξ ) . Let (Σ , q, χ, k , r, Φ ′ ) be a tuple with the following properties. The form q on Σ is symmetric and O -valued, χ ̸ = 0 is an O -valued functional, with kernel Γ, and k ≥ 1 is a rational number such that K = q + χ 2 / k 2 is positive definite at every place. The number r ≥ 2 is a power of two, and Φ ′ is a metric on Σ, defined over E , with P v Tr (Φ ′− 1 v K v ) ≤ 2 − 7 , such that the vector u ∈ Σ E with χ ( u ) = 1 that is Φ ′ -orthogonal to Γ has Φ ′ v ( u, u ) ≤ 2 7 N for all v . Let √ Φ = Φ ′ + (2 8 N − Φ ′ ( u, u )) χ 2 , D = D Σ ∨ , Φ , 0 , and for ξ ∈ Σ ∨ let t ( ξ ) = ξ ( u ), ξ ◦ = ξ − t ( ξ ) χ , g ξ = g r,t ( ξ ) and f = ( ξ, χ ): Σ →O 2 . The metric Φ agrees with Φ ′ on Γ, u is Φ-orthogonal to Γ, and Φ( u, u ) = 2 8 N . We have (22.2) g ξ ◦ f = r ( ξ ◦ ) 2 + χ 2 /r. In the improvement step ξ differs from a sample from D by an element of O χ ; the values of ξ ◦ are bounded in terms of Φ ′ , and the rank-two oracle is called on O 2 with a metric between 2 3 g ξ and 3 2 g ξ that depends only on t ( ξ ). By Proposition 22.8 a form that the rank-two oracle returns yields a majorized form, and a saturated rank-one submodule of large degree yields an equation for saturated rank-one submodules of Σ; by Lemma 22.9 , which is proved in Section 22.7 , a correct rank-two oracle returns a form, except with small probability, if no saturated rank-one submodule of Σ has positive degree with respect to the metric H ′ ≥ K of that lemma. 139",
+   "proof": [
+    "(The source gives the argument in surrounding text.)"
+   ],
+   "deps": [],
+   "fixed": true
+  },
+  "22.8": {
+   "title": "Proposition 22.8",
+   "statement": "Proposition 22.8 (Pull-back from O 2 ) . In the situation of Definition 22.7 let a functional ξ ∈ Σ ∨ and a metric T on Σ , defined over E , with norming sets P v be given. Let Υ ′ , Υ , Υ ′′ > 0 be rational numbers with ∥ ξ ◦ v ∥ P ≤ Υ ′ and ∥ χ v ∥ P ≤ Υ for all v , and Υ ′′ ≥ r Υ ′ 2 + Υ 2 /r . (a) Let ( G K , s K ) satisfy ( 17.1 ) for K , let a ≥ 1 be rational, and let F be an O -valued symmetric form on Σ with χ 2 / k 2 ≤ F ≤ a g ξ ◦ f . Then ( q + F, 3 G K + 3 ar ( ξ ◦ ) 2 + (3 a/r ) χ 2 , 3 s K + 3 a Υ ′′ ) is a majorized form on (Σ , T, P ) . (b) Let Y be a saturated rank-one submodule of Σ such that, for every v , the space Y v is spanned by a real element of P v , and let ℓ be a saturated rank-one submodule of ( O 2 , g ξ ) that does not contain f ( Y ) . Then deg T Y + deg ℓ ≤ 1 2 ln Υ ′′ .",
+   "proof": [
+    "Proof. (a) By ( 22.2 ) , K ≤ q + F ≤ K + ar ( ξ ◦ ) 2 + ( a/r ) χ 2 . Therefore q + F is an integral form, and Lemma 17.2(e) applies, for l = 3 and the bounds s K , ar Υ ′ 2 and ( a/r )Υ 2 . (b) We have f ( Y ) ̸ = 0; let ℓ Y ̸ = ℓ be the saturated rank-one submodule that contains f ( Y ). At a real p ∈ P v that spans Y v we have g ξ ( f ( p ) , f ( p )) ≤ Υ ′′ = Υ ′′ T v ( p , p ), by ( 22.2 ) . Hence the map f : ( Y, Υ ′′ T ) → ( ℓ Y , g ξ ) has operator norm at most 1 at every place, and deg T Y − 1 2 ln Υ ′′ ≤ deg ℓ Y by (Images) , (Index) and (Scaling) of Lemma 10.5 . By Lemma 10.10(a) , deg ℓ Y + deg ℓ ≤ deg( O 2 , g ξ ) = 0."
+   ],
+   "deps": [
+    "10.10",
+    "10.5",
+    "17.2",
+    "22.7"
+   ]
+  },
+  "22.9": {
+   "title": "Lemma 22.9",
+   "statement": "Lemma 22.9 (Probability of the existence of a rank-one submodule of large degree) . Let the tuple (Σ , q, χ, k , r, Φ ′ ) have the properties of Definition 22.7 . Let 0 < k ′ ≤ k be such that no saturated rank-one submodule of Σ has positive degree with respect to the metric H ′ = q + 2 χ 2 / k ′ 2 , and put ς 2 v ( u, u ) + 2 8 N/ k ′ 2 . Then, for κ ≥ 0 and ξ ∼D , the 0 = max v Φ ′ lattice ( O 2 , g ξ ) has a saturated rank-one submodule of degree at least κ with probability at √ most ( C e − 2 κ max { 1 , N r ς 0 } ) N .",
+   "proof": [
+    "Proof of Lemma 22.9 . For ς ∈ (0 , ∞ ) V let Nm ς = Q for x ∈ R V , the Gaussian function with the widths ς v , and let Φ ς = Φ ′ + ( ς 2 − Φ ′ ( u, u )) χ 2 , the metric that agrees with Φ ′ on Γ and satisfies Φ ς ( u, Γ) = 0 and Φ ς ( u, u ) = ς 2 . A positive number is identified with a constant family; thus Φ = Φ ς 1 for the number ς 1 = 2 4 N 1 / 2 . For functionals x let x ◦ = x − x ( u ) χ . For a number ς ≥ 1 the sum of ρ ς over a coset of O is at i ∈ Z exp ( − πa ( i + a ′ ) 2 /ς 2 ) with most (2 ς ) N : by Lemma 15.2(a) it is a product of N sums P a ∈{ 1 , 2 } and a ′ ∈ R , each at most 1 + ς . Step 1: a bound for an expectation. Let 0 ̸ = c ∈O , and ς v ≥ ς 0 for all v . We show that E X (22.5) 2 2 N | Nm c | Nm ς. z 1 ∈O ρ ς ( t ( ξ ) − z 1 /c ) ≤ 3 Change of ς . As u is Φ ς -orthogonal to Γ, a family x = ( x v ) of functionals has Φ − 1 ( x v ( u ) 2 /ς 2 ( x ◦ ) . ς ( x, x ) = mean v v + Φ ′− 1 v v , x ◦ v ) Thus exp ( − π Φ − 1 ς ( x, x )) /ρ ς ( x ( u )) depends only on x | Γ , and not on ς . For w ∈ c − 1 O and x = ξ − wχ we have x | Γ = ξ | Γ and x ( u ) = t ( ξ ) − w ; hence exp( − π Φ − 1 ς 1 ( ξ, ξ )) ρ ς ( t ( ξ ) − w ) = exp( − π Φ − 1 ς ( x, x )) ρ ς 1 ( x ( u ) + w ) . The group c − 1 O consists of | Nm c | cosets w 0 + O . For each coset the map ( ξ, w ) ↦ ( x, w ) is a bijection of Σ ∨ × ( w 0 + O ) onto (Σ ∨ − w 0 χ ) × ( w 0 + O ), and the sum of the ρ ς 1 ( x ( u )+ w ) over w ∈ w 0 + O is at most (2 ς 1 ) N . Hence the left-hand side of ( 22.5 ) is at most (2 ς 1 ) N /ρ Φ − 1 ς 1 (Σ ∨ ) times a sum of | Nm c | terms ρ Φ − 1 ς (Σ ∨ − w 0 χ ). Poisson summation. By ( 19.1 ), for the lattice O ♯ Σ with the dual Σ ∨ , ρ Φ − 1 ς (Σ ∨ − w 0 χ ) ≤ (det O ♯ Σ Φ ς ) 1 / 2 ρ Φ ς ( O ♯ Σ) , ρ Φ − 1 1 (det O ♯ Σ Φ ς ) 1 / 2 / Nm ς. ς 1 (Σ ∨ ) ≥ (det O ♯ Σ Φ ς 1 ) 1 / 2 = ς N Hence the left-hand side of ( 22.5 ) is at most 2 N | Nm c | Nm ς ρ Φ ς ( O ♯ Σ). 147 The Gaussian mass. As k ′ ≤ k , we have K ≤ H ′ ≤ K + 2 χ 2 / k ′ 2 ; in particular H ′ is a metric. As ς 2 v ≥ Φ ′ v ( u, u ), we have Φ ς ≥ Φ ′ ; as ς 2 v ≥ 2 8 N/ k ′ 2 , this gives X ς,v H ′ v ) ≤ 2 − 7 + N (2 / k ′ 2 )( k ′ 2 / (2 8 N )) = 2 − 6 . v Tr(Φ − 1 If 0 ̸ = y ∈O ♯ Σ, then 2 y ∈ Σ, and 4 mean v H ′ v ( y, y ) ≥ exp ( − 2 deg H ′ (Σ ∩ Ey )) ≥ 1 by Lemma 15.5(b) and the hypothesis on H ′ . Hence ρ Φ ς ( O ♯ Σ) ≤ 3 2 , by Lemma 19.1(a) for O ♯ Σ, b = 4 mean v H ′ v and S = Φ ς , with Tr( S − 1 b ) ≤ 2 − 4 . √ Step 2: the first moment. Let θ 2 = 8 e − 2 κ and B = max { 1 , N r ς 0 } . As g ξ has the value r at (1 , 0), the saturated rank-one submodule that contains (1 , 0) has degree − 1 2 ln r < 0. The map ( z 1 , z 2 ) ↦ z 2 from ( O 2 , g ξ ) to the lattice ( O , z 2 2 /r ), which has degree 1 2 ln r , does not increase norms, and it maps every saturated rank-one submodule that does not contain (1 , 0) onto a nonzero sublattice; so the degree of such a submodule is at most 1 2 ln r , and we may assume that e 2 κ ≤ r . A saturated rank-one submodule ℓ of degree at least κ has det ℓ ≤ 2 N/ 2 e − N κ (Lemma 15.5(a) ). Hence, by (Poisson) of Lemma A.2 , the sum of exp ( − π ∥ z ∥ 2 /θ 2 ) over 0 ̸ = z ∈ ℓ is at least θ N / det ℓ − 1 ≥ 1; and the vectors z = ( z 1 , c ) ̸ = 0 of ℓ have c ̸ = 0, as κ ≥ 0. Therefore the probability in question is at most the expectation of the sum of the numbers θ exp( − π ∥ z ∥ 2 /θ 2 ) = exp( − π tr( c 2 ) / ( rθ 2 )) ρ ς ( t ( ξ ) − z 1 /c ) , ς v = r 1 / 2 | c v | , over all z = ( z 1 , c ) ∈O 2 with c ̸ = 0. These numbers do not decrease if ς v is replaced v | c v | , the by max { Bθ/ ( r 1 / 2 | c v | ) , ς 0 } , as B ≥ 1; and then ( 22.5 ) applies. As | Nm c | = Q expectation is at most 3 Y ( 2 Bθ/r 1 / 2 ) N X 2 0 ̸ = c ∈O exp( − π tr( c 2 ) / ( rθ 2 )) v max { 1 , r 1 / 2 | c v | ς 0 / ( Bθ ) } . We have max { 1 , x } ≤ exp ( 1 0 /B 2 ≤ 1 / ( Nr ) and π − 1 2 x 2 ), rς 2 2 ≥ 1 2 π . Hence each term of the sum is at most exp ( − 1 2 π tr ( c 2 ) / ( rθ 2 )) = ρ ς ( c ) for the number ς = (2 r ) 1 / 2 θ , which is at least 1 as e 2 κ ≤ r . Therefore the sum is at most (2 ς ) N , and the probability at most 3 ( 2 Bθr − 1 / 2 · 2 (2 r ) 1 / 2 θ ) N = 3 ( 2 11 / 2 B e − 2 κ ) N . 2 2"
+   ],
+   "deps": [
+    "15.2",
+    "15.5",
+    "19.1",
+    "A.2",
+    "22.7"
+   ]
+  },
+  "22.10": {
+   "title": "Construction 22.10",
+   "statement": "Construction 22.10 (Improvement step) . Input: majorized forms as in Definition 22.5 ; a rank-two oracle. 1. Compute the numbers λ , I , k , the form q , the functional χ and the metric G of Proposition 22.6 . Let Φ ′ = 2 7 N G and J = Σ E ; the notation of Definition 22.7 refers to (Σ , q, χ, k , r, Φ ′ ). 2. Execute the following trial repeatedly, until an output is returned: (a) Call the sampling oracle on the sampling instance of Lemma 19.2 for the integral form q + χ 2 , the metric Φ, the center 0 and ε = 1 8 ; replace the answer ξ by the element of ξ + O χ for which the coordinates of t ( ξ ) lie in ( − 1 2 , 1 2 ]. (b) Test whether ± ι 0 ( ξ ◦ ) ≤ Θ λ 1 / 2 T ′ ; if not, the trial ends. (c) Call the rank-two oracle on the lattice ( O 2 , ˜ g ) and the number κ , where ˜ g = g r, ˜ t and ˜ t is the number of Lemma 22.1 for r and t ( ξ ). Test whether its answer has one of the properties (Form) and (Rank-one submodule) of Definition 17.7 ; if not, the trial ends. (d) If the answer is a form h : apply Lemma 17.4 , with s ′ = Θ − 2 s , to the majorized form of Proposition 22.8(a) , with h ◦ f in place of F , for ( G K , s K ) = ( G, Θ λ ), a = 3 2 a 0 Θ 4 , Υ ′ = Θ λ 1 / 2 , Υ = 5 4 I and Υ ′′ = 3 r Θ 2 λ , and return the resulting majorized form (Definition 17.5 ). 140 (e) If the answer is a saturated rank-one submodule ℓ , let z ℓ ∈ E be the number with ( z ℓ , 1) ∈ ℓ E . Replace J by J ∩ ker ( ξ − z ℓ χ ). If dim J ≥ 2, the trial ends. If dim J ≤ 1, let Y = Σ ∩ J . If Y = c y 0 is a saturated rank-one submodule with 2 deg T Y ≥ Ω, and R α ( y 0 ⊗ y 0 ) = 0 for all α ∈P j , return the saturated submodule W with Y = ( ∧ g W ) ⊗ m ; otherwise let J = Σ E . The number z ℓ exists, because the saturated rank-one submodule that contains (1 , 0) has degree − 1 2 ln r < 0 with respect to ˜ g . The space J is given by the HNF basis of Σ ∩ J .",
+   "proof": [
+    "(The source gives the argument in surrounding text.)"
+   ],
+   "deps": [
+    "17.4",
+    "17.5",
+    "19.2",
+    "22.1",
+    "22.5",
+    "22.6",
+    "22.7",
+    "22.8",
+    "17.7"
+   ],
+   "fixed": true
+  },
+  "22.11": {
+   "title": "Proposition 22.11",
+   "statement": "Proposition 22.11 (Properties of the improvement step) . Let an input of an improvement step be given (Definition 22.5 ) . For every sampling oracle and every rank-two oracle, every output of Construction 22.10 is a saturated submodule W of rank g of U with 2 m deg W ≥ Ω , or a majorized form on Σ , computed by Lemma 17.4 , with the bound Θ − 2 s . If the sampling oracle is Gaussian and the rank-two oracle is correct, the expected number of trials is at most 16 rk Σ . In the following lemmas the notation is that of an arbitrary execution of Construction 22.10 on an input as in Definition 22.5 , and 2(a) to 2(e) refer to the parts of a trial. Let κ ′ = κ − 1 k ′ 2 = 2 H ′ = q + 2 χ 2 / k ′ 2 . 2 ln 3 2 , 9 r Θ 4 = I 2 e 2 κ ′ / Υ ′′ , As e 2 κ = Θ 4 ≥ 3 2 , we have κ ′ ≥ 0; as r = Θ 11 , we have k ′ ≤ k , hence H ′ ≥ K .",
+   "proof": [
+    "Proof of Proposition 22.11 . The assertions on the outputs are Lemma 22.13(b) , (c) , with Lemma 17.4 . Let the sampling oracle be Gaussian and the rank-two oracle correct. If a saturated rank-one submodule of Σ has positive degree with respect to H ′ , the expected number of trials is at most 16 rk Σ by Lemma 22.15(2) , (3) : J is never replaced by Σ E in 2(e) , and 1 ≤ dim J ≤ rk Σ. Otherwise it is at most 2, by Lemma 22.14 ."
+   ],
+   "deps": [
+    "17.4",
+    "22.10",
+    "22.13",
+    "22.14",
+    "22.15",
+    "22.5"
+   ]
+  },
+  "22.12": {
+   "title": "Lemma 22.12",
+   "statement": "Lemma 22.12 (Properties of the samples) . (a) The tuple (Σ , q, χ, k , r, Φ ′ ) has the prop- erties of Definition 22.7 . Moreover ∥ Φ ′ v ∥ P ≤ 2 7 N Θ λ and Φ ′ v ( u, u ) ≤ 1 / ( Nr 2 ) . (b) In every execution the call in 2(a) is made on a sampling instance of Lemma 19.2 whose discrete Gaussian is D . (c) For ξ ∼D we have ± ι 0 ( ξ ◦ ) ≤ Θ λ 1 / 2 T ′ , except with probability at most 2 − 4 . (d) Let the sampling oracle be Gaussian, and consider an event that is determined by ξ ◦ , the degrees of the saturated rank-one submodules of ( O 2 , g ξ ) and the restriction of ξ to Γ . Its probability for the ξ of a trial, conditionally on the history, exceeds its probability for ξ ∼D by at most 1 8 .",
+   "proof": [
+    "Proof. (a) There are real unit flag vectors; so χ ̸ = 0 by Proposition 22.6(a) . As Φ ′ = 2 7 N G , v Tr (Φ ′− 1 v K v ) ≤ 2 − 7 and ∥ Φ ′ v ∥ P ≤ 2 7 N Θ λ , by Proposition 22.6(b) . The number we have P Φ ′ v ( u, u ) is the minimum of Φ ′ v ( x, x ) over the vectors x ∈ Σ v with χ v ( x ) = 1; so, for a real p ∈ P v , Φ ′ v ( u, u ) ≤ Φ ′ v ( p , p ) /χ v ( p ) 2 ≤ 16 9 2 7 N Θ λ/I 2 = 16 9 2 7 N/ (Θ r 2 ) ≤ 1 / ( Nr 2 ) ≤ 2 7 N. (b) The form q + χ 2 is O -valued, and positive definite at every place, as q + χ 2 ≥ K ; so it is an integral form. The metric Φ is defined over E , as Φ ′ is. As q ≤ K , Φ ≥ Φ ′ and Φ − 1 v ( χ v , χ v ) = 1 / (2 8 N ), the sum of the Tr(Φ − 1 v ( q + χ 2 ) v ) is at most 2 − 7 + 2 − 8 < 2 − 6 . (c) Let z ∈ Z v , for the set of ( 21.3 ) . The vector z ◦ = z − χ ( z ) u is the Φ ′ v -orthogonal projection of z onto Γ v ⊗ C , where Φ and Φ ′ agree; so Φ v ( z ◦ , z ◦ ) ≤ Φ ′ v ( z, ¯ z ) ≤ 2 7 N Θ λ , and ξ ◦ v ( z ) = ξ v ( z ◦ ). The sets Z v have at most Nn Z elements in total. By Lemma 19.2(b) for x = ln(80 Nn Z ), and by ( 21.3 ), ( v ∈ V ) , ( ∥ ι 0 ( ξ ◦ ) ∥ ′ v ) 2 ≤ 2 2 t g ln(80 Nn Z ) N · 2 7 N Θ λ ≤ Θ 2 λ = (Θ λ 1 / 2 ) 2 except with probability at most 5 / 80 = 2 − 4 . (d) The distribution of the answer is within statistical distance 1 8 of D , conditionally on the history. The event does not change if yχ , y ∈O , is added to ξ : we have ( ξ + yχ ) ◦ = ξ ◦ , χ vanishes on Γ, and ( z 1 , z 2 ) ↦ ( z 1 + yz 2 , z 2 ) is an isometry of ( O 2 , g ξ ) onto ( O 2 , g ξ + yχ ). 141"
+   ],
+   "deps": [
+    "19.2",
+    "22.6",
+    "22.7"
+   ]
+  },
+  "22.13": {
+   "title": "Lemma 22.13",
+   "statement": "Lemma 22.13 (Correctness of the outputs) . (a) If a trial passes the test 2(b) , then ∥ ξ ◦ v ∥ P ≤ Θ λ 1 / 2 for all v ; and 2 3 g ξ ≤ ˜ g ≤ 3 2 g ξ . (b) If a trial reaches 2(d) , the hypotheses of Proposition 22.8 (a) are satisfied, and the majorized form of this proposition has bound at most 1 4 Θ − 2 s . (c) If a saturated rank-one submodule Y = c y 0 passes the tests of 2(e) , then Y = ( ∧ g W ) ⊗ m for a saturated submodule W of rank g of U , and 2 m deg W = 2 deg T Y ≥ Ω .",
+   "proof": [
+    "Proof. (a) Use the first inequality of ( 21.3 ), and Lemma 22.1 . (b) The answer has passed the test in 2(c) : 1 3 ˜ g ≤ h ≤ a 0 Θ 4 ˜ g ; so 2 9 g ξ ≤ h ≤ a g ξ by (a) . As 2 r Θ 2 ≥ 9, χ 2 / k 2 ≤ 2 9 χ 2 /r ≤ 2 9 g ξ ◦ f ≤ h ◦ f ≤ a g ξ ◦ f. The form h ◦ f is O -valued, as h , ξ and χ are. The other hypotheses hold by (a) , Lemma 22.12(a) and Proposition 22.6(a) , (b) , as r (Θ λ 1 / 2 ) 2 + ( 5 4 I ) 2 /r = 41 16 r Θ 2 λ ≤ Υ ′′ . The bound is 3 Θ λ + 3 a Υ ′′ = O ( a 0 Θ 17 λ ) = O ( a 0 Θ 18 e Ω ) ≤ 1 4 Θ 20 e Ω = 1 4 Θ − 2 s. (c) As R α ( y 0 ⊗ y 0 ) = 0 for all α ∈P j , the vector y 0 is a flag vector by (Flag vectors) ; By Lemma 15.11(b) , so y 0 ⊗ y 0 ∈ V 2 m ( E ), and Y = ( ∧ g W ) ⊗ m by Theorem 21.2(c) . deg T Y = m deg W ."
+   ],
+   "deps": [
+    "15.11",
+    "21.2",
+    "22.1",
+    "22.12",
+    "22.6",
+    "22.8"
+   ]
+  },
+  "22.14": {
+   "title": "Lemma 22.14",
+   "statement": "Lemma 22.14 (The case without a rank-one submodule of positive degree) . Suppose that no saturated rank-one submodule of Σ has positive degree with respect to H ′ , that the sampling oracle is Gaussian, and that the rank-two oracle is correct. Then a trial returns a majorized form with probability at least 1 2 , conditionally on the history. √",
+   "proof": [
+    "Proof. As k ′ ≤ k , Lemma 22.9 applies to κ ′ . By Lemma 22.12(a) , N r Φ ′ v ( u, u ) 1 / 2 ≤ 1, √ and N r · 2 4 N 1 / 2 / k ′ = O ( N r 1 / 2 Θ − 2 ); so, as r = Θ 11 , √ e − 2 κ ′ max { 1 , ( Θ − 4 + N Θ − 1 / 2 ) . N r ς 0 } = O Therefore, for ξ ∼D , the lattice ( O 2 , g ξ ) has a saturated rank-one submodule of degree at least κ ′ with probability at most 1 8 . If there is no such submodule, no saturated rank-one submodule has a degree greater than κ with respect to ˜ g , and the answer of the rank-two oracle is a form. By Lemma 22.12(c) , (d) a trial returns a majorized form with probability at least 1 − 1 8 − 2 − 4 − 1 8 ≥ 1 2 , conditionally on the history."
+   ],
+   "deps": [
+    "22.12",
+    "22.9"
+   ]
+  },
+  "22.15": {
+   "title": "Lemma 22.15",
+   "statement": "Lemma 22.15 (The case of a rank-one submodule of positive degree) . Let Y 0 = c y 0 be a saturated rank-one submodule of Σ that has positive degree with respect to H ′ . (1) R α ( y 0 ⊗ y 0 ) = 0 for all α ∈P j , and 2 deg T Y 0 > ln(Υ ′′ e − 2 κ ′ ) ≥ Ω . (2) In every continuation of the execution after part 1 , f ( Y 0 ) lies in every submodule ℓ of 2(e) , y 0 lies in J throughout, and if dim J ≤ 1 in 2(e) , a saturated submodule is returned. (3) If the sampling oracle is Gaussian and the rank-two oracle is correct, then, conditionally 1 on the history, with probability at least 16 a trial returns an output or decreases dim J . 142",
+   "proof": [
+    "Proof. (1) As K ≤ H ′ , the submodule Y 0 also has positive degree with respect to K , and the first assertion is Proposition 22.6(c) . Hence y 0 is a flag vector over E by (Flag vectors) , and q ( y 0 , y 0 ) = 0. At every v the space Y 0 ,v is spanned by a real unit flag vector; so 2 χ 2 v ≥ I 2 T v on Y 0 ,v , by Proposition 22.6(a) , and H ′ v = 2 χ 2 v / k ′ 2 ≥ ( I/ k ′ ) 2 T v = Υ ′′ e − 2 κ ′ T v . Thus 0 < deg H ′ Y 0 ≤ deg T Y 0 − 1 2 ln(Υ ′′ e − 2 κ ′ ) by (Scaling) . Finally Υ ′′ e − 2 κ ′ = 9 2 r Θ − 2 λ ≥ e Ω . (2) A submodule ℓ as in 2(e) has passed the test in 2(c) : its degree with respect to ˜ g ≥ 2 3 g ξ is greater than κ ; so its degree with respect to g ξ is greater than κ ′ , and deg T Y 0 + deg ℓ> 1 2 ln Υ ′′ by (1) . As the Y 0 ,v are spanned by real elements of P v , ℓ contains f ( Y 0 ) by Proposition 22.8(b) ; as ( z ℓ , 1) ∈ ℓ E , this means that ( ξ − z ℓ χ )( y 0 ) = 0. Therefore y 0 ∈ J throughout. If dim J ≤ 1, then Y = Σ ∩ J = Y 0 passes the tests, by (1) , and a saturated submodule is returned. (3) We have rk Σ ≥ 2; so dim J ≥ 2 before every trial, by (2) . Let 0 ̸ = e ∈ Γ E ∩ J be chosen as a function of this space, which is determined by the history. On Γ the functional ξ − z ℓ χ agrees with ξ ; thus a trial that reaches 2(e) with ξ ( e ) ̸ = 0 decreases dim J . As the rank-two oracle is correct, a trial that passes the test 2(b) returns an output or reaches 2(e) . As ξ ( e ) = 0 implies tr ξ ( e ) = 0, for ξ ∼D the probability that ξ ( e ) = 0 is at most 3 4 , by Lemma 19.1(c) for O ♯ Σ, b = 4 tr ◦ ( q + χ 2 ) and S = Φ (Lemma 19.2(a) ). Therefore the probability in question is at least 1 − 3 4 − 2 − 4 − 1 8 = 1 16 , by Lemma 22.12(c) , (d) ."
+   ],
+   "deps": [
+    "19.1",
+    "19.2",
+    "22.12",
+    "22.6",
+    "22.8"
+   ]
+  },
+  "22.16": {
+   "title": "Construction 22.16",
+   "statement": "Construction 22.16 (Improvement procedure) . Input: a rank-two oracle, majorized forms on Σ = L m,g and on the Σ α , α ∈P j , and a number Ω sum , as in (Improvement) . 1. Let ( ϕ, G Σ , s ) be the majorized form that Lemma 17.4 computes from the given majorized form on Σ, for the least power of two s that is at least four times the given bound (Definition 17.5 ). 2. While s > Θ 22 e Ω sum : execute the improvement step, Construction 22.10 , for ( ϕ, G Σ , s ); if it returns a saturated submodule, return this submodule; otherwise replace ( ϕ, G Σ , s ) by the majorized form that it returns. 3. Return ( ϕ, G Σ , s ).",
+   "proof": [
+    "(The source gives the argument in surrounding text.)"
+   ],
+   "deps": [
+    "17.4",
+    "17.5",
+    "22.10"
+   ],
+   "fixed": true
+  },
+  "22.17": {
+   "title": "Lemma 22.17",
+   "statement": "Lemma 22.17 (The form Q ψ ) . Let ψ be a functional on Σ E with ± ι 0 ( ψ − ψ 0 ) ≤ 1 4 T ′ . Let T ′ ψ = T ′ + ι 0 ( ψ − ψ 0 ) , and let Q ψ be the restriction to Σ of the form T ′ ψ ⊗ T ′ ψ . Then 9 16 T ≤ Q ψ ≤ 25 16 T and Q ψ − ψ 2 ∈S 2 ; and | ψ ( p ) | ≤ 5 4 for p ∈ P v , with | ψ ( p ) | ≥ 3 4 for real p .",
+   "proof": [
+    "Proof. We have 3 4 T ′ ≤ T ′ ψ ≤ 5 4 T ′ ; this implies the bounds for Q ψ . Let p = p ′ ⊗ p ′ with p ′ ∈ P ′ v . As T ′ ( p ′ , p ′ ) = ψ 0 ( p ), (Even number of columns) of Proposition 21.13 gives T ′ ψ ( p ′ , p ′ ) = ψ ( p ); hence Q ψ ( p , p ) = ψ ( p ) 2 . Therefore Q ψ − ψ 2 vanishes at all flag vectors, and it lies in S 2 by (Flag vectors) . Moreover | ψ ( p ) | = | T ′ ψ ( p ′ , p ′ ) | ≤ T ′ ψ ( p ′ , ¯ p ′ ) ≤ 5 4 . If p is real, then p ′ is real or i times a real vector; hence | ψ ( p ) | = T ′ ψ ( p ′ , ¯ p ′ ) ≥ 3 4 . Every pair ( G, s ) that satisfies ( 17.1 ) for λT has s ≥ λ rk Σ, and ln rk Σ may be much larger than c Q . By (Projection) of Proposition 21.13 , however, a form is determined modulo S e ∗ by its values at n Z or fewer pairs of vectors at every place; therefore it is approximated modulo S e ∗ by a random sum of O (Θ 1 / 4 ) squares of functionals (Lemma 22.18 ). Moreover, by the choice of the coefficients w α , the bound for the sum of the errors of the randomized roundings on the Σ α with | α | ≥ e ∗ is (3 j ) − t g times that for | α | < e ∗ (Definition 21.10 , Step 2 of the proof of Proposition 22.6 ). In Proposition 22.19 this yields a metric K for which some pair ( G, Θ λ ) satisfies ( 17.1 ) , and which is congruent modulo S e ∗ to a form between 1 2 λT and 2 λT ."
+   ],
+   "deps": [
+    "21.10",
+    "21.13",
+    "22.18",
+    "22.19"
+   ]
+  },
+  "22.18": {
+   "title": "Lemma 22.18",
+   "statement": "Lemma 22.18 (Random low-rank approximation modulo S e ∗ ) . Let b > 0 be rational, B ∈S with 0 ≤ B ≤ b T , and n s ≃ Θ 1 / 4 . One computes, without calls to the oracles and with an expected number of at most two iterations, functionals f i on Σ E , i ≤ n s , such that 1 P A = n s i f 2 i satisfies ( v ∈ V ) . ∥ A v ∥ P ≤ n s b, ∥ pr ∗ ( B − A ) ∥ v ≤ 2 − 5 b The bit length of each f i is bounded by a polynomial in the bit lengths of (Σ , T ) and b that does not depend on B . The use of random signs in the proof is standard, as in constructions of Johnson– Lindenstrauss embeddings.",
+   "proof": [
+    "Proof. Let R = rk Σ, and ϵ = 2 − 7 /c ∗ , where c ∗ = 2 Cδ 2 for a fixed integer C ≥ 1 such that the inequality in (Projection) holds with the factor c ∗ . l ≤ R h l u 2 l with functionals u l on Σ E , some Step 1: the algorithm. By diagonalization B = P of which may be zero, and totally positive h l ∈ E . For i ≤ n s draw independent, uniformly l s il h 1 / 2 l,v u l,v . For unit vectors z of Σ v ⊗ C we distributed signs s il ∈{± 1 } , and let ˆ f i,v = P have | ˆ f i,v ( z ) | 2 ≤ R B v ( z, ¯ z ) ≤ Rb . Let ( e a ) be the basis of Σ E in which (Σ , T ) is given, and τ 0 the lower bound of Lemma C.4(b) for the eigenvalues of the Gram matrices of the T v . By rounding approx- imations of the families 2 ℓ ( ˆ f i,v ( e a )) v as in Lemma 15.2(c) , compute f i ( e a ) ∈ 2 − ℓ O with 144 | f i,v ( e a ) − ˆ f i,v ( e a ) | ≤ 2 1 − ℓ N for all v , where ℓ ≥ 0 is the least integer with 2 1 − ℓ N ≤ 1 3 ϵ ( bτ 0 ) 1 / 2 /R . As the absolute values of the coordinates of a unit vector z add up to at most ( R/τ 0 ) 1 / 2 , we have (22.3) | ( f i,v − ˆ f i,v )( z ) | ≤ 1 3 ϵ ( b/R ) 1 / 2 , | f i,v ( z ) f i,v ( z ′ ) − ˆ f i,v ( z ) ˆ f i,v ( z ′ ) | ≤ ϵb for unit vectors z , z ′ . As ˆ f i,v ( e a ) 2 ≤ Rb T v ( e a , e a ) and log (1 /ϵ ) = O ( δ 2 ) = O ( R 2 ), where δ ≤ ( δ g ) ≤ R by ( 20.2 ), the bit length of each f i is bounded as asserted. Let ϱ 0 be the power of two with 1 0 ≤ n s b . The algorithm tests whether 4 n s b < ϱ 2 ( v ∈ V ) and ∥ pr ∗ ( B − A ) ∥ v ≤ 2 − 5 b ± ι 0 ( f i ) ≤ ϱ 0 T ′ ( i ≤ n s ); if not, it draws new signs. The second test implies ∥ f i,v ∥ 2 P ≤ ϱ 2 0 ≤ n s b by ( 21.3 ) , so ∥ A v ∥ P ≤ n s b . Step 2: moments. Let z , z ′ be unit vectors of Σ v ⊗ C , and Y = ˆ f i,v ( z ), Y ′ = ˆ f i,v ( z ′ ). The l s l c l with real c l are at most those of a centered Gaussian random even moments of a sum P variable of the same variance d 2 ; hence that of order 2 k is at most (2 k − 1)!! d 2 k ≤ k ! (2 d 2 ) k . The variances of the real and the imaginary part of Y add up to B v ( z, ¯ z ) ≤ b . By the triangle inequality for the norm ( E | X | k ) 1 /k , applied to the squares of the real and the imaginary part of Y , and by the Cauchy–Schwarz inequality, E | Y | 2 k ≤ k ! (2 b ) k , E | Y Y ′ | k ≤ k ! (2 b ) k ( k ≥ 1) . It follows that E exp ( | Y | 2 / (4 b )) ≤ 2. If X is the real or the imaginary part of ± Y Y ′ , then for 0 ≤ µ ≤ 1 / (4 b ) X E exp( µX ) ≤ 1 + µ E X + k ≥ 2 (2 bµ ) k ≤ exp( µ E X + 8 b 2 µ 2 ) . Step 3: the probability. By Markov’s inequality for exp ( | Y | 2 / (4 b )), and for the product over i of the exp ( µX ) with µ = ϵ/ (16 b ), the first of the following inequalities holds for all v , i and z ∈ Z v , and the second for all v and ( z, z ′ ) ∈ Z (2) v , except with probability at most 2 Nn Z n s exp( − 2 − 2 t g − 6 n s ) + 4 Nn Z exp( − ϵ 2 n s / 32): √ X | ˆ f i,v ( z ) | 2 ≤ 2 − 2 t g − 4 n s b, 2 ϵb. i ˆ f i,v ( z ) ˆ f i,v ( z ′ ) − B v ( z, z ′ ) 1 n s ≤ If these inequalities hold, the tests are As n s ≥ Θ 1 / 4 , this probability is at most 1 2 . passed: by ( 22.3 ) and ϵ ≤ 2 − δ 2 ≤ 2 − t g − 2 we have | f i,v ( z ) | ≤ 2 − t g − 1 ( n s b ) 1 / 2 for z ∈ Z v , and ± ι 0 ( f i ) ≤ 1 v , hence 2 ( n s b ) 1 / 2 T ′ ≤ ϱ 0 T ′ by ( 21.3 ) ; and | ( A − B ) v ( z, z ′ ) | ≤ 3 ϵb for ( z, z ′ ) ∈ Z (2) ∥ pr ∗ ( B − A ) ∥ v ≤ 3 c ∗ ϵb ≤ 2 − 5 b by (Projection) ."
+   ],
+   "deps": [
+    "15.2",
+    "C.4"
+   ]
+  },
+  "22.19": {
+   "title": "Proposition 22.19",
+   "statement": "Proposition 22.19 (The metrics K and G ) . Let λ > 0 be rational, F ∈S be O -valued, and Ψ , K 0 ∈S with F + Ψ − K 0 ∈S e ∗ and 1 2 λT ≤ K 0 ≤ 2 λT . Let λ 0 = 2 − 4 λ/ rk Σ . For every α ∈P j with | α | ≥ e ∗ let a majorized form on Σ α with the bound s α and a rational α ϱ α ≥ Θ 1 / 2 ε α s 1 / 2 be given, with 2 P ϱ α ≤ λ 0 . One computes (Convention 17.8 ) an O -valued F ′ ∈ F + S e ∗ such that K = F ′ + Ψ is a metric with K ≥ λ 0 T and K − K 0 ∈S e ∗ , and a metric G such that ( G, Θ λ ) satisfies ( 17.1 ) for K .",
+   "proof": [
+    "Proof. Let R = rk Σ, K 1 = K 0 − 3 λ 0 T , so that 1 4 λT ≤ K 1 ≤ 2 λT ; let b = 3 λ , W 0 = 0, and 2 i 0 ≃ Θ R . Step 1: a sum of squares. We apply Lemma 22.18 repeatedly, i 0 times in total, to the sum of K 1 and twice the preceding error, and add the results with the coefficients 2 − i − 1 ; 145 modulo S e ∗ the sum approximates K 1 with an error of norm at most λ 0 . For 0 ≤ i < i 0 let B i = K 1 + 2 W i , let A i be the form of Lemma 22.18 for B i and b , and W i +1 = pr ∗ ( B i − A i ). 3 As By induction ∥ W i ∥ v ≤ 2 − 5 b = 32 λ ; hence 0 ≤ B i ≤ bT , as the lemma requires. pr ∗ W i = W i , X so W i +1 = pr ∗ K 1 +2 W i − pr ∗ A i , W i = (2 i − 1) pr ∗ K 1 − i ′ <i 2 i − 1 − i ′ pr ∗ A i ′ . (22.4) i<i 0 2 − i − 1 A i and W ∗ = pr ∗ ( K 1 − K ∗ ). By ( 22.4 ) and (Projection) , Let K ∗ = P W ∗ = 2 − i 0 (pr ∗ K 1 + W i 0 ) , ∥ W ∗ ∥ v ≤ 2 − i 0 2 O ( δ 2 ) λ ≤ 2 − 4 λ/R = λ 0 , and K ∗ + W ∗ − K 1 ∈S e ∗ . Step 2: randomized rounding. The form F ∗ = K ∗ + W ∗ + 3 λ 0 T − Ψ − F is the sum of K ∗ + W ∗ − K 1 and K 0 − Ψ − F ; so it lies in S e ∗ . The α with | α | ≥ e ∗ form a final segment of A + m . If it is not empty, Lemma 19.5 , for this segment, yields an O -valued F ′′ ∈S e ∗ with ∥ F ′′ − F ∗ ∥ v ≤ 2 P ϱ α ≤ λ 0 , as Θ 1 / 2 ≥ Θ 0 ( N, n Z ); otherwise S e ∗ = 0, and F ′′ = F ∗ = 0. Let F ′ = F + F ′′ . Then K = F ′ + Ψ = K ∗ + K 2 , K 2 = W ∗ + 3 λ 0 T + ( F ′′ − F ∗ ) , λ 0 T ≤ K 2 ≤ 5 λ 0 T. As K ∗ ≥ 0, we have K ≥ λ 0 T ; and K − K 0 = ( F + Ψ − K 0 ) + F ′′ ∈S e ∗ . Step 3: the metric G . Let G = 2 i 0 n s K ∗ + 2 R K 2 . As K ∗ v is positive semidefinite of rank at most i 0 n s , we have Tr ( G − 1 v K ∗ v ) ≤ 1 v K 2 ,v ) ≤ 1 2 ; the sum is Tr ( G − 1 v K v ) ≤ 1. As 2 and Tr ( G − 1 ∥ K ∗ v ∥ P ≤ n s b , n s ≤ 4Θ 1 / 4 and i 0 = O (log Θ + log R ), ∥ G v ∥ P ≤ 2 i 0 n s · n s b + 10 Rλ 0 ≤ 6 λi 0 n 2 s + λ ≤ Θ λ."
+   ],
+   "deps": [
+    "22.18",
+    "17.8",
+    "19.5"
+   ]
+  },
+  "23.1": {
+   "title": "Lemma 23.1",
+   "statement": "Lemma 23.1 (Restriction of scalars) . Let N ≥ 2 , O ′ = O N/ 2 and E ′ = E N/ 2 ⊂ E . For a lattice ( M, h ) of rank r over O whose metric is defined over E let Res M be the O ′ -module M with the form h ′ = 1 2 Tr E/E ′ ◦ h . (a) O = O ′ ⊕O ′ θ 1 , θ 2 1 = 2 + θ 2 ∈O ′ , | Nm θ 1 | = 2 and 2 /θ 1 ∈O . 148 (b) Res M is a lattice of rank 2 r over O ′ with the same underlying group and Euclidean norm as M . If the places v 1 , v 2 of E lie above the place v ′ of E ′ , then ( Res M ) v ′ is the orthogonal sum of the M v i , with the forms 1 2 h v i , and θ 1 acts on it as | θ 1 ,v 1 | times an isometry. Every sublattice Y ̸ = 0 of Res M has µ ( θ 1 Y ) = µ ( Y ) − 1 N ln 2 . (c) If M ̸ = 0 , then µ (Res M ) = µ ( M ) − ln 2 2 N . (d) For a saturated rank-one submodule ℓ ′ of Res M the saturated rank-one submodule ℓ = M ∩ Eℓ ′ of M has deg ℓ ≥ deg ℓ ′ . (e) Let F ′ be a symmetric O ′ -bilinear form on M with values in O ′ . Then ( F ( x, y ) = 4 θ 2 ) ) 1 F ′ ( x, y ) + F ′ ( θ 1 x, θ 1 y ) + θ 1 ( F ′ ( θ 1 x, y ) + F ′ ( x, θ 1 y ) θ 2 1 is a symmetric O -bilinear form on M with values in O , and F v i = 16 F ′ v ′ | M vi in the notation of (b) . In particular, if c 1 h ′ ≤ F ′ ≤ c 2 h ′ for numbers c 1 , c 2 > 0 , then F is an integral form on M with 8 c 1 h ≤ F ≤ 8 c 2 h .",
+   "proof": [
+    "Proof. (a) We have O ′ = Z [ θ 2 ] and θ 2 = θ 2 1 − 2; so O = Z [ θ 1 ] = O ′ + O ′ θ 1 , and the sum is direct because O has rank N and O ′ has rank N/ 2 over Z . The minimal polynomial C N of θ 1 (Lemma 15.3 ) has the value i N + i − N = ± 2 at 0 = i + i − 1 ; so | Nm θ 1 | = 2, and by C N ( θ 1 ) = 0 the element θ 1 divides 2 in O . (b) The first two assertions hold because E ⊗ E ′ E ′ v ′ = E v 1 × E v 2 , and the third because θ 1 ,v 2 = − θ 1 ,v 1 , as θ 1 and − θ 1 are conjugate over E ′ . Multiplication by θ 1 is an isomorphism of ( Y, uh ′ ) onto ( θ 1 Y, h ′ ), for u v ′ = θ 2 1 ,v 1 . Hence the last assertion follows from (Scaling) of Lemma 10.5 , as 1 2 mean v ′ ln u v ′ = 1 N ln | Nm θ 1 | = 1 N ln 2. (c) By Lemma 15.5(a) over both rings, the normalized determinant of the common Euclidean lattice is 2 (1 − 1 /N ) / 2 e − µ ( M ) = 2 (1 − 2 /N ) / 2 e − µ (Res M ) . (d) Let ℓ ′ = a ′ y . Then a ′ O y is a sublattice of finite index in ℓ , and Nm ( a ′ O ) = Nm ( a ′ ) 2 . As ∥ y ∥ 2 v ′ = 1 2 ( ∥ y ∥ 2 v 1 + ∥ y ∥ 2 v 2 ) ≥∥ y ∥ v 1 ∥ y ∥ v 2 , (Index) of Lemma 10.5 gives deg ℓ ≥− 2 N ln Nm a ′ − mean v ln ∥ y ∥ v ≥− 2 N ln Nm a ′ − mean v ′ ln ∥ y ∥ v ′ = deg ℓ ′ . (e) For x, y ∈ M the second factor in the definition of F ( x, y ) lies in O , and 4 /θ 2 1 ∈O by (a) . Let x = x 1 + x 2 and y = y 1 + y 2 in ( Res M ) v ′ = M v 1 ⊕ M v 2 , and θ = θ 1 ,v 1 ; so θ 1 x = θ ( x 1 − x 2 ). With F ′ written for F ′ v ′ , this factor has at the place v 1 the value ) θ 2 ( F ′ ( x, y ) + F ′ ( x 1 − x 2 , y 1 − y 2 ) + F ′ ( x 1 − x 2 , y ) + F ′ ( x, y 1 − y 2 ) = θ 2 F ′ ( x + ( x 1 − x 2 ) , y + ( y 1 − y 2 ) ) = θ 2 F ′ (2 x 1 , 2 y 1 ) . At v 2 , where θ 1 has the value − θ , the last two terms change sign, and the value is θ 2 F ′ (2 x 2 , 2 y 2 ). Therefore the value of F ( x, y ) at v i is 16 F ′ v ′ ( x i , y i ). It depends only on the components of x and y at v i ; so F is E -bilinear, and it is symmetric as F ′ is. The last assertion follows, as h ′ v ′ = 1 2 h v i on M v i ."
+   ],
+   "deps": [
+    "10.5",
+    "15.3",
+    "15.5"
+   ]
+  },
+  "23.2": {
+   "title": "Lemma 23.2",
+   "statement": "Lemma 23.2 (Saturated submodules of positive slope) . In the situation of Lemma 23.1 let r = 2 and deg M = 0 , and let Y be a saturated submodule of Res M with 0 ̸ = Y ̸ = Res M and µ ( Y ) > 0 . If rk Y ≤ 2 , then EY has dimension one over E ; let ℓ = M ∩ EY . If rk Y = 3 , then Y E ′ ∩ θ 1 Y E ′ has dimension one over E ; let ℓ be its intersection with M . In both cases ℓ is a saturated rank-one submodule of M with deg ℓ ≥ µ ( Y ) . 149",
+   "proof": [
+    "Proof. The case rk Y = 1 is Lemma 23.1(d) . Let rk Y ≥ 2, and let Y ′ be the saturation of θ 1 Y . As θ 2 1 ∈ E ′ , the space Z = Y E ′ ∩ θ 1 Y E ′ is preserved by θ 1 ; so it is a vector space over E , and its dimension over E ′ is even. By Lemma 23.1(b) and (Index) , deg Y ′ ≥ deg Y − 1 N rk Y ln 2; and deg Res M = − 2 N ln 2 by Lemma 23.1(c) . Hence, if Y + Y ′ has rank four, Lemma 10.10(a) gives deg( Y ∩ Y ′ ) ≥ deg Y + deg Y ′ − deg Res M ≥ 2 deg Y − 1 (23.1) N (rk Y − 2) ln 2 . The case rk Y = 2 . If Z were zero, ( 23.1 ) would give 0 ≥ 2 deg Y . Hence Z = Y E ′ has dimension one over E , and Y = Res ℓ , as Y is saturated. By Lemma 23.1(c) , for ℓ in place of M , deg ℓ> µ ( Y ). The case rk Y = 3 . The dimension of Z over E ′ is at least 3 + 3 − 4 and at most three; so it is two. Thus Z has dimension one over E , Y ∩ Y ′ = Res ℓ , and Y + Y ′ has rank four. By Lemma 23.1(c) and ( 23.1 ), deg ℓ = 1 2 deg Res ℓ + ln 2 2 N ≥ deg Y = 3 µ ( Y ) ≥ µ ( Y ) ."
+   ],
+   "deps": [
+    "10.10",
+    "23.1"
+   ]
+  },
+  "23.3": {
+   "title": "Lemma 23.3",
+   "statement": "Lemma 23.3 (Expected number of steps of a composition of algorithms) . Let A be an algorithm for a problem P that calls algorithms B 1 , . . . , B l for problems P 1 , . . . , P l in which every input has a correct answer. Let T 0 , and I i and T i for 1 ≤ i ≤ l , be functions of the input of A , and suppose that the following holds whenever the calls are answered by an oracle whose answers are correct and may depend on the history. (i) Every output of A is correct. (ii) The expected number of steps of A outside the calls, where making a call counts as one step, is at most T 0 , and the expected number of calls to B i is at most I i . (iii) Every call to B i is made on an input that satisfies the hypotheses of P i , and on this input B i solves P i in an expected number of at most T i steps. i ≤ l I i T i steps. Then A solves P in an expected number of at most T 0 + P",
+   "proof": [
+    "Proof. The output of the j -th execution of B i , together with the whole execution of this call, can be realized as a function of its input, of its history and of a random element u ij , where the u ij are independent of each other and of the random choices of A ; the answer to a call to the sampling oracle is realized as a function of its history and of a random element, which is a part of u ij if the call is made within this execution of B i , and is counted among the random choices of A otherwise. If a call does not terminate, or if its input does not have the properties in (iii), we replace its output by a fixed correct answer. Fix ( u ij ). The history of a call to the sampling oracle outside the calls to the B i is then determined by the preceding random bits of A and the answers to the preceding calls of this kind; so these calls are answered by a sampling oracle, which is Gaussian if the given one is. The calls to the B i are then answered by an oracle whose answers are correct and 150 depend on the history; so (i), (ii) and (iii) hold (Definition 9.7 ), and an output is replaced only if the call does not terminate. When the calls are answered by the B i , the execution of A is the same up to the first call that does not terminate, if there is one; so (i) and (iii) also hold for calls that are answered by the B i , and (ii) follows by taking expectations over ( u ij ). By (iii) the expected number of steps of a call to B i , conditionally on its history, is at most T i , and the assertion follows from (Wald) (Section 9.3 )."
+   ],
+   "deps": [
+    "9.7"
+   ]
+  },
+  "23.4": {
+   "title": "Construction 23.4",
+   "statement": "Construction 23.4 (The algorithms RankTwo N ) . Input: a lattice Π = ( O 2 N , g ), where g is one of the metrics g r,t of Definition 17.7 , and a number κ ≥ 0 for which e 2 κ is a power of two. If N = 1: 1. Compute a Gauss-reduced basis ( b 1 , b 2 ) of Π, that is, a basis with 2 | g ( b 1 , b 2 ) | ≤ g ( b 1 , b 1 ) ≤ g ( b 2 , b 2 ). 2. If g ( b 1 , b 1 ) < e − 2 κ , return the submodule Z b 1 . 3. Otherwise return the form h whose Gram matrix in the basis ( b 1 , b 2 ) arises from that of 4 e 2 κ g by rounding the entries to nearest integers. If N ≥ 2: 1. Execute Approx (Construction 17.15 ) over O N/ 2 , for the lattice Res Π of rank four and η = 1, with RankTwo N/ 2 as the rank-two oracle. Let Y 1 be the first nonzero element of the chain that it returns, and F ′ the form on Res Π that it returns. 2. If Y 1 ̸ = Res Π and µ ( Y 1 ) > κ , return the submodule ℓ of Lemma 23.2 for M = Π and Y = Y 1 . 3. Otherwise return the form h = F of Lemma 23.1(e) .",
+   "proof": [
+    "(The source gives the argument in surrounding text.)"
+   ],
+   "deps": [
+    "17.15",
+    "17.7",
+    "23.1",
+    "23.2"
+   ],
+   "fixed": true
+  },
+  "23.5": {
+   "title": "Proposition 23.5",
+   "statement": "Proposition 23.5 (The algorithms RankTwo N ) . There is an absolute constant C a ≥ 6 such that, with the number a 0 of Definition 17.7 for this constant, the following holds for every power of two N . (a) The algorithm RankTwo N is a rank-two algorithm over O N : in every execution, for every sampling oracle, every output has one of the properties (Form) and (Rank-one submodule) of Definition 17.7 . In its executions of Approx the numbers D are at most (2 N ) C . (b) On every input of at most β ′ bits, in every execution, RankTwo N calls the sampling oracle on sampling instances of rank at most (2 N ) C and of at most (2 Nβ ′ ) C bits. If the sampling oracle is Gaussian, the expected number of steps of RankTwo N , conditionally on the history, is at most 2 C log 2 2 N β ′ C .",
+   "proof": [
+    "Proof of (a) . That the expected number of steps is finite, as required of a Las Vegas algorithm, is part of (b) , which is proved together with Lemma 23.6 . The case N = 1 . The vector b 1 is primitive, and deg Z b 1 = − 1 2 ln g ( b 1 , b 1 ); hence a submodule that is returned has degree greater than κ . Suppose that a form is returned; then x = g ( b 1 , b 1 ) ≥ e − 2 κ . For a vector z = z 1 b 1 + z 2 b 2 we have g ( z, z ) ≥ x z 2 1 − x | z 1 z 2 | + x z 2 2 ≥ 1 2 x ( z 2 1 + z 2 2 ) ≥ 1 2 e − 2 κ ( z 2 1 + z 2 2 ) . 151 The rounding changes the value of the form 4 e 2 κ g at z by at most 1 2 ( | z 1 | + | z 2 | ) 2 ≤ z 2 1 + z 2 2 ≤ 2 e 2 κ g ( z, z ). Hence 2 e 2 κ g ≤ h ≤ 6 e 2 κ g , where 6 ≤ C a ≤ a 0 . The case N ≥ 2 . We apply Theorem 17.16 over O N/ 2 , for δ = 4 and η = 1. Its assertions on outputs hold for every rank-two oracle; hence no property of RankTwo N/ 2 is required. The bound for D is ( 16.4 ) . As det g = 1, we have deg Π = 0; let h ′ be the metric of Res Π. The chain W consists of terms of the canonical filtration; so p W (1) = µ ( Y 1 ). If Y 1 ̸ = Res Π and µ ( Y 1 ) > κ ≥ 0, then deg ℓ ≥ µ ( Y 1 ) > κ , by Lemma 23.2 . Otherwise p W (1) ≤ κ , because µ ( Res Π) < 0 ≤ κ in the case Y 1 = Res Π. The algorithm Approx 3 returns a number a with 40 a h ′ ≤ F ′ ≤ 1 4 a h ′ ; so 3 5 a g ≤ h ≤ 2 a g , by Lemma 23.1(e) . • Lower bound. By Lemma 15.9(a) and Lemma 23.1(c) , ln 1 4 a ≥ 2 µ ( Res Π) = − 1 N ln 2; hence a ≥ 2, and h ≥ 6 5 g . • Upper bound. By ( 17.5 ) , for O N/ 2 and δ = 4, a ≤ exp (2 κ + 1 + 16 C c ) Θ 0 ( N/ 2) 4 , where Θ 0 ( N/ 2) = Θ 0 ( N/ 2 , N/ 2) ≤ Θ 0 ( N ) by ( 19.2 ) . We choose an integer C a ≥ max { 6 , 2 exp(1 + 16 C c ) } ; then h ≤ 2 a g ≤ C a Θ 0 ( N ) 4 e 2 κ g ≤ a 0 e 2 κ g ."
+   ],
+   "deps": [
+    "15.9",
+    "17.16",
+    "23.1",
+    "23.2",
+    "17.7"
+   ]
+  }
+ }
+}
