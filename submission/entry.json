@@ -1,4 +1,54 @@
 {
-  "edits": [],
-  "title": "Protected seed (the published proof)"
+  "edits": [
+    {
+      "fields": {
+        "proof": [
+          "Put h=2j−1, T=Tr A and choose one representative y of each antipodal pair in the j-shell. Let p(X)=X∏_(1≤a<j)(X²−a²)=Σ_l p_l X^l and K={l:p_l>0}. Distinct representatives have integral pairings strictly between −j and j, so p applied entrywise to their pairing matrix is h! I. With b on all tensor factors, the vectors φ_y=⊕_(l∈K) √p_l y^⊗l therefore have Gram matrix G≥h! I: the omitted negative terms each subtract a positive semidefinite tensor Gram matrix.",
+          "Take S=⊕_(l∈K) p_l(T/j)^(h−l) A^⊗l. The dual family ψ_y in the span of the φ_y has Gram matrix G^(-1), hence Σ_y ψ_yψ_y*≤I/h!. Cauchy–Schwarz gives 1/⟨φ_y,S^(-1)φ_y⟩≤⟨ψ_y,Sψ_y⟩. Now b(y,A^(-1)y)=∥y∥² and ∥y∥²≥j/T, so ⟨φ_y,S^(-1)φ_y⟩=Σ_(l∈K)(j/T)^(h−l)∥y∥^(2l)≤j∥y∥^(2h). Consequently Σ_y ∥y∥^(−2h)≤j Tr S/h!.",
+          "The trace is (T/j)^h Σ_(l∈K)p_l j^l≤(T/j)^h j∏_(1≤a<j)(j²+a²)≤2^(j−1)T^h. Since j·2^(j−1)≤(2j−1)! (equality at j=1 and the factorial grows faster at every increment), the representative sum is at most T^h. Double it for both signs."
+        ]
+      },
+      "id": "28.1",
+      "op": "replace"
+    },
+    {
+      "fields": {
+        "proof": [
+          "For (c), the condition ∥z−y∥≤∥z∥ and the parallelogram identity give ρ_(1/(2s))(z)≤ρ_(1/s)(y)ρ_(1/(2s))(z−y/2). Sum first over z for each nonzero y, using the shifted-mass bound A.2(a), then over y.",
+          "For (b), apply A.2(b) to A with center zero and Gaussian width 1/(2s): dividing the squared hypothesis by 8πs² bounds its quadratic threshold by ϱ². With width 1/s the same threshold is at most 4. Thus for (a), writing δ=ρ_(1/s)(Λ\\0), the part with b(y,y)≥4 contributes at most e^(−x)(1+δ). Integrality leaves shells j=1,2,3.",
+          "Put t=∥A∥/s² and v=√(Tr A/∥A∥). The hypothesis with ϱ≤1 gives 8π/t≥(v+√(2x))², hence π/t≥x/4+3v/2 since x≥18. For u=s²∥y∥² on shell j we have u≥j/t≥(2j−1)/π. With h=2j−1, monotonicity of u^h e^(−πu) on this interval gives e^(−πu)≤u^(−h)(j/t)^h e^(−jπ/t). Applying 28.1, the shell mass is at most 2j^h v^(2h)e^(−jπ/t)≤2j^h(4h/(3je))^(2h)e^(−jx/4), by maximizing v^(2h)e^(−3jv/2). The coefficients for the three shells are below 0.49, 2.6 and 65, respectively. Since e^(−x/4)<0.0112, their total is below 0.53e^(−x/4). Adding the tail and solving gives δ≤(0.53e^(−x/4)+e^(−x))/(1−e^(−x))≤e^(−x/4) for x≥18."
+        ]
+      },
+      "id": "28.2",
+      "op": "replace"
+    },
+    {
+      "fields": {
+        "deps": [
+          "1.4",
+          "27.2",
+          "28.2",
+          "28.3",
+          "5.1",
+          "7.1",
+          "A.10",
+          "B.1",
+          "B.2"
+        ],
+        "proof": [
+          "For (a), use 27.2 with R_1=12m and a uniform polynomial bit bound β′≥β; return t−z for each listed z. The list is always sound and complete with probability ≥1−ε. Its size bound uses R=max(10m,144m²+5)≤147m² and q=⌈240m^(5/2)⌉. By monotonicity of N and 5.1(c) with auxiliary rank bound 2m, (2m+1)q N(m+1,147m²)poly(β) is at most T: replacing m by 2m in that estimate adds only O(log(4m)) to its logarithm. The size bounds steps and qubits.",
+          "For (b), use ⟨y,y′⟩=b(y,Σy′), so A=Σ^(-1), and apply B.1 with center Σ^(-1)c and a polynomial bit bound on the new Gram matrix and center pairings b(c,e_i). For each coset of Λ in its grid L, use 27.2 on its representative in [0,1)^m with error δ=2^(-8)ε², and keep the unique least ⟨·,·⟩-norm list member if it exists, as in 28.3. Use exact rational squared norms. The list length is polynomial: squared b-distances of distinct list points are integers in [1,4], so the degree-eight products ∏_(k=1)^4(b(X−z,X−z)−k) for those points are independent by evaluation on the list. Their space has dimension binomial(m+8,8). The coordinates have polynomial bit lengths by the input Gram eigenvalue bound and the radius condition. In the Gaussian on L of width 1/2, a vector with b(z,z)<1 and strictly closer to zero than to every other lattice vector is returned on its coset whenever the list is complete.",
+          "Take x=14 ln(2/ε)>18. The width hypothesis is exactly the condition of 28.2 with s=ϱ=1. Parts (b,c) bound the Gaussian mass fraction of excluded grid vectors by e^(−x)+δ_Λ, where δ_Λ=ρ_1(Λ\\0), and (a) gives δ_Λ≤e^(−x/4)≤2^(-5)ε². Hence the decoder error δ_C in B.2 is at most δ+e^(−x)+δ_Λ, with e^(−x)≤2^(-26)ε². In particular δ_C≤1/2, δ_Λ≤1/3 and 2δ_C+3δ_Λ<ε²/4. By B.2 the B.1 circuit is within ε of the width-one Gaussian state of the Euclidean dual at Σ^(-1)c.",
+          "Under 7.1(a) this is the required Gaussian on Λ♯, using the same integer coordinates, since ⟨Σ^(-1)y′,e_i⟩=b(y′,e_i). The coordinate representatives in B.1 have poly(β) bits since log M and the center pairings do. Hardwire the inputs by preparing and clearing their basis registers. The decoder has the bound of (a) at polynomially enlarged bit length; B.1 uses its coherent implementation and inverse with polynomial overhead, still within T by the estimate in (a). Measuring gives statistical error at most ε≤√ε by A.10(c)."
+        ]
+      },
+      "id": "26.1",
+      "op": "replace"
+    },
+    {
+      "id": "28.4",
+      "op": "remove"
+    }
+  ],
+  "title": "Independent proof cuts across the course"
 }
