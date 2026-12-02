@@ -4,15 +4,15 @@
       "check": "lattice_gate",
       "inputs": {
         "entry": [
-          "eNqrVkrNKymqVLKqVkpNySwpVrKKjtVRKsksyUlVslIKKMovSU0uSU1RKE4FEholGakKBaVJOZnFGUBuQVF+fpqmUq2OUkFiEdAYJau80pycWgC4zh0y"
+          "eNpVVM1qGzEQfpVhTw41m6zz1zrkVAg0BNpDDoGSg7Iae9VopUWS6zoh0FPJubc+RaHnPk2epN9IGzcB49GM5uebb0Z7X7FLYVPN7yvWJsVq/vm+Whi2OopN8yCmar+pm2oq4lDEu/otxEHd7InYq/dFNPWsiFE7KOKwiCMRs5wF4qCIo+p6Wg3B+4UU+SQHwu+yYx+4J5Q7ppo+RN9zCoYjXdHTj5/y//0P9WqQ06/f5F3yo1HUE1qb1BHSDT6aZLwjATdRO5Q6E2lpviJV6pgWJsREae1JxchBXKMAENdaYFBgOIyWKSmnaXIjp4W31q9pEXy/hSut4yLQBZ2OyCTgIgM7fQXQLEYVcJxPZFziZVCWEC06KgblbsmhFIAGLo74z1RsajrLdSzu1/neosKMvkAfVEg0aXdGjLGAfO8DVBU2AvNIeikUWJWSaRlwUDN1KlG79YwqmbgYeQfuXYjHvyh0Rm4X1WZ0s6EL7nslSQ+Fo8wQap/k5D5oDiUxkzaxDaY3TrlEy+BXw/+0mhMHXI1zia2yxi3LCFoVWXIUHi1GoletOPqCN19ZmudIWYoGwCbNGzqnHaFNuS1t4ntV1uVl78+Z89qktZjydvjQl4jM1jldovWnx584SZvnKFP0psY6C1RQrzDGoaOOlWZNH8NSOXOn8hIal9MOQaatKSaVuMfzAyALslfgMZg7dNZhs7yMnSK326XMsWqAFaRihcVggmzoyqZxyt4xsOXYk7wIMW8u+pWhlGUuKJ7DWiNY1I1HQmURX7bcSaax6LOrUz1cM9jcCrgvoDdC8yqyrqvrh2lldDWXT8UxWPEDzoEHq1quHvDak0mWYXv5xuek8VaRbBisQX+slzJfdcuutIUPE/G3/Jo9qr1idct5hdJQQGg1dytrH/4BD+eeXA=="
         ]
       }
     }
   ],
   "claims": [
-    "The supplied manuscript establishes every protected target listed in checkers/targets.json (all 29 of them), with its exact printed statement, under rules.md.\nLATTICE-STATE 87c12849e072201decf4a721833cabd647c6f3fb4084566fd7106041b4271e88 DEPTH 0 LINES 7269"
+    "The supplied manuscript establishes every protected target listed in checkers/targets.json (all 29 of them), with its exact printed statement, under rules.md.\nLATTICE-STATE 56415d53b1245f2ee4e9d88b99fe378c1c962520d747920e632ea7e5868613ab DEPTH 1 LINES 7054"
   ],
   "experiments": [],
-  "title": "Protected seed (the published proof)",
+  "title": "Theorem 31.7: drop supplier edges taken from its expository Organization paragraph",
   "version": 1
 }
