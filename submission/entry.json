@@ -1,4 +1,25 @@
 {
-  "edits": [],
-  "title": "Protected seed (the published proof)"
+  "edits": [
+    {
+      "fields": {
+        "deps": [
+          "31.1",
+          "31.5",
+          "4.10",
+          "41.2",
+          "41.3",
+          "41.4",
+          "41.5",
+          "41.6"
+        ],
+        "proof": [
+          "Proof of Theorem 31.7 . Isometries X → X ′ map X ♯ onto X ′ ♯ ; with Proposition 41.2(a) this gives the first two assertions of (a) . The rest of (a) , and (b) , follow from Theorem 41.3 for L = X ♯ and L ′ = X ′ ♯ ; if X ′ is not integral or not of rank n , there is no isometry. For L l , where l = 2 j , part (c) follows from Corollary 41.6 , as the lattice X of that corollary satisfies X ♯ /X ∼ = F n/ 2 2 by Lemma 41.5(a) and (c) ; the order of the discriminant group X ♯ /X determines the scaling. The case of L ′ l reduces to that of L l : the map 1 2 (1+ J ) is an isometry of X onto the lattice L ′ l with twice the form of X , as J T = − J and J 2 = − 1.",
+          "The paragraphs headed Further results and Organization in the printed statement belong to the introduction of Section 31: they announce results proved elsewhere (Corollaries 39.8, 42.4 and 42.6, Theorem 40.3, Proposition 42.1) and summarize how other sections depend on one another. They are not assertions of Theorem 31.7, whose assertions are (a), (b), (c) and the reduction of other scalings proved above; no result named only in those paragraphs is used."
+        ]
+      },
+      "id": "31.7",
+      "op": "replace"
+    }
+  ],
+  "title": "Theorem 31.7: drop supplier edges taken from its expository Section 31 introduction"
 }
