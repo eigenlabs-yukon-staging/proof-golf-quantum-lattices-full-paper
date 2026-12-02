@@ -1,5 +1,32 @@
 {
   "course": "d7b5e88f68e5c8023daceda4601c37080d7c9f3287deead9c4003cf580a7d3c0",
-  "delta": {},
-  "depth": 0
+  "delta": {
+    "37.13": {
+      "deps": [
+        "32.11",
+        "32.13",
+        "32.15",
+        "32.16",
+        "32.4",
+        "32.9",
+        "35.3",
+        "35.4",
+        "37.1",
+        "37.12",
+        "37.3",
+        "37.8",
+        "A.10",
+        "A.8"
+      ],
+      "proof": [
+        "Proof. By Proposition 32.15 it suffices to construct, for 1 ≤ i ≤ ℓ, a preparation circuit U_i for HΓ(2^{i+1}r) that applies Prep at most h times, with error at most h(ε_1+δ), size at most h poly(T) and space at most poly(T). Step 1: preparation circuits. Here a preparation circuit for a subgroup K of Γ or of Γ×Γ is as in Definition 32.13, with K in place of HΓ_i and, for Γ×Γ, with Γ×Γ in place of Γ. We define recursively unitary circuits on fresh qubits: preparation circuits U(a), each ending with the embedding into ϱ⊗1 for Γ, and U_2(i), each ending with this embedding for Γ×Γ, whose group register is two group registers for Γ; inside a circuit the preparation circuits are applied successively. (1) U(2^κ r) applies Prep and then the embedding of U into ϱ⊗1 to its register. (2) If Γ(a)/Γ(a′) is a central elementary abelian normal section with µ generators, U(a) is obtained from U(a′) by conversion if it consists of µ+1 applications of U(a′), the operations of Proposition 32.9(a), and the embedding of the representation controlled by y into ϱ⊗1. (3) For i ∈ {κ−2, κ−3}, U(a(i,i+2)) is obtained from U(2^κ r) by successive conversions along 2^κ r, a(κ−1,κ), a(κ−2,κ), a(κ−2,κ−1), a(κ−3,κ−1), up to a(i,i+2); U_2(i) applies U(a(i,i+2)) twice and then, to the two distinguished group registers, the embedding of the representation of Lemma 32.4(b) into ϱ⊗1. (4) For 3 ≤ i ≤ κ−4, U_2(i) carries out w_W applications of U_2(i+2), then W_i, then applies to the distinguished group registers of these applications and the qubits of o the embedding of the representation of Proposition 37.12 into ϱ⊗1. (5) For these i, U(a(i,i+2)) carries out µ_c+1 applications of U_2(i), applies to their registers (on each, γ ∈ Γ acts as (γ,γ)) the operations of Proposition 32.9(a) for the normal section Γ(a(i,i+2))/Γ(a(i+1,i+2)), and then the embedding into ϱ⊗1 as in (2). (6) For 3 ≤ j ≤ κ−4, U(2^j r) is obtained from U(a(j,j+2)) by successive conversions along a(j,j+2), a(j,j+1), 2^j r; U(4r) from U(8r) by conversion; and for j ≥ κ−3, U(2^j r) from U(2^κ r) by successive conversions along 2^κ r, 2^{κ−1} r, …, 2^j r. All these normal sections are central (Lemma 37.3(b), Proposition 35.3(b)). Let U_i = U(2^{i+1} r).",
+        "Step 2: the prepared states. For each circuit let h′ and t′ be its numbers of applications of Prep and of the W_i; for U(2^κ r), h′ = 1 and t′ = 0. By induction on the recursion depth: t′ < h′; U(a) maps |0⟩ to within h′ε_1 + t′δ of a state hiding HΓ(a); and U_2(i) maps |0⟩ to within the same distance of a state hiding (H×H)∇(Γ(a(i,i+2)), Γ(2^{i+2}r)) if i ≤ κ−4, and HΓ(a(i,i+2)) × HΓ(a(i,i+2)) if i ≥ κ−3. As all operations are unitary, replacing the outputs of the applied preparation circuits by these states changes the result by at most the sum of their distances; for these states the assertions follow from Proposition 32.9(a), Lemma 32.4(b), Proposition 37.12 (with V_2 = Γ(a(i+2,i+4)), V_3 = Γ(2^{i+4}r)) and Lemma 37.8, each with Lemma 32.11. If a circuit carries out n′ ≥ 2 applications of a preparation circuit with values t″ < h″, then t′ ≤ n′t″ + 1 ≤ n′(h″−1) + 1 < n′h″ = h′.",
+        "Step 3: applications of Prep. Let p(i) be the number in U_2(i). Then p(i) ≤ 2(D+1)^4 for i ≥ κ−3 and p(i) = w_W p(i+2) for i ≤ κ−4, so p(i) ≤ 2(D+1)^4 w_W^{⌊(κ−2−i)/2⌋}. For 3 ≤ j ≤ κ−4 the number in U(2^j r) is (µ_b+1)^2(µ_c+1)p(j) ≤ (D+1)^3 p(j); for j = 2 there is a further factor D+1, and for j ≥ κ−3 it is at most (D+1)^3. Hence every U_i applies Prep at most h times.",
+        "Step 4: size and space. These are bounded as in the proof of Theorem 32.16: all representations except U act on group registers; the strings of Definition 35.4, for the basis of Definition 37.1, representing values of the maps ϕ of Lemma 37.3 consist of the bits of the argument and zeros, in positions depending only on µ_c, µ_b, κ and the normal section; the selection circuits have size poly(T), as w_W ≤ poly(T); every preparation circuit except U(2^κ r) applies at least two preparation circuits, so it contains fewer than 2h′ such applications; and the nesting depth is at most 2ℓ. Outside Prep and the circuit for the controlled action of U, the gate diag(1,1,1,e^{2πi/16}) of Definition A.8 and its inverse occur only in the quantum Fourier transforms and their inverses in the W_i. Replace each by a phase shift as in Fact A.10(b), so accurate that each W_i changes by at most 2^{−d}/h. Then the error of U_i is at most h′ε_1 + t′(δ + 2^{−d}/h) ≤ h(ε_1+δ), as t′ < h′ ≤ h and 2^{−d} ≤ δ, and W_i has size poly(T), as log h ≤ poly(T)."
+      ],
+      "statement": "Theorem 37.13 (Stabilizers in Γ(2 r )) . Let µ c , µ b and the basis of r be as in Definition 37.1 , let κ ≥ 7 , and let Γ = Γ(2 r ) have the series of Definition 35.4 for j 0 = 0 and this basis, of length ℓ = κ − 1 and with all numbers of generators equal to D . Let T , U , Prep , Ψ and ε 1 225 be as in Theorem 32.16 , for this series and the image H of O( L ; 2 r ) , and let 1 ≤ d ≤ T be an integer. Then the assertions of Theorem 32.16 hold with δ = 4 · 2 − d/ 2 , S = ¯ µ ℓ (1 + ℓD ) h, h = 2 ( D + 1) 8 w ⌊ ( κ − 5) / 2 ⌋ , W where w W = 6 µ c + 2 µ 2 b + (2 d + 4) µ b + 6 d ; the elementary operations of the circuit can be computed, in poly ( T ) steps each, from T , µ c , µ b , κ , d and the given algorithms and circuits.",
+      "title": "Theorem 37.13"
+    }
+  },
+  "depth": 1
 }
