@@ -1,16 +1,18 @@
 {
   "base_state_sha256": "87c12849e072201decf4a721833cabd647c6f3fb4084566fd7106041b4271e88",
-  "cut_lines": 0,
-  "depth": 0,
+  "cut_lines": 26,
+  "depth": 1,
   "errors": [],
-  "lines": 7269,
+  "lines": 7243,
   "obligation_ids": [
-    "baseline-source"
+    "integrity-dependencies",
+    "proof-34_2",
+    "proof-A_11"
   ],
-  "packet_bytes": 91734,
-  "packet_sha256": "59cf11c9f3629d5fe601ffc682f371218b3012359adfae04e43f3fdb2564847c",
+  "packet_bytes": 37243,
+  "packet_sha256": "39e795ccf82c15567c53901ba0872bf10007e079ca4c4b43027cb75864a4f28f",
   "parent_lines": 7269,
   "parent_state_sha256": "87c12849e072201decf4a721833cabd647c6f3fb4084566fd7106041b4271e88",
   "passed": true,
-  "state_sha256": "87c12849e072201decf4a721833cabd647c6f3fb4084566fd7106041b4271e88"
+  "state_sha256": "fcccdc1b3fee7a9ed4f7cf6eee27567915bb2d02a77876256d81512d09ef4012"
 }
