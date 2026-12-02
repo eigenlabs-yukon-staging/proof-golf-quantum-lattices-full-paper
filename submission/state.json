@@ -1,5 +1,33 @@
 {
   "course": "d7b5e88f68e5c8023daceda4601c37080d7c9f3287deead9c4003cf580a7d3c0",
-  "delta": {},
-  "depth": 0
+  "delta": {
+    "20.6": {
+      "deps": [
+        "20.1",
+        "20.2",
+        "20.5",
+        "20.7",
+        "20.8"
+      ],
+      "proof": [
+        "Proof. Step 1: the spaces I α . By (Isotypic components) , R α R ∗ α is a scalar Π α . For y ∈ V λ ( α ) and x = R ∗ α y we have ∥ x ∥ 2 = ⟨ R α R ∗ α y, y ⟩ = Π α ∥ y ∥ 2 and R α x = Π α y . Hence Π α > 0, as R ∗ α ̸ = 0, and R α maps I α onto V λ ( α ) and multiplies the norms of the vectors of I α by Π 1 / 2 α . By (i), R α ′ vanishes on I α for α ′ ̸ = α , and the I α are orthogonal to one another, as ⟨ R ∗ α y, R ∗ α ′ y ′ ⟩ = ⟨ R α ′ R ∗ α y, y ′ ⟩ . They span X , since a vector that is orthogonal to all I α is annihilated by all R α , hence zero by (i). This proves (Decomposition) , (b) and, with (Independence of the place) , (c) . Step 2: integrality. Let α ′ ≤ α ; we show that π α = R α on I α ′ . The maps R α ′′ with α ′′ > α vanish on I α ′ . Hence pr λ ( α ) ◦ π α = R α on I α ′ , by (iii), and it remains to show that π α ( I α ′ ) ⊆ V λ ( α ) . If this space is not zero, it is isomorphic to V λ ( α ′ ) , and λ ( α ′ ) ≤ λ ( α ), by ( 20.1 ) . The two shapes are equal, as otherwise α < α ′ , by (ii). Hence π α ( I α ′ ) is V λ ( α ) , the only subrepresentation of T λ ( α ) that is isomorphic to V λ ( α ) . With (b) this is (Integrality) , and (a) is proved.",
+        "Pieri’s formula (used in Lemma 20.12) is the one-column case of (Multiplicities) of Fact 20.8: a semistandard tableau of shape ω_c is a set S of c elements, of weight ϵ_S, and it is µ-dominant if and only if µ + ϵ_S is a shape (Definition 20.7(c)). Hence, by (Isotypic components) of Fact 20.2, V_µ ⊗ ∧^c is isomorphic to the direct sum of the V_{µ+ϵ_S}, each with multiplicity one, over the sets S of c elements such that µ + ϵ_S is a shape."
+      ],
+      "statement": "Proposition 20.6 (A criterion for weak Weyl filtrations) . Let ν, ν ′ be shapes and X = V ν ⊗ V ν ′ ⊆T ν ⊗T ν ′ . Let A be a finite totally ordered set, and ( λ ( α ) , R α , π α ) α ∈A a family of shapes, equivariant maps R α : X → V λ ( α ) with R α ̸ = 0 , and elementary natural maps π α : T ν ⊗T ν ′ →T λ ( α ) , such that (i) R α R ∗ α ′ = 0 for α ̸ = α ′ , and no vector of X other than 0 is annihilated by all R α ; (ii) if λ ( α ′ ) < λ ( α ) in the dominance order, then α < α ′ ; (iii) on X the map pr λ ( α ) ◦ π α − R α is a linear combination of maps R α ′′ with α ′′ > α and λ ( α ′′ ) = λ ( α ) . Let Π α be the rational number with R α R ∗ α = Π α , let I α = R ∗ α V λ ( α ) , and X ≤ α as in (Integrality) . (a) The family is a weak Weyl filtration of X . α ′ ≤ α I α ′ . (b) X is the orthogonal sum of the spaces I α , and X ≤ α = L (c) Π α > 0 , and ∥ R α x ∥ = Π 1 / 2 α ∥ x ∥ for x ∈ I α ; the map R α vanishes on I α ′ for α ′ ̸ = α . At every place the sum in (b) is orthogonal, and ∥ R α x ∥ v = Π 1 / 2 α ∥ x ∥ v for x ∈ I α .",
+      "title": "Proposition 20.6"
+    },
+    "A.7": {
+      "deps": [
+        "A.2",
+        "A.5",
+        "A.6"
+      ],
+      "proof": [
+        "Proof. Let e be a unit vector that is orthogonal to the subspace, and B the operator that multiplies e by 2^{−1/2} and fixes the vectors orthogonal to e. As ∥B^{−1}y∥² = ∥y∥² + ⟨y, e⟩², the expectation of exp(−π⟨y, e⟩²/ς²) is ρ_ς(B^{−1}M)/ρ_ς(M). The probability that y lies in the subspace is at most this expectation. By (Poisson) of Lemma A.2, ρ_ς(M) ≥ ς^r/det M and ρ_ς(B^{−1}M) = 2^{−1/2} ς^r (det M)^{−1} ρ_{S′}(M∗) for the form S′(z, z) = ς²∥Bz∥². Hence the ratio ρ_ς(B^{−1}M)/ρ_ς(M) is at most 2^{−1/2}(1 + ρ_{S′}(M∗ \\ 0)). For the inner product b of M_R we have Tr(S′^{−1}b) = (r + 1)/ς² and ∥S′^{−1}b∥ = 2/ς², and for x = 4 we have √(r + 1) + (2x · 2)^{1/2} ≤ √r + 5. Hence Lemma A.5, for M∗, S′, λ_0 = λ_1(M∗) and x = 4, gives ρ_{S′}(M∗ \\ 0) ≤ 2e^{−4}; and 2^{−1/2}(1 + 2e^{−4}) ≤ 3/4. Lemma A.7 is [Reg09, Lemma 3.15] with a hypothesis on λ_1(M∗) in place of the hypothesis on the smoothing parameter (Definition 11.3), and with a different constant; compare Lemma A.6(b). The lemma of [Reg09] goes back to Micciancio and Regev (conference version of [MR07]; see [Reg09, Section 3.3])."
+      ],
+      "statement": "Lemma A.7 (Proper subspaces and the first minimum of the dual lattice) . Let M be a Euclidean lattice of rank r , and ς > 0 a number with (2 π ) 1 / 2 ς λ 1 ( M ∗ ) ≥ √ r + 5 . Then a vector y ∼D M,ς lies in a given proper subspace of M R with probability at most 3 4 . 249",
+      "title": "Lemma A.7"
+    }
+  },
+  "depth": 1
 }

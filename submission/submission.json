@@ -4,15 +4,15 @@
       "check": "lattice_gate",
       "inputs": {
         "entry": [
-          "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"
+          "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"
         ]
       }
     }
   ],
   "claims": [
-    "The supplied manuscript establishes every protected target listed in checkers/targets.json (all 29 of them), with its exact printed statement, under rules.md.\nLATTICE-STATE 87c12849e072201decf4a721833cabd647c6f3fb4084566fd7106041b4271e88 DEPTH 0 LINES 7269"
+    "The supplied manuscript establishes every protected target listed in checkers/targets.json (all 29 of them), with its exact printed statement, under rules.md.\nLATTICE-STATE 7734b20ffc1677412cdcfd782b3560acf5bd20a9a7f3701acc262b6b7c4afd11 DEPTH 1 LINES 7244"
   ],
   "experiments": [],
-  "title": "Protected seed (the published proof)",
+  "title": "Remove misfiled proofs of the fixed Facts A.10 and 20.8 from Lemma A.7 and Proposition 20.6",
   "version": 1
 }
