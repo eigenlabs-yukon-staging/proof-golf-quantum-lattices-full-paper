@@ -1,4 +1,26 @@
 {
-  "edits": [],
-  "title": "Protected seed (the published proof)"
+  "edits": [
+    {
+      "fields": {
+        "proof": [
+          "Since r commutes with π_L, the shift conditions need only be checked at 0 ≤ i < 2s. The filtration is descending, and its shifts satisfy p_a p_b ⊆ p_(a+b). Since 2L ⊆ F_(2s), we have 2r ⊆ p_1. Since F_(2se) = π_L^e L ⊆ 2L, we have p_(2se) ⊆ r ∩ 2End(L) = 2r (division by two preserves commutation). Thus q_0 = p_1, q_(j_0) = 2r, and q_j² ⊆ q_(j+1), q_0 q_j + q_j q_0 ⊆ q_j by the shift law modulo 2r, giving admissibility. When the specified factors have order two, so do all successive F factors, by the graph definition and periodicity. The maps induced on F_i/F_(i+1) → F_(i+a)/F_(i+a+1) for 0 ≤ i < 2s embed p_a/p_(a+1) in a product of 2s groups of order two. Multiplying indices from a = 2^j through 2^(j+1) − 1 bounds the order of q_j/q_(j+1) by 2^(2s·2^j).",
+          "An Ω-isometry commutes with π_L and permutes the summands. On each even layer F_(2i), the requirement (h−1)F_(2i) ⊆ F_(2i+1) forces h to preserve F_(2i) (inclusion implies equality by index). Its induced action on the quotient by F_(2i+2) is therefore defined, since the next even layer is also preserved, including F_(2s) by commutation. Identify that quotient with W ⊕ W via θ_(i+1) on the first factor, where W = V′_i/V′_(i+1). The odd layer is the diagonal. In the swapping case the induced action has the form (a,b) ↦ (B b,A a). Testing (a,0) and (0,b) forces A = B = −I = I, because 2Λ ⊆ πΛ and likewise for Λ′. Conversely the swap has difference from identity in the diagonal and vanishes there. In the preserving case the action is diagonal by blocks, so the same tests force both blocks to be identity, which also suffices for both shift conditions. Preservation of F_(2i) gives the stated equalities of the individual V layers under the corresponding component isometries. Commutation gives the endpoint equalities and extends the checks by periodicity. This yields (b) and (c)."
+        ]
+      },
+      "id": "40.2",
+      "op": "replace"
+    },
+    {
+      "fields": {
+        "proof": [
+          "By 10.7(c) the M≥t form a chain. It is finite because strict inclusions of saturated submodules increase rank, and 10.7(a) gives both endpoints. The disjoint intervals (µmax(M/M_i), µmin(M_i)] from 10.7(a) partition ℝ, so adjacent intervals meet at µmax(M/M_(i−1)) = µmin(M_i), using the infinite endpoint conventions. This common value bounds µmax(Q_i) above and µmin(Q_i) below since Q_i is a submodule of M/M_(i−1) and a quotient of M_i. Thus it equals µ(Q_i), with strict decrease because each interval is nonempty. Duality gives the final equality of (10.3).",
+          "For any saturated filtration with semistable factors of strictly decreasing slopes c_i, iterating 10.7(d) bounds the minimum slope of its i-th term below by c_i and the maximum slope of the remaining quotient above by c_(i+1). Hence 10.7(a) identifies that term with M≥t on c_(i+1) < t ≤ c_i, with infinite endpoints as before. This proves uniqueness. The annihilator filtration in reverse order and the induced filtration of M_b/M_a satisfy the same characterization by duality and the induced quotient metrics, respectively.",
+          "By Finiteness the upper hull is polygonal: ranks are integers in [0,r], and at each attained rank the maximum degree is attained. The functional deg − t rk is maximized by M≥t and every maximizing saturated submodule is contained in it by 10.7(b). Its point is therefore the right endpoint of the supporting face, hence a vertex. Conversely every upper vertex is exposed by a slope t between adjacent edge slopes, or beyond the extreme edge slope at an endpoint. A submodule at that vertex is contained in M≥t and has equal rank, hence equals it by saturation."
+        ]
+      },
+      "id": "10.8",
+      "op": "replace"
+    }
+  ],
+  "title": "Quotient actions and slope filtration"
 }
