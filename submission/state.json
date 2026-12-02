@@ -1,5 +1,19 @@
 {
   "course": "d7b5e88f68e5c8023daceda4601c37080d7c9f3287deead9c4003cf580a7d3c0",
-  "delta": {},
-  "depth": 0
+  "delta": {
+    "37.10": {
+      "deps": [
+        "32.2"
+      ],
+      "proof": [
+        "Write E for the mod-two reductions of the columns v_t, W for the affine solutions to Ly=l_0 and Ey=bar(f_0), and D for the common kernel. Reject with flag 1 unless the stacked binary matrix has full row rank. Put g(z)=Σ_t z_t v_t and B(y,z)=Σ_t y_t z_t bar(v_t). For binary addition, f(y+z)=f(y)+g(z)+2B(y,z) modulo four. On D, g=2γ and the same expansion makes B the polar form of γ.",
+        "Construct a subspace U of D of dimension n″+d on which B vanishes. After j basis choices, the common B-orthogonal space in D has dimension at least dim D−jn″>j for j<n″+d. It contains the current span, since B(z,z)=Ez=0 on D. Choose the first reduced-echelon basis vector outside that span. Thus U depends only on L,E. On U, γ is linear, and a translate y+z with y in W and z in U solves the system exactly when M_y z=f(y)/2, where M_y=γ+B(y,·) on U. The number N_y of such z is constant on y+U and, when positive, is at least 2^d.",
+        "Using reversible elimination and 32.2, prepare y_1 uniformly on W and then z uniformly on the affine solution set for M_(y_1), setting flag 1 on an empty set. Uncompute the classical work registers after preparation and replace y_1 by y=y_1+z. For each actual solution y the flag-zero amplitude is (|W|N_y)^(-1/2) for every z in U, since all possible starting points y+z have the same count. Invert the uniform preparation on U to clear z. The resulting squared amplitude is |U|/(|W|N_y) ≤ 2^(n′+2n″−n), with zero amplitude on nonsolutions. All elimination and affine preparations have polynomial size, using the input read-only as control.",
+        "For random input the stacked matrix fails full rank with probability at most (2^(n′+n″)−1)2^(−n) ≤ 2^(−d), by a union bound over nonzero row combinations. Given L,E and the right sides, the high bits of v_t are independent uniform vectors. Their contribution to M_y is the restriction of a uniform linear map on the binary n-space to U. Thus for each y in W the map M_y is uniform, and the probability that any nonzero output functional vanishes on its image is at most (2^n″−1)2^(−n″−d) ≤ 2^(−d). Surjectivity guarantees a nonempty translate. Averaging over the uniform starting point and including the rank failure gives expected flag-one mass at most 2·2^(−d)."
+      ],
+      "statement": "Lemma 37.10 (Solutions of a system modulo 2 and 4) . Let d ≥ 1 and n ≥ n ′ + n ′′ + ( n ′′ + 1)( n ′′ + d ) . There is a unitary circuit of size poly ( n ) that uses a register containing a system modulo 2 and 4 of type ( n, n ′ , n ′′ ) only as a control and maps | 0 ⟩ to X y r ( y ) 1 / 2 | y ⟩| 0 ⟩| 0 ⟩ + | Ξ ⟩| 1 ⟩ , where the last qubit is a flag qubit, Ξ is a vector, and the numbers r ( y ) have the following properties. (a) 0 ≤ r ( y ) ≤ 2 n ′ +2 n ′′ − n for the solutions y , and r ( y ) = 0 for all other y . (b) Let the system be random, and let the n pairs ( l t , v t ) , where l t is the t -th column of L , be independent and uniform in F n ′ 2 × ( Z / 4) n ′′ , and independent of ( l 0 , f 0 ) . Then the expectation of 1 − P y r ( y ) is at most 2 · 2 − d .",
+      "title": "Lemma 37.10"
+    }
+  },
+  "depth": 1
 }

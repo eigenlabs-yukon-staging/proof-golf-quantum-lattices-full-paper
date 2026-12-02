@@ -4,15 +4,15 @@
       "check": "lattice_gate",
       "inputs": {
         "entry": [
-          "eNqrVkrNKymqVLKqVkpNySwpVrKKjtVRKsksyUlVslIKKMovSU0uSU1RKE4FEholGakKBaVJOZnFGUBuQVF+fpqmUq2OUkFiEdAYJau80pycWgC4zh0y"
+          "eNptVkFu3DYUvcqHVjMYjWJPFgWMToE6dosASVukHXhRJAOORI1oS6RKUuNo7ABdttteoT1Bvcg+B/AhcpK+T0pjO+giyYiUPt9/7/3H3CRSe9snJzeJLJR3ycmvN0mpZF04XmutMSXWkgurvKRzKo0lX0lqTDH314asLLrcK6MdmTLs5KbuGjzu1j6li8MHoiyVluSwG1/3hl71y3p9REIXdN4vN8JOyvXRNA0LZ4cvc9M0RtOVtFrWGb2RlzL3dK18RWUttnRMna6lc+Fl50V+JQvaKC1sT43wVr2nSjgqu7oma67JCn2V0U+dp+1kP13e/732tMcfAA4nn076dFzvhz3Ghv1pRt8B1VBcFGAMvaRUTvoZPsE/0xkXnS1iEaapqw1a6WxGP2o6S2m7XNzfhYMCXtFIku9boR0qAe+VdHQatlpTC8ssNEzt/V2WpMkLMOctGCdBrtu4VuSSVrx/xn8VqpGxkP78+92sIPy6rlReoeROaOUq6TL6tvTS0iWacspRXhmVS5c+5vp0bqyvzNZoUVM8RAF84PHhDOGplsJ5XqKzz3/8dcmnfnMZlLv8OkLI6KVHWe2F0lGivLMWpuO6oM4pjeqnkz1zfr5fHjHms4xeVMY4GT4olcUhwWmymMu8kjXeieh38AJOM513quDXRSyc0S9V50BNIVupC7hT1z2XfpWeByVWKSglVKhhS2Gj6QR5uMPVAl6HotFkPfd+Efb3/HPFJt7JwW+987KBgiL3OOC6kpper3vaBzM8W6S8ZCWvLe/vZmyLTx+nDGTFECXprtlAjR/wDQR0HbTaM6yclRagCa/2sxUfn8byrXGw3U6m/NpBg8W7gg2yAp9bcLWT1qlNDW/VqoFdfRAMLTxfZADVWtkKwOrXPD2KTRbpuRidqQHjyc7/DDE56YPYr9cTVMLkYsEzgGEww5kkm9b3vJXRSsNhbeejsHktnFM5PHZt7BVQbxXYtOgqODSCfICOx5qtyKA3PfVL/Jjt40hKAeKgQceGHeH10T7AMt9La0g0ba18B5+AucntxS1Yn76bzI+fLaahD6atH1QerSkQG6A8sglJbGiwNUp7F0xSiZ18mOXcdBqNvtQo5cPywOKTdlh/TsAc4lnaRytY6bo6VHe/dVCneAr4dnX7bARNn//8B5JPMGP/zhY8aRg/DQGCY79oluMAbhqTFwGAlr70xSDtI5AudoYY6rVpFBOr9nBdFyzGnSkNKQFbFPMwXiLY1ltTsxVZFkxTYZrhxcf5PARzKVQ9RjNiOcLHpbMRGwX0Pfu7MbD3ZGyWe52i2eMpVkLTIxd4KMAAnCGYc44IaIEMhBJMQGCFLwBYcDO0DjK+xyiFWDhkslXbCimCPBlSscICQt+HOy5cE5abj9HCUTZKHNPIBTmVjWSoTTQj1OZgUDE3oDW28miGMiIOJWIcgZ92HLrhttHzGMSosxrSrRyNP0RUuJjx4XDOUDI9NPaY2JCUQvcHZhChLFLZ6YAKco83BgPh5lUjtnIInVGUwXoHNeJj8VSUjH7uLN/aasdHb2FuJJtEZcHHx3w4JC/8CcXEll0WtHs8RE8HMHSGKa27YvRksBHbqoNGW8U5jesVZ8N0IQlwHkhyD10sPn08AE3efkgTVSQnyfOvsuMjuNi0eBiSJ/nwNk288rXE2unwn4A4NyP6kIo8etImKMUhq31youHwD/8BHLlkEw=="
         ]
       }
     }
   ],
   "claims": [
-    "The supplied manuscript establishes every protected target listed in checkers/targets.json (all 29 of them), with its exact printed statement, under rules.md.\nLATTICE-STATE 87c12849e072201decf4a721833cabd647c6f3fb4084566fd7106041b4271e88 DEPTH 0 LINES 7269"
+    "The supplied manuscript establishes every protected target listed in checkers/targets.json (all 29 of them), with its exact printed statement, under rules.md.\nLATTICE-STATE dd9f4b35ef5615fbdf76e5e2c97f62cda556cdaaa39090b08de636dbe933b214 DEPTH 1 LINES 7254"
   ],
   "experiments": [],
-  "title": "Protected seed (the published proof)",
+  "title": "Binary affine translation sampler",
   "version": 1
 }
