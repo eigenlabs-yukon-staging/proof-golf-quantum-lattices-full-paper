@@ -1,4 +1,60 @@
 {
-  "edits": [],
-  "title": "Protected seed (the published proof)"
+  "title": "Specialize Proposition 25.15 to the rank-one bound used by Theorem 25.1",
+  "edits": [
+    {
+      "op": "replace",
+      "id": "25.15",
+      "fields": {
+        "statement": "Proposition 25.15 (Rank-one submodules of a Weyl module). Let U be a lattice of rank δ ≥ 1 over the ring of integers of a number field E, let ν ≠ 0 be a shape, and let Y be a saturated rank-one submodule of L_ν(U). Then deg Y ≤ p_U(ν) + ½ ln d(ν).",
+        "proof": [
+          "Proof. Let y ≠ 0 be a vector of Y, and ξ = (X_k, x_k)_{k≤ℓ} the weighted flag that is optimal for y (Definition 25.10, Lemma 25.11), so that w(y, ξ) = ∥ξ∥²; put x_{ℓ+1} = 0. Let Y = c y with a fractional ideal c. Let j be as in Proposition 25.14(b), let λ = jξ⁺ and g_k = dim X_k. Step 1: a flag vector. By Proposition 25.14 the shape λ satisfies the hypotheses of Lemma 25.5(b) for x = y^{⊗j} and the weak Weyl filtration of Corollary 25.6. Thus there is an index α with λ(α) = λ and z = π_α(y^{⊗j}) = R_α(y^{⊗j}) ≠ 0. In particular λ ≤ jν, hence ξ⁺ ≤ ν; and z ∈ V_λ(E). By Lemma 25.9(a), w(z, ξ) ≥ j w(y, ξ) = j∥ξ∥² = ⟨λ, ξ⁺⟩; by Lemma 25.9(b), equality holds. The column lengths of λ are the numbers g_k with k < ℓ and, if x_ℓ > 0, the number g_ℓ = δ. Therefore z is a multiple of p_λ(ξ) = ⊗_i w_i, by Lemma 25.9(b). Step 2: field of definition. Let k < ℓ, and let g_k be the length of the i-th column of λ. The contraction of z with functionals f_{i′} on the other factors of T_λ, defined over E, with f_{i′}(w_{i′}) ≠ 0, is a multiple w′ ≠ 0 of w_i that lies in ∧^{g_k} U_E. Hence X_k = {u ∈ U_C : u ∧ w′ = 0} is defined over E. Step 3: the degree of the flag vector. The saturated submodules W_k = U ∩ X_k, of rank g_k, form a chain. Let Z be the saturated rank-one submodule L_λ(U) ∩ Ez. By Lemma 15.11(b), Z = ⊗_i ∧^{c_i} W_{k(i)}, where c_i = g_{k(i)} are the column lengths of λ, and, with λ_{δ+1} = 0, deg Z = Σ_k (λ_{g_k} − λ_{g_k+1}) deg W_k = j Σ_k (x_k − x_{k+1}) deg W_k. As deg W_k ≤ p_U(g_k) and ξ⁺ ≤ ν, it follows that deg Z ≤ j p_U(ξ⁺) ≤ j p_U(ν) (Lemma 16.2). Step 4: comparison of deg Y and deg Z. We have c^j y^{⊗j} ⊆ T_ν(U)^{⊗j}. The map π_α is an elementary natural map (Definition 20.5), so it maps T_ν(U)^{⊗j} into T_λ(U) (Definition 20.4); hence c^j z = π_α(c^j y^{⊗j}) ⊆ T_λ(U) ∩ Ez = Z, as Ez ⊆ V_λ(E) and L_λ(U) = T_λ(U) ∩ V_λ(E) (Definition 15.10). By (Index) of Lemma 10.5, the definition of the degree, and Corollary 25.6, deg Z ≥ deg(c^j z) = j deg Y − mean_v ln(∥z∥_v/∥y∥_v^j) ≥ j deg Y − ½(j − 1) ln d(ν). With Step 3, j deg Y ≤ j p_U(ν) + ½(j − 1) ln d(ν); as d(ν) ≥ 1, division by j gives deg Y ≤ p_U(ν) + ½ ln d(ν)."
+        ],
+        "deps": [
+          "10.5",
+          "15.10",
+          "15.11",
+          "16.2",
+          "20.4",
+          "20.5",
+          "25.5",
+          "25.6",
+          "25.7",
+          "25.8",
+          "25.9",
+          "25.10",
+          "25.11",
+          "25.14"
+        ]
+      }
+    },
+    {
+      "op": "replace",
+      "id": "25.1",
+      "fields": {
+        "proof": [
+          "Proof of Theorem 25.1 . Step 1 of (a) : saturated submodules of the tensor powers. The first inequality is Lemma 15.11(b) . Let Y ̸ = 0 be a saturated submodule of L ν ( U ), let j ≥ 1, and let ( λ ( α ) , R α , π α ) be the weak Weyl filtration of Corollary 25.6 . The lattice Y ⊗ j , of slope j µ ( Y ) by (Tensor products) of Lemma 10.5 , is a saturated submodule of B = L ν ( U ) ⊗ j . Here B = T ν ( U ) ⊗ j ∩ V ν ( E ) ⊗ j , as in ( 20.3 ), because L ν ( U ) is a direct summand of T ν ( U ). Let Y α = Y ⊗ j ∩ B ≤ α . By ( 20.3 ) the map R α maps Y α to L λ ( α ) ( U ), with kernel Y ′ By (Additivity) of α = Y ⊗ j ∩ B <α , the preceding module of the chain of the Y α . Lemma 10.5 some quotient Y α /Y ′ α ̸ = 0 has slope at least j µ ( Y ). Step 2 of (a) : the bound. Let λ = λ ( α ) for such an α , and let N = [ E : Q ]. By (Images) and (Index) of Lemma 10.5 and by Corollary 25.6 for the first inequality, and by Fact 25.16 , Proposition 25.15 and rk L λ ≤ d ( λ ) for the second, 1 j µ ( Y ) − 1 2 ( j − 1) ln d ( ν ) ≤ µ max ( L λ ( U )) ≤ p U ( λ ) + ln d ( λ ) + 2 N ln | ∆ E | . As λ ≤ j ν , we have p U ( λ ) ≤ j p U ( ν ) (Lemma 16.2 ) and ln d ( λ ) ≤ δ 2 ln ( jν 1 + δ ), by (Dimension) of Fact 20.2 . Dividing by j and letting j tend to infinity, we obtain µ ( Y ) ≤ p U ( ν ) + 1 2 ln d ( ν ), which proves the second inequality.",
+          "Proof of (b). The first two inequalities are (a) and Lemma 15.9(a). There are only finitely many integral forms on L_ν(U) of bounded operator norm, as their values at the pairs of elements of a Z-basis are elements of O that are bounded at all places; so the minimum is attained. By Proposition 25.15, every saturated rank-one submodule of L_ν(U) has degree at most p_U(ν) + ½ ln d(ν); so by Proposition 25.4 there is an integral form ϕ on L_ν(U), of rank r, with ln∥ϕ∥_T ≤ 2p_U(ν) + ln d(ν) + ln(4N³r³)."
+        ],
+        "deps": [
+          "10.5",
+          "14.1",
+          "15.1",
+          "15.11",
+          "16.2",
+          "16.5",
+          "17.16",
+          "17.2",
+          "20.2",
+          "20.4",
+          "25.15",
+          "25.16",
+          "25.4",
+          "25.6",
+          "4.3",
+          "15.9",
+          "20.5"
+        ]
+      }
+    }
+  ]
 }
