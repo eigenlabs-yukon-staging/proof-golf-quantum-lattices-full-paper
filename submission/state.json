@@ -1,5 +1,29 @@
 {
   "course": "d7b5e88f68e5c8023daceda4601c37080d7c9f3287deead9c4003cf580a7d3c0",
-  "delta": {},
-  "depth": 0
+  "delta": {
+    "20.12": {
+      "deps": [
+        "3.5",
+        "20.11"
+      ],
+      "proof": [
+        "The shuffle defining π_(µ,S) distributes S among the exterior factors of p_µ, with the prescribed sizes s_i. A nonzero term is a basis tensor of weight µ′, so (20.1) forces its index to be that of p_(µ′). This determines each assigned set as {h_i+1,…,h_i+s_i}; hence this term occurs once and a choice of sign proves (a).",
+        "By Pieri take an equivariant isometric embedding Φ:V_(µ′)→V_µ⊗∧^c over ℝ and put ŵ=Φ(p_(µ′)). The squared overlap κ=|⟨p_µ⊗e_S,ŵ⟩|² has W_(µ,S)W_(µ,S)*=κ^(-1)I by multiplicity one and (a). Compute κ by induction on i=max S, with κ=1 for S empty. Restrict to GL_i on the first i coordinates. The orbit span of p_µ is isometric to the truncated-shape representation by wedging prefix factors of height >i with e_(i+1)∧⋯∧e_(h). The highest vector from Pieri in this span tensored with ∧^cℝ^i is highest for GL_δ: raising operators E_ab with b>i kill the wedge and the orbit span, since raising across the prefix of length max(a,i) would exceed the prefix sum of µ, contradicting (20.1). The orbit span has the same prefix sums as µ for prefixes of length at least i. Hence the normalized overlap and Π are unchanged by truncating to δ=i.",
+        "Write N_µ=dim V_µ. Compose Φ⊗I with exterior multiplication ∧^c⊗∧^(δ−c)→det to obtain Ψ from V_(µ′)⊗∧^(δ−c) to V_µ⊗det. In the wedge basis each component of Φ occurs exactly once in Ψ, up to sign, at its complementary wedge; thus tr(ΨΨ*)=tr(Φ*Φ)=N_(µ′). By equivariance ΨΨ*=(N_(µ′)/N_µ)I. The highest vector Ψ*(p_µ⊗e_[δ]) has squared norm N_(µ′)/N_µ, and its overlap with p_(µ′)⊗e_(S^c) is, up to sign, the original overlap. By Pieri the normalized vector computes κ(µ′,S^c), giving κ(µ,S)=(N_(µ′)/N_µ)κ(µ′,S^c).",
+        "Now max S^c<δ, as δ∈S. In the Weyl dimension ratio (20.2), pairs a<b both inside or both outside S cancel. Pairs a∈S,b∉S contribute (d_ab+1)/d_ab, which cancel the inductive overlap factors d_ab/(d_ab+1) for the complement. Pairs a∉S,b∈S contribute (d_ab−1)/d_ab and remain. This gives κ=1/Π_S(µ), as required."
+      ],
+      "statement": "Lemma 20.12 (Pieri maps) . In the situation of Definition 20.11 : (a) π µ,S ( p µ ⊗ e S ) = p µ ′ , for a suitable sign of π µ,S ; (b) W µ,S W ∗ µ,S is the scalar d ab ( µ ) Y Π S ( µ ) = a<b, a/ ∈ S, b ∈ S d ab ( µ ) − 1 . For the pairs a < b in the product we have µ a > µ b , as µ ′ is a shape; so d ab ( µ ) ≥ b − a + 1. Part (b) is contained in [ KO17 , Propositions 3.5 and 4.5(i)], with a different proof. i ( e [ h i ] ∧ e S i ) over the",
+      "title": "Lemma 20.12"
+    },
+    "21.4": {
+      "deps": [],
+      "proof": [
+        "Pairing the defining tensor map with p_(ν(α)) factors the expression in (a) into pairings of π_c(ξ(u)⊗ξ(u′)) with e_[g−c]⊗e_[g+c], for the c=c_i. Work over the reals and extend the polynomial identity. By equivariance and ξ(u′)=γ_u ξ(u′−u), both inputs can be translated by −u: the transpose of γ_u fixes the two prefix wedges. In exterior comultiplication of e_[g], only the split [g−c] and {g−c+1,…,g} survives the first pairing. Wedging the second set extracts the minor D_c(u′−u) from ξ(u′−u), with reordering sign (−1)^(c(g−c)) canceled by the sign in π_c. Multiplication gives (a).",
+        "For (b), a highest weight vector is determined by its chart pairing Q with ξ(u)^m⊗ξ(u′)^m. The transpose of simultaneous lower unipotent translation fixes the vector, so Q=Q_0(w) with w=u′−u. The block diagonal action on ξ(u) is det(γ_1) ξ(γ_2uγ_1^(-1)). Thus Q_0 is invariant under adding earlier rows to later rows and later columns to earlier columns, and is a diagonal semi-invariant. On the open set where every D_c is nonzero, these operations eliminate all but the successive pivots d_i in positions (g+i,g+1−i). There D_c=±∏_(i≤c)d_i. Diagonal scaling acts transitively and scales the pivots independently, so Q_0 on this set is a nonzero constant times ∏_i d_i^(a_i) for integers a_i. In minors this is a product of D_c^(a_c−a_(c+1)), with a_(r_0+1)=0. Polynomiality and the pairwise nonassociate irreducibility of the generic minors force all these differences nonnegative. The degree in w_(g+1,g) is a_1, since each minor has degree one in that entry. The chart pairing at u=0 has degree at most m per entry, so a_1≤m. Thus the partition a lies in A_m, and (a) identifies Q with the chart pairing of a scalar multiple of σ_a."
+      ],
+      "statement": "Lemma 21.4 (The tensors σ α in the affine chart) . (a) ⟨ ξ ( u ) m ⊗ ξ ( u ′ ) m , σ α ⟩ = D α ( u ′ − u ) . (b) Every highest weight vector of V m ⊗ V m is a multiple of σ α for some α ∈A m .",
+      "title": "Lemma 21.4"
+    }
+  },
+  "depth": 1
 }
