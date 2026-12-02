@@ -1,4 +1,19 @@
 {
-  "edits": [],
-  "title": "Protected seed (the published proof)"
+  "title": "Lemma A.7: remove the misfiled proof of the fixed Fact A.10",
+  "edits": [
+    {
+      "op": "replace",
+      "id": "A.7",
+      "fields": {
+        "proof": [
+          "Proof. Let e be a unit vector that is orthogonal to the subspace, and B the operator that multiplies e by 2^{−1/2} and fixes the vectors orthogonal to e. As ∥B^{−1}y∥² = ∥y∥² + ⟨y, e⟩², the expectation of exp(−π⟨y, e⟩²/ς²) is ρ_ς(B^{−1}M)/ρ_ς(M). The probability that y lies in the subspace is at most this expectation. By (Poisson) of Lemma A.2, ρ_ς(M) ≥ ς^r/det M and ρ_ς(B^{−1}M) = 2^{−1/2} ς^r (det M)^{−1} ρ_{S′}(M∗) for the form S′(z, z) = ς²∥Bz∥². Hence the ratio ρ_ς(B^{−1}M)/ρ_ς(M) is at most 2^{−1/2}(1 + ρ_{S′}(M∗ \\ 0)). For the inner product b of M_R we have Tr(S′^{−1}b) = (r + 1)/ς² and ∥S′^{−1}b∥ = 2/ς², and for x = 4 we have √(r + 1) + (2x · 2)^{1/2} ≤ √r + 5. Hence Lemma A.5, for M∗, S′, λ_0 = λ_1(M∗) and x = 4, gives ρ_{S′}(M∗ \\ 0) ≤ 2e^{−4}; and 2^{−1/2}(1 + 2e^{−4}) ≤ 3/4. Lemma A.7 is [Reg09, Lemma 3.15] with a hypothesis on λ_1(M∗) in place of the hypothesis on the smoothing parameter (Definition 11.3), and with a different constant; compare Lemma A.6(b). The lemma of [Reg09] goes back to Micciancio and Regev (conference version of [MR07]; see [Reg09, Section 3.3])."
+        ],
+        "deps": [
+          "A.2",
+          "A.5",
+          "A.6"
+        ]
+      }
+    }
+  ]
 }

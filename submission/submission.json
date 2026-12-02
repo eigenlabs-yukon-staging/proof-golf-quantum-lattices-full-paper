@@ -4,15 +4,15 @@
       "check": "lattice_gate",
       "inputs": {
         "entry": [
-          "eNqrVkrNKymqVLKqVkpNySwpVrKKjtVRKsksyUlVslIKKMovSU0uSU1RKE4FEholGakKBaVJOZnFGUBuQVF+fpqmUq2OUkFiEdAYJau80pycWgC4zh0y"
+          "eNp1lM1O20AQgF9l5JOtWs4fKWpQD6AK9UAkBNwgIMceJ6vau5a9CYQoEuUUrr1U6oVLkdprLj30lgdo3sFP0pm1EwJqL/bu7Px+sztTC6XOJlZnamEodG51zqdWJDAOc5aFmLLI2vealkvftvm+tXqulWZKRXx2zAsPjlADQh/Bh5EUGsYYaJWBHvoaRA4q00M1UNKPQSuSIuSjfp76AbrgyxAOjEylmPkbs2QUa5HGAnP2PIHm5bSYf2nUmjNjEokbOmGzMtbrIOjBfg7F/OmgtJtNaL1cwHuWVes3UDz+mLiAxePP5cI13vAmJX++FkqCinhrk/nqbluztrpfLhwubPX5anVvr0N0nVop6DoenJEzwtT3+yIWelIWNQFTkJAvILAnrljlmuS02UrCg4MJ2MdK5LmSDqd0hEniAzXFhXU0KB6eYHV/mdVCakTXAHqdGlW+hZCVwTbaTqXCFtPT4m4xs7vF/KsDkWkF8j8BPrBvXbhlR1w/o701HD34iJKqYN2Mk/4/lu1Kn7OxG9SKl9Hh4gLqDmE8rJIQUmLGQMNRoKHPILpXJ3CNMPTHCGeZzcZVxD4naWfkteGYZhkilOy2Dm2ZiTkvryEXfEOynY3bYv6tckMfu3kDy1/QJGCGYfHwnRX4vL1msG5O2zXeuBTXsHPhz++rOjmnX6MCzDFNPBcGYoz5PxmYME00We/M9ozRK3Sb01K5VdvxNonsMvLzExzU37mVsOU12j24FnpIz3U4SRXxzfmVyu3k6I6mMV9OIs0NeKlorm+iSCLkAFI/8xPU1CD7A0aCJgA/n0bDazkl2SpYKKIIMxo6ECiZa1/qPVolZP5M7q3dr15PbCQUvky/BwNFjPp+8IkfeFcEgfBlQNeNI5AKjsEmvyZCwHMhy6tXfN49qe/29iBH3LA4pRfGxy2v1XM8qzdzLRFaHZpwuzTnVErLDA0Ba0YTTwsdI8k2XDuQYaLG5bVPRB6JGEMwg3GNjGdUCIc+Xdh9r1G3KASXKrXVkaM4nv0FracGng=="
         ]
       }
     }
   ],
   "claims": [
-    "The supplied manuscript establishes every protected target listed in checkers/targets.json (all 29 of them), with its exact printed statement, under rules.md.\nLATTICE-STATE 87c12849e072201decf4a721833cabd647c6f3fb4084566fd7106041b4271e88 DEPTH 0 LINES 7269"
+    "The supplied manuscript establishes every protected target listed in checkers/targets.json (all 29 of them), with its exact printed statement, under rules.md.\nLATTICE-STATE b7da605e5221ee366d91461232820d84dd7c655638c14b95e3186fc92345ea6a DEPTH 1 LINES 7252"
   ],
   "experiments": [],
-  "title": "Protected seed (the published proof)",
+  "title": "Lemma A.7: remove the misfiled proof of the fixed Fact A.10",
   "version": 1
 }
