@@ -1,5 +1,50 @@
 {
   "course": "d7b5e88f68e5c8023daceda4601c37080d7c9f3287deead9c4003cf580a7d3c0",
-  "delta": {},
-  "depth": 0
+  "delta": {
+    "13.2": {
+      "deps": [
+        "9.9",
+        "10.8",
+        "11.4",
+        "11.7",
+        "A.2",
+        "A.5",
+        "A.7",
+        "B"
+      ],
+      "proof": [
+        "Use B(d) with error ε=1/16. Choose rational squared widths and cutoffs with (√r+6.98)λ≤√(2π)ς≤(√r+7)λ and (√r+4)ς≤√(2π)τ≤√(2π)Φ_r λ/κ_r. The second interval has slack since (√r+4)κ_r≤√r+4+1/6<√r+7. Both choices are polynomial-bit and computable by approximation and rational rounding: the relative interval widths are inverse polynomial in r, and λ is specified by a unary root degree and a rational power. The lower width bound exceeds the sampling threshold from 11.7, since √(14 ln 32)<6.98 and λ≥η_det(M).",
+        "By 11.4, λ_1(M*)≥nd_1(M*)=1/η_det(M)≥1/λ. For x=4, A.5 with the dual metric scaled by ς² gives ξ=ρ_(1/ς)(M*\\0)≤2e^(−4), using the lower width bound. For an ideal sample at any center c, A.2 with the identity and x=5 bounds the probability of distance >τ by e^(−5)(1+ξ)/(1−ξ), or by e^(−5) at zero. For each draw run B(d) afresh with independent randomness and no inherited advice, adding ε to tail bounds even conditional on earlier draws.",
+        "For (a), draw at zero and retain vectors of norm ≤τ outside the K-span of the retained vectors. Until k have been kept, the span is proper, so A.7 and the zero-center bound give conditional retention probability ≥1/4−e^(−5)−ε≥1/6. The expected draws to keep k are ≤6k and stopping after 12k draws gives failure probability ≤1/2. On success return ζ^i times the retained vectors for 0≤i<n. They are rationally independent by the field basis and K-independence, and ζ preserves length. For (b), draw once at t and return the sample only if its distance is ≤τ. The shifted tail plus ε is less than 1/2. Every nonfailure output meets the bound, and the polynomial number of B(d) calls at ranks ≤k, with polynomial-bit data, fits the stated time.",
+        "For using these algorithms along the canonical filtration, 9.9 computes its terms and quotients in polynomial-bit encodings. The successive normalized determinants α_i have rational even powers and by 10.8 satisfy η_det(M_i)=α_i=nd_min(M/M_(i−1)). The factor Φ_r/κ_r is increasing in r, so one can use it for all the terms. In B(b,c) at most k+2 calls of ranks up to k+1 are needed, each with at most ⌈log₂(2k+4)⌉ attempts, giving total failure probability at most 1/2 by a union bound."
+      ],
+      "statement": "Corollary 13.2 (Short vectors and close vectors; bounds in terms of η det ) . Assume (Sampler) . There are two quantum algorithms with the following properties. Let M be a module lattice of ring degree n and rank k , and λ ≥ η det ( M ) a number with λ 2 a ∈ Q for an integer a ≥ 1 ; the number λ is given by a , in unary, and λ 2 a . Let r = kn and κ r = 1 + 1 / (30 r ) , and let m ∗ be as in Theorem B , with k ∗ = k + 1 . (a) Given M and λ , the first computes, with zero error within 2 C log 2 m ∗ β C steps, linearly independent vectors y 1 , . . . , y r ∈ M of norm at most Φ r λ/κ r . (b) Given M , λ and t ∈ M ⊗ Q , the second computes, with zero error within 2 C log 2 m ∗ β C steps, a vector y ∈ M with ∥ t − y ∥≤ Φ r λ/κ r . The algorithm for (a) follows Regev’s reduction of the computation of short linearly indepen- dent vectors to discrete Gaussian sampling [ Reg09 , Lemma 3.17]; that for (b) is standard (compare [ Kle00 , GPV08 ]). 83",
+      "title": "Corollary 13.2"
+    },
+    "D": {
+      "deps": [
+        "13.4",
+        "13.6",
+        "13.7",
+        "13.8",
+        "9.9",
+        "10.8",
+        "11.4",
+        "11.7",
+        "A.2",
+        "A.7",
+        "B",
+        "C.1"
+      ],
+      "proof": [
+        "For (a), form the module lattice M=ker(A mod q) in R^k by Hermite normal form. It contains qR^k and has index at most q^(dn), hence nd(M)≤q^(d/k). Try 9.9 twice independently to obtain its canonical filtration, returning ‘failure’ if neither succeeds. Its first nonzero term X is semistable by 10.8, with λ=η_det(X)=nd(X)=nd_1(M)≤nd(M) by 11.4. Since X is integral, λ≥1, and det X≤q^(dn) since its dimension is at most kn. The primitive lattice X and its module data therefore have polynomial bit length by C.1.",
+        "Write r=kn, x=ln(16r), ε=1/16. Choose rational squared ς between the squared widths (√r+6.98)λ/√(2π) and (√r+7)λ/√(2π). Choose rational squared cutoffs τ and τ′ at least the squares of (√r+4)ς/√(2π) and (1+√(2x))ς/√(2π), and at most the squares of Φ_rλ and Φ_r^∞λ respectively. The intervals have inverse-polynomial relative slack by √r+4<√r+7 and 1+√(2x)<2√x for x≥ln 32. Hence these choices are computable with polynomial-bit approximations; λ is a root of the determinant. B(d) applies to X at width ς since its dimension is at most r and √(14 ln 32)<6.98.",
+        "Draw up to twelve samples by fresh independent calls of B(d) at center zero. Return the first nonzero one with Euclidean norm ≤τ and maximum coordinate ≤τ′, or ‘failure’. For the ideal Gaussian, A.2(b) gives Euclidean cutoff failure ≤e^(−5). Each squared ambient coordinate is a rank-at-most-one form on X with trace and norm ≤1, so the same inequality gives coordinate failure ≤e^(−x) (zero coordinates never fail), and the union is ≤1/16. By 11.4 and semistability, λ_1(X*)≥1/λ. Hence the probability of zero is ≤3/4 by A.7. Adding the statistical error ε, each draw succeeds conditionally with probability ≥1/4−e^(−5)−2/16>0.11. Thus missing all draws costs less than 0.89^12<1/4, and filtration failure costs at most 1/4. Every returned vector meets both bounds as λ≤q^(d/k). The bounded number of calls at module ranks at most k, with polynomial-bit input, fits the stated time.",
+        "For (b), use 9.9 at rank two and apply 13.6(c) to the returned filtration and certificate. A nontrivial filtration identifies the unique rank-one term of smaller normalized determinant by 13.6(b); the trivial filtration certifies semistability."
+      ],
+      "statement": "Theorem D (Module-SIS; module lattices of rank two) . Assume (Sampler) , and let Φ ∞ = ( √ r + 7) ( ln (16 r )) 1 / 2 /π for integers r ≥ 1 . There are quantum algorithms that r compute the following, with zero error within 2 C log 2 m ∗ β C steps, for m ∗ = ⌈ (2 n ) Ck 2 2 Ck 4 ⌉ , where k = 2 in (b) . (a) For integers 1 ≤ d < k and q ≥ 2 and A ∈ R d × k q : a vector y ̸ = 0 in R k with Ay = 0 modulo q , ∥ y ∥≤ Φ kn q d/k and ∥ y ∥ ∞ ≤ Φ ∞ kn q d/k . 87 (b) For a module lattice M over R of rank two: the unique saturated rank-one submodule L with nd ( L ) < nd ( M ) , if there is such a submodule, and otherwise a certificate that M is semistable, that is, that nd( L ′ ) ≥ nd( M ) for all saturated rank-one submodules L ′ of M . In (a) the matrix A is arbitrary; by Minkowski’s first theorem there is a vector y ̸ = 0 in √ R k with Ay = 0 modulo q and ∥ y ∥≤ kn q d/k . The trivial solutions, q times a vector of the standard basis of R k , have both norms equal to q ; this exceeds the first bound of (a) if q 1 − d/k > Φ kn , and the second if q 1 − d/k > Φ ∞ kn . A reduction from Module-SIS over R to Mod-GIVP (Definition 13.4 ) is given in [ LS15 , Section 5]. An NTRU lattice M (Definition 13.7 ) has nd ( M ) = √ q ; therefore the algorithm of (b) computes the saturated rank-one submodule L that contains the secret key, a short vector ( f, g ) ̸ = 0 of M , if nd( L ) < √ q (Corollary 13.8 ).",
+      "title": "Theorem D"
+    }
+  },
+  "depth": 1
 }
