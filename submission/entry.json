@@ -1,4 +1,18 @@
 {
-  "edits": [],
-  "title": "Protected seed (the published proof)"
+  "edits": [
+    {
+      "fields": {
+        "deps": [
+          "31.1"
+        ],
+        "proof": [
+          "Proof. Step 1: reduction to rotations of Z m (for prime q see [ DG23 , Lemma 9], for all q [ NTM25 , Lemmas 4.3 and 4.7]). Let L 0 = C + q Z m . A vector y lies in L ♯ 0 if and only if qy ∈ Z m and the class of qy lies in C ⊥ ; so qL ♯ 0 = C ⊥ + q Z m , and L 0 ∩ qL ♯ 0 = q Z m . As det ( L 0 ) = q m / | C | and det ( L ♯ 0 ) = 1 / | C ⊥ | have product 1, we have | C | | C ⊥ | = q m ; so ( Z /q ) m = C ⊕ C ⊥ . Let Y = 1 q ( L ∩ qL ♯ ), where L ∩ qL ♯ is the q -hull of L [ DG23 , Definition 12]. It follows that Y is a rotation of Z m with qY ⊆ L ⊆ Y , and that Y/qY is the direct sum of L/qY and qL ♯ /qY , which are orthogonal with respect to the induced form with values in Z /q . Step 2: signed permutations. Compute Y , and an orthonormal basis ( u i ) of Y by the algorithm of Theorem 31.1 , with ε/ 2. Let P ∈ ( Z /q ) m × m be the matrix, in this basis, of the projection of Y/qY onto L/qY along qL ♯ /qY (for codes over a field and permutations see [ BOST19 , Proposition 3 and Theorem 5], for free codes over Z /q and permutations [ NTM25 , Lemma 4.6]); it is symmetric, as the two summands are orthogonal. Compute Y ′ and ( u ′ i ) for L ′ likewise, and return ‘none’ if one of the two bases that the algorithm of Theorem 31.1 returns is not orthonormal, or if L ′ + qL ′ ♯ ̸ = Y ′ ; otherwise Y ′ /qY ′ is the direct sum of L ′ /qY ′ and qL ′ ♯ /qY ′ , as qY ′ = L ′ ∩ qL ′ ♯ , and P ′ is computed in the same way as P . An isometry L → L ′ maps L ♯ onto L ′ ♯ , hence Y onto Y ′ , and the two summands of Y/qY onto those of Y ′ /qY ′ . Hence its matrix S in the orthonormal bases is a signed permutation matrix with SPS T = P ′ . Conversely, every such S maps the image of P onto that of P ′ , and so L onto L ′ . Step 3: reduction to string isomorphism. Let I = { 1 , . . . , m } × {± 1 } , and let c P be the string on I × I , that is, the map I × I → ( Z /q ) ∪{∗} , with c P (( i, a ) , ( j, a ′ )) = aa ′ P ij , except that c P (( i, a ) , ( i, − a )) = ∗ , where ∗ is a symbol that is not in Z /q . For the signed permutation matrix S of the map u i ↦ a i u ′ σ ( i ) , where σ is a permutation of { 1 , . . . , m } and a i ∈{± 1 } , let ˆ S ( i, a ) = ( σ ( i ) , a i a ); the ˆ S are the permutations of I that permute the pairs { ( i, 1) , ( i, − 1) } . As ( SPS T ) σ ( i ) σ ( j ) = a i a j P ij , we have SPS T = P ′ if and only if c P ′ ◦ ( ˆ S × ˆ S ) = c P ; and every permutation ˆ σ of I with c P ′ ◦ ( ˆ σ × ˆ σ ) = c P permutes these pairs, because both strings take the value ∗ exactly at the elements (( i, a ) , ( i, − a )). Hence the isometries L → L ′ correspond to the isomorphisms of the strings c P and c P ′ on I × I under the action of the symmetric group of I . In time at most 2 (log 2 m ) C β C one can find 245 one of them or decide that there is none [ Bab16 , Theorem 1.1.1, Definition 3.1.2], [ HBD17 , Theorem 1.1, proof of Proposition 5.8]."
+        ],
+        "statement": "Corollary 42.6 (Isometries of Construction A lattices of codes with trivial hull) . There are an absolute constant C and a quantum algorithm with the following properties. Let L be a lattice isometric to C + q Z m for an integer q ≥ 2 and a linear code C ⊆ ( Z /q ) m with trivial hull, that is, C ∩ C ⊥ = 0 . Given q , Gram matrices of L and of a lattice L ′ of rank m , and a number 0 < ε ≤ 1 2 , of at most β bits in total, where β ≥ 2 , the algorithm returns, in at most T m ( m, β ) + 2 (log 2 m ) C β C steps and in quantum space at most T 1 ( m, β ) , an isometry L → L ′ or ‘none’ . With probability at least 1 − ε , ‘none’ is returned only if L and L ′ are not isometric."
+      },
+      "id": "42.6",
+      "op": "replace"
+    }
+  ],
+  "title": "Corollary 42.6 specialized to part (a), the only part used"
 }
