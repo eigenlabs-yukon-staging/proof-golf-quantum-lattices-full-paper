@@ -1,5 +1,30 @@
 {
   "course": "d7b5e88f68e5c8023daceda4601c37080d7c9f3287deead9c4003cf580a7d3c0",
-  "delta": {},
-  "depth": 0
+  "delta": {
+    "12.13": {
+      "deps": [
+        "11.5",
+        "12.1",
+        "12.5"
+      ],
+      "proof": [
+        "Proof. Let (s, e) ≠ (s̃, ẽ) be two such solutions of an instance (A, u), so that u ≡ As + e ≡ As̃ + ẽ modulo q (Definition 12.1). Then x = s − s̃ and y = ẽ − e satisfy Ax ≡ y modulo q, and the coefficients of x and of y have absolute values at most 2B_s and 2B_e, respectively. Moreover x ≠ 0: otherwise y ≡ 0 modulo q, hence y = 0 because 2B_e < q, and (s, e) = (s̃, ẽ). There are ((4B_s + 1)^d (4B_e + 1)^m)^n pairs (x, y) ∈ R^d × R^m with these bounds for the coefficients.",
+        "Fix such a pair with x ≠ 0, and let a_x = x_1R + ⋯ + x_dR + qR, an ideal that divides q. The product of a row of A with x is the image of this row under a homomorphism of R_q^d onto a_x/qR, a group of q^n/Nm(a_x) elements; as the rows of A are independent and uniform, Ax is uniform in (a_x/qR)^m. Hence Ax ≡ y modulo q with probability at most (Nm(a_x)/q^n)^m. The ideal a_x contains Rx_i for an entry x_i ≠ 0, a sublattice of the same rank n; so, with Definition 12.5 and Lemma 11.5(c), Nm(a_x)^{1/n} = nd(a_x) ≤ nd(Rx_i) ≤ ∥x_i∥ ≤ 2B_s√n, and the probability is at most (2B_s√n/q)^{mn}. The assertion follows by the union bound over these pairs."
+      ],
+      "statement": "Lemma 12.13 (Uniqueness of solutions with bounded coefficients) . Let B s , B e ≥ 0 be be uniform. Except with probability, over A , at integers with 2 B e < q , and let A ∈ R m × d q most ( ) m ) n , (4 B s + 1) d ( 2 B s (4 B e + 1) √ n/q every instance ( A, u ) with u ∈ R m q has at most one solution ( s, e ) in which the coefficients of s have absolute values at most B s and those of e at most B e .",
+      "title": "Lemma 12.13"
+    },
+    "13.8": {
+      "deps": [
+        "11.5",
+        "13.6"
+      ],
+      "proof": [
+        "Proof. For z = ( f, g ) the Gram matrix of the vectors ζ i z , 0 ≤ i < n , is the matrix of multiplication by f ¯ f + g ¯ g in the basis ( ζ i ) 0 ≤ i<n of K over Q . Hence, by Lemma 11.5(c) , nd( L ) ≤ nd( Rz ) = Nm( f ¯ f + g ¯ g ) 1 / (2 n ) < √ q. The assertion follows from Corollary 13.6(a) , (b) ."
+      ],
+      "statement": "Corollary 13.8 (The canonical filtration of an NTRU lattice) . Let h ∈ R q , let 0 ̸ = ( f, g ) ∈ M h , and let L be the saturated rank-one submodule of M h that contains ( f, g ) . If the geometric mean Nm ( f ¯ f + g ¯ g ) 1 /n of the images of f ¯ f + g ¯ g under the n embeddings of K into C is less than q , then the canonical filtration of M h is 0 ⊊ L ⊊ M h .",
+      "title": "Corollary 13.8"
+    }
+  },
+  "depth": 1
 }

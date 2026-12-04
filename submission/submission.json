@@ -4,15 +4,15 @@
       "check": "lattice_gate",
       "inputs": {
         "entry": [
-          "eNqrVkrNKymqVLKqVkpNySwpVrKKjtVRKsksyUlVslIKKMovSU0uSU1RKE4FEholGakKBaVJOZnFGUBuQVF+fpqmUq2OUkFiEdAYJau80pycWgC4zh0y"
+          "eNp9VU2P40QQ/Ssln2yNcSY7O2iV2T0MoAWJAUGWG9qJOnZ70sLudrrbmXhHOe0lK25cVuIEEpz3xgGJC1xX/AfyS3jVduZDQSiK09Wurnr1XlXnJpLa2y6a3ESyUN5Fk29volLJqnC8V8iGt6LxODuN0mj8KBv3P6fRyzRqrDElv/6KFxldSE+xS0kmtHvzE5bvX6f0z+9/JDSX5K8NuTZfkDNV65XRjkxJQpPSzgudS4rPU2qTFA7kF8JTiyg/07mjI5LD8v1rGIhItSnaytCS4k9kqbTigMTwkoy+WUhNa3pGjnbbH4gPCV1Qhx0+ynuSnPDKlR2dr0Po7jZiGpz9QlJuZFmqXIGhgHUd3mDR0UKsJIl5KEXSSlStdATItXGeHn00c8EVC5mSla6RuVcrWXUZfWGsNCtpaR04Op6QQS57rZxEXIZyfA8KKsllQH4MDnPRwouj0tM90IHvZ/fYDgxY4MM3jh8zmiMaJ5dwfsxng1Enl5oaoayjeJ1SB8m2W5rC6a+3+KnpWvkF04CMc9PqwlFp7AEvGdrhuVr3yooQsD85lNeDrNAYYsaSrGfjKQDsvn+H53pWsLGcpqEPCimqXvlCrWA5WoZSCH1WtLkP/ULWXPPifJ9GuQBK1eJK8gu/wA47ATNoFrQwNT62wX7NDtPZElUa7Q1jGoXsdGVN2/Db5aUefVnHeJOQrGTNRZ6R6JMgrOuTM7cKCRqJh/ahylYrUFSn3FPAMJhwo7hPBNYz+ixIetB2fTmodC7mqlK+u22neIAzArQQgSnpyWJOc1QiMEM0Xc9U0AhchqEm3tirAIXmlfBe5QNLPAI1ShL6O9JnGLq0h/Bwnk5DZReyrgXxJRDnGNAB0OXNeKQ3EFUXPV+7N7/wmoH0xm77K9Z4BovnYrf9Ud9N2P1y1d0AxXvP0RJJar3paxbOSRuAlaaqWIp5F8KAaWyGLqUwW33bhu7OopebNFJFNAm31wn61TQwrGwqkctok/7ffXeSffhfF91zsPyKZ47KlK4oCSg+taKmWniLcRgYXmHuDSbs799I4UCKKWYiFMZXwxpa9+5M3VZeNZXKRSgT5ZX05zs8jpAFiytuJj4yFw6H4z5wsg/7VHOQz3sOvqah11KO80BBpIZMdEG3ktH0FfElAmUPUiY0phE0AeQEwKHLfi4PBSmtqeljY2EKNCDzFwvOF88Tui/FSfbkQAkQ7ZWvJPZeyKr8YOhsWVDgn2sbymAhzx7meRK617S4PKRVK3H7DxOuV76Ewa2D3FGD2dU+mui2qjb/AgESXh8="
         ]
       }
     }
   ],
   "claims": [
-    "The supplied manuscript establishes every protected target listed in checkers/targets.json (all 29 of them), with its exact printed statement, under rules.md.\nLATTICE-STATE 87c12849e072201decf4a721833cabd647c6f3fb4084566fd7106041b4271e88 DEPTH 0 LINES 7269"
+    "The supplied manuscript establishes every protected target listed in checkers/targets.json (all 29 of them), with its exact printed statement, under rules.md.\nLATTICE-STATE 79967698cb2a09ad54a423942944bf0395a8adaa82e8b4ed8d0f9e6903244a42 DEPTH 1 LINES 7246"
   ],
   "experiments": [],
-  "title": "Protected seed (the published proof)",
+  "title": "Self-contained proof of Lemma 12.13; Corollary 13.8 without derivations of other results",
   "version": 1
 }
